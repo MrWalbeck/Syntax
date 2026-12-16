@@ -1,0 +1,60 @@
+name: Check Windows installer
+on:
+  push:
+    paths:
+      - '.github/workflows/build-windows.yml'
+      - 'desktop/windows/**'
+      - 'public/**'
+      - 'src/**'
+      - 'package*.json'
+      - 'index.html'
+      - 'vite.config.ts'
+  pull_request:
+    paths:
+      - '.github/workflows/build-windows.yml'
+      - 'desktop/windows/**'
+      - 'public/**'
+      - 'src/**'
+      - 'package*.json'
+      - 'index.html'
+      - 'vite.config.ts'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      ELECTRON_BUILDER_COMPRESSION_LEVEL: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/windows/package-lock.json
+      - run: npm ci
+      - run: npm run build -- --base ./
+      - run: npm ci
+        working-directory: desktop/windows
+      - run: npm run prepareAssets
+        working-directory: desktop/windows
+      - run: npm run dist
+        working-directory: desktop/windows
+      - name: Check real Windows install, app and uninstall
+        run: ./smoke.ps1
+        working-directory: desktop/windows
+      - name: Save Windows app screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntax-windows-screenshots
+          path: desktop/windows/qa-output/*.png
+          if-no-files-found: ignore
+          retention-days: 7

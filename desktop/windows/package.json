@@ -1,0 +1,19 @@
+{
+  "name": "syntax-windows",
+  "productName": "Syntax",
+  "version": "1.5.3",
+  "description": "Syntax - Learn. Analyze. Excel. A free offline app for English syntax.",
+  "author": "Syed Rameez Haider Rizvi",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepareAssets": "node prepare.cjs",
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.0"
+  }
+}

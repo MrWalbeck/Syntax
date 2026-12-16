@@ -1,0 +1,32 @@
+appId: com.rameez.syntax
+productName: Syntax
+copyright: Copyright © 2026 Syed Rameez Haider Rizvi
+artifactName: Syntax-${version}-Windows-x64-Setup.${ext}
+directories:
+  output: out
+compression: normal
+
+files:
+  - main.js
+  - app/**/*
+  - build/icon.png
+win:
+  target: nsis
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Syntax
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  artifactName: Syntax-${version}-Windows-x64-Setup.${ext}
+  include: build/installer.nsh
+  installerSidebar: build/installerSidebar.bmp
+  uninstallerSidebar: build/installerSidebar.bmp
+  installerHeader: build/installerHeader.bmp
+  differentialPackage: false

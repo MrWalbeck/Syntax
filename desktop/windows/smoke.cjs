@@ -1,0 +1,73 @@
+'use strict';
+const { chromium } = require('playwright-core');
+const { createHash } = require('node:crypto');
+const fs = require('node:fs/promises');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const endpoint = 'http://127.0.0.1:19223';
+const expectedPhoto = path.resolve(__dirname, '../../public/developer-photo.jpg');
+const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+async function open() {
+  for (let i = 0; i < 45; i++) {
+    try { return await chromium.connectOverCDP(endpoint, { timeout: 1800 }); }
+    catch { await new Promise((resolve) => setTimeout(resolve, 750)); }
+  }
+  throw new Error('Installed Syntax did not start');
+}
+(async () => {
+  const browser = await open();
+  try {
+    const context = browser.contexts()[0];
+    let page = context.pages()[0];
+    if (!page) page = await context.waitForEvent('page', { timeout: 15000 });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const mode = process.argv[2];
+    page.setDefaultTimeout(12000);
+    if (mode === 'persist') {
+      await page.getByText(/Syntax QA/).first().waitFor();
+      return;
+    }
+    await page.getByRole('button', { name: 'Skip' }).click();
+    await page.getByPlaceholder('Your name').fill('Syntax QA');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    await nav.getByRole('link', { name: 'Home' }).waitFor();
+    await fs.mkdir('qa-output', { recursive: true });
+    await page.screenshot({ path: 'qa-output/Syntax-Windows-Home.png', animations: 'disabled' });
+    for (const name of ['Learn', 'Practice', 'Progress', 'Profile']) {
+      await nav.getByRole('link', { name, exact: true }).click();
+      await page.locator('main h1').first().waitFor();
+    }
+    await page.goto('syntax://app/index.html#/profile/about');
+    const photo = page.locator('.portrait-photo');
+    await photo.waitFor();
+    await page.waitForFunction(() => document.querySelector('.portrait-photo')?.naturalWidth > 100);
+    const bytes = await page.evaluate(async () => [...new Uint8Array(await (await fetch('./developer-photo.jpg')).arrayBuffer())]);
+    assert.equal(hash(Buffer.from(bytes)), hash(await fs.readFile(expectedPhoto)));
+    await page.screenshot({ path: 'qa-output/Syntax-Windows-About.png', animations: 'disabled' });
+    const video = await page.evaluate(async () => {
+      const clip = document.createElement('video');
+      clip.muted = true;
+      clip.src = './tutorial/quick-start.mp4';
+      document.body.append(clip);
+      try {
+        await Promise.race([clip.play(), new Promise((_, reject) => setTimeout(() => reject(new Error('Offline video did not start')), 8000))]);
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        return { width: clip.videoWidth, time: clip.currentTime };
+      } finally { clip.pause(); clip.remove(); }
+    });
+    assert.ok(video.width > 0 && video.time > 0, 'Offline video did not play');
+    const licenseLength = await page.evaluate(async () => (await (await fetch('./third-party-licenses.txt')).text()).length);
+    assert.ok(licenseLength > 1000, 'License notices did not load');
+    await page.goto('syntax://app/index.html#/profile/backup');
+    const backupButton = page.getByRole('button', { name: /export backup/i });
+    await backupButton.waitFor();
+    const downloadPromise = page.waitForEvent('download');
+    await backupButton.click();
+    const download = await downloadPromise;
+    const backup = JSON.parse(await fs.readFile(await download.path(), 'utf8'));
+    assert.match(JSON.stringify(backup), /Syntax QA/);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+})().catch((e) => { console.error(e); process.exitCode = 1; });
