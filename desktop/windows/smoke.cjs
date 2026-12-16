@@ -50,8 +50,6 @@ async function open() {
     assert.equal(await page.getByRole('searchbox', { name: 'Search Syntax' }).inputValue(), 'noun');
     await page.keyboard.press('Control+,');
     await page.waitForURL('**#/profile/settings');
-    await page.keyboard.press('Alt+ArrowLeft');
-    await page.waitForURL('**#/library/search');
     await page.keyboard.press('Control+1');
     await page.waitForURL('**#/');
     await page.setViewportSize({ width: 680, height: 690 });

@@ -53,8 +53,6 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   if(!windowsDesktop)return;
   function onKey(event: KeyboardEvent){
    if(event.defaultPrevented||event.isComposing||event.repeat||document.querySelector('dialog[open]'))return;
-   const editing=event.target instanceof HTMLElement&&Boolean(event.target.closest('input, textarea, select, [contenteditable]'));
-   if(!editing&&event.altKey&&!event.ctrlKey&&!event.shiftKey&&!event.metaKey&&event.key==='ArrowLeft'&&window.history.state?.idx>0){event.preventDefault();navigate(-1);return;}
    if(!event.ctrlKey||event.altKey||event.shiftKey||event.metaKey)return;
    const lower=event.key.toLowerCase();
    const destination=lower==='k'?'/library/search':lower===','?'/profile/settings':/^[1-5]$/.test(lower)?tabs[Number(lower)-1][0]:null;
