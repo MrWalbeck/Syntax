@@ -58,3 +58,12 @@ jobs:
           path: desktop/windows/qa-output/*.png
           if-no-files-found: ignore
           retention-days: 7
+      - name: Retain the exact verified Windows installer
+        if: success() && github.event_name == 'push' && github.ref_name == 'windows/verified-desktop-1.5.3'
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntax-v1.5.3-verified-windows-x64-setup
+          path: desktop/windows/out/Syntax-1.5.3-Windows-x64-Setup.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
