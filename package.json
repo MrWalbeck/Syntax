@@ -1,7 +1,7 @@
 {
   "name": "syntax",
   "private": true,
-  "version": "1.5.1",
+  "version": "1.5.2",
   "author": "Syed Rameez Haider Rizvi",
   "type": "module",
   "scripts": {

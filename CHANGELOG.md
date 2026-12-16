@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2 (candidate)
+
+- Fixed the clipped Syntax logo on the Android opening screen: the artwork now fits inside Android's circular splash mask, so all five dots show in full. No feature or data changes.
+
 ## 1.5.1 (candidate)
 
 - Prepared for public distribution on GitHub: support and feedback open GitHub Issues instead of an email address, and the developer photo is replaced by initials. No feature or data changes.

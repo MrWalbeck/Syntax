@@ -22,5 +22,20 @@ for version in [26,33]:
     <background android:drawable="@mipmap/ic_launcher_background" />
     <foreground android:drawable="@mipmap/ic_launcher_foreground" />'''+mono+'\n</adaptive-icon>\n')
 draw=res/'drawable-nodpi'; draw.mkdir(exist_ok=True)
-mark=Image.open(assets/'logo-mark-1024.png').convert('RGBA'); mark=mark.crop(mark.getbbox()); mark.thumbnail((168,168),canvas)
-back=Image.new('RGBA',(288,288)); back.alpha_composite(mark,((288-mark.width)//2,(288-mark.height)//2)); back.save(draw/'syntax_splash_mark.png')
+# Android's no-background splash masks a 288 dp drawable to a 192 dp circle.
+# Leave at least 4 px of radial clearance for resampling at different densities.
+splash_size = 288
+safe_radius = 92
+mark = Image.open(assets/'logo-mark-1024.png').convert('RGBA')
+mark = mark.crop(mark.getchannel('A').getbbox())
+mark.thumbnail((136, 136), canvas)
+back = Image.new('RGBA', (splash_size, splash_size))
+back.alpha_composite(mark, ((splash_size - mark.width)//2, (splash_size - mark.height)//2))
+alpha = back.getchannel('A')
+center = splash_size / 2
+if not alpha.getbbox() or any(
+    (x + 0.5 - center)**2 + (y + 0.5 - center)**2 > safe_radius**2
+    for y in range(splash_size) for x in range(splash_size) if alpha.getpixel((x, y))
+):
+    raise ValueError('Splash artwork exceeds the safe circle or is empty')
+back.save(draw/'syntax_splash_mark.png')
