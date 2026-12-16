@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.3 (candidate)
+
+- Restored the developer photo on the About screen. No feature or data changes.
+
 ## 1.5.2 (candidate)
 
 - Fixed the clipped Syntax logo on the Android opening screen: the artwork now fits inside Android's circular splash mask, so all five dots show in full. No feature or data changes.

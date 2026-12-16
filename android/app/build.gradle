@@ -13,8 +13,8 @@ android {
         applicationId "com.rameez.syntax"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8
-        versionName "1.5.2"
+        versionCode 9
+        versionName "1.5.3"
         manifestPlaceholders = [syntaxAppLabel: '@string/app_name', syntaxLinkScheme: 'syntax',
             syntaxStreakLabel: '@string/widget_name_streak', syntaxTipLabel: '@string/widget_name_tip',
             syntaxProgressLabel: '@string/widget_name_progress']
