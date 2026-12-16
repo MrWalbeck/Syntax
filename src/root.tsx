@@ -3,7 +3,7 @@ import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { StatusBar, Style } from '@capacitor/status-bar';
-import { BookOpen, ChartNoAxesColumn, Check, Home, UserRound, Target, TriangleAlert, Flame } from 'lucide-react';
+import { BookOpen, ChartNoAxesColumn, Check, Home, UserRound, Search, Settings, Target, TriangleAlert, Flame } from 'lucide-react';
 import { motion, MotionConfig } from 'framer-motion';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Bar, Button, Go, Ring, Seg } from './components/ui';
@@ -12,6 +12,7 @@ import { developer, supportUrl } from './content/about';
 import { syncAppearance, syncWidgets } from './lib/widget-sync';
 import { dismissFullscreenVideo } from './lib/video-back';
 import { LESSONS } from './content/lessons';
+import { useDesktopLayout, windowsDesktop } from './lib/desktop';
 import { HomeScreen } from './screens/Home';
 const Learn = lazy(()=>import('./screens/Learn'));
 const Practice = lazy(()=>import('./screens/Practice'));
@@ -35,6 +36,7 @@ function Onboard(){const [step,setStep]=useState(0), [name,setName]=useState('')
  return <form className="entry setup" onSubmit={e=>{e.preventDefault();if(!name.trim())return;update(d=>({...d,profile:{...d.profile,name:name.trim(),level,goal,setup:true},settings:{...d.settings,theme}}));move('/',{replace:true});}}><h1>Let's set you up</h1><p className="muted">You can change all of this later in Settings.</p><label className="label-block mt-4">What should we call you?<input className="input" required maxLength={48} placeholder="Your name" value={name} onChange={e=>setName(e.target.value)}/></label><strong>Your level</strong><Seg label="Level" value={level} values={['Beginner','Intermediate','Advanced']} set={setLevel}/><strong>Daily goal</strong><Seg label="Daily goal" value={goal} values={[5,10,20]} labels={['5 min','10 min','20 min']} set={setGoal}/><strong>Theme</strong><Seg label="Theme" value={theme} values={['system','light','dark']} labels={['System','Light','Dark']} set={v=>{setTheme(v);document.documentElement.dataset.theme=v==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;}}/><Button className="btn-block mt-4 setup-continue" type="submit">Continue</Button></form>;
 }
 function Shell(){const location=useLocation(), navigate=useNavigate(), content=useRef<HTMLElement>(null), lastBack=useRef(0);
+ const layout=useDesktopLayout();
  const [exit,setExit]=useState(false), problem=useData(s=>s.problem), [notice,setNotice]=useState(true);
  useEffect(()=>{content.current?.scrollTo({top:0,behavior:'instant'});},[location.pathname,location.search]);
  useEffect(()=>{if(!Capacitor.isNativePlatform())return;const sub=App.addListener('backButton',()=>{if(dismissFullscreenVideo())return;const dialog=document.querySelector<HTMLDialogElement>('dialog[open]:not(.offline-video)');if(dialog){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return;}
@@ -47,10 +49,37 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  const open=(url:string)=>{void scheme.then(value=>{if(active&&value&&(url===`${value}://practice`||url===`${value}://practice/`))navigate('/practice');});};
  const sub=App.addListener('appUrlOpen',({url})=>open(url));void App.getLaunchUrl().then(value=>{if(value?.url)open(value.url);}).catch(()=>{});
  return()=>{active=false;void sub.then(s=>s.remove());};},[navigate]);
+ useEffect(()=>{
+  if(!windowsDesktop)return;
+  function onKey(event: KeyboardEvent){
+   if(event.defaultPrevented||event.isComposing||event.repeat||document.querySelector('dialog[open]'))return;
+   const editing=event.target instanceof HTMLElement&&Boolean(event.target.closest('input, textarea, select, [contenteditable]'));
+   if(!editing&&event.altKey&&!event.ctrlKey&&!event.shiftKey&&!event.metaKey&&event.key==='ArrowLeft'&&window.history.state?.idx>0){event.preventDefault();navigate(-1);return;}
+   if(!event.ctrlKey||event.altKey||event.shiftKey||event.metaKey)return;
+   const lower=event.key.toLowerCase();
+   const destination=lower==='k'?'/library/search':lower===','?'/profile/settings':/^[1-5]$/.test(lower)?tabs[Number(lower)-1][0]:null;
+   if(!destination)return;
+   event.preventDefault();
+   if(lower==='k'){
+    const search=document.getElementById('global-search');
+    if(search){search.focus();return;}
+    navigate(destination);return;
+   }
+   navigate(destination);requestAnimationFrame(()=>content.current?.focus({preventScroll:true}));
+  }
+  window.addEventListener('keydown',onKey);
+  return()=>window.removeEventListener('keydown',onKey);
+ },[navigate]);
  const isTab=tabs.some(t=>t[0]===location.pathname);
- return <div className="app-shell">{exit&&<div role="status" className="toast-local">Press back again to exit</div>}<main ref={content} className="app-content" id="main">{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
+ const navigation=<nav className={`tab-bar${windowsDesktop?' desktop-nav':''}${windowsDesktop&&!isTab?' desktop-deep-nav':''}`} aria-label="Main navigation">
+  {windowsDesktop&&<><div className="desktop-brand"><img src="./logo-mark.svg" alt=""/><div><strong>Syntax</strong><small>Windows edition</small></div></div><span className="desktop-nav-heading">STUDY</span></>}
+  {tabs.map(([path,Icon,label],index)=><NavLink key={path} className={({isActive})=>`tab-item ${isActive?'active':''}`} end={!windowsDesktop||path==='/'} to={path} aria-keyshortcuts={windowsDesktop?`Control+${index+1}`:undefined} onClick={()=>{if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});}}><Icon size={21}/><span>{label}</span>{windowsDesktop&&<kbd className="desktop-key" aria-hidden="true">Ctrl {index+1}</kbd>}</NavLink>)}
+  {windowsDesktop&&<div className="desktop-utilities"><NavLink to="/library/search" aria-keyshortcuts="Control+K" className="desktop-utility"><Search size={18}/>Search<kbd aria-hidden="true">Ctrl K</kbd></NavLink><NavLink to="/profile/settings" aria-keyshortcuts="Control+," className="desktop-utility"><Settings size={18}/>Settings<kbd aria-hidden="true">Ctrl ,</kbd></NavLink><div className="desktop-status"><span/>Offline workspace</div></div>}
+ </nav>;
+ return <div className={`app-shell${windowsDesktop?' syntax-desktop':''}`} data-desktop-layout={windowsDesktop?layout:undefined}>
+  {windowsDesktop&&<><a className="desktop-skip" href="#main" onClick={event=>{event.preventDefault();content.current?.focus();}}>Skip to content</a>{navigation}</>}{exit&&<div role="status" className="toast-local">Press back again to exit</div>}<main ref={content} className="app-content" id="main" tabIndex={windowsDesktop?-1:undefined}>{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
  <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
- </Routes></Suspense></main>{isTab&&<nav className="tab-bar" aria-label="Main navigation">{tabs.map(([path,Icon,label])=><NavLink key={path} className={({isActive})=>`tab-item ${isActive?'active':''}`} end to={path} onClick={()=>{if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});}}><Icon size={21}/>{label}</NavLink>)}</nav>}</div>;
+ </Routes></Suspense></main>{!windowsDesktop&&isTab&&navigation}</div>;
 }
 export function Root(){const {ready,firstRun,settings,setup}=useData(s=>({ready:s.ready,firstRun:s.firstRun,settings:s.data.settings,setup:s.data.profile.setup}));const [elapsed,setElapsed]=useState(0),[loaded,setLoaded]=useState(false),[loadError,setLoadError]=useState(false);const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);
  useEffect(()=>{let active=true;void Promise.all([initialize(),warmLearning()]).then(()=>{if(active){setLoaded(true);syncWidgets(useData.getState().data,LESSONS.length);}}).catch(()=>{if(active)setLoadError(true);});const un=useData.subscribe((next,prev)=>{if(next.savedAt!==prev.savedAt)syncWidgets(next.data,LESSONS.length);});const media=matchMedia('(prefers-color-scheme: dark)');const handler=()=>setSystemDark(media.matches);media.addEventListener('change',handler);return()=>{active=false;media.removeEventListener('change',handler);un();};},[]);

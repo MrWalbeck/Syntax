@@ -26,6 +26,7 @@ async function open() {
     page.setDefaultTimeout(12000);
     if (mode === 'persist') {
       await page.getByRole('heading', { name: 'Android Transfer QA' }).waitFor();
+      assert.equal(await page.locator('.syntax-desktop').getAttribute('data-desktop-layout'), 'focus');
       return;
     }
     await page.getByRole('button', { name: 'Skip' }).click();
@@ -35,6 +36,28 @@ async function open() {
     await nav.getByRole('link', { name: 'Home' }).waitFor();
     await fs.mkdir('qa-output', { recursive: true });
     await page.screenshot({ path: 'qa-output/Syntax-Windows-Home.png', animations: 'disabled' });
+    const workspace = page.locator('.syntax-desktop');
+    const win = page.viewportSize() ?? await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    assert.ok(win.width >= 820, 'The test must run at a wide desktop size');
+    assert.equal(await nav.evaluate((element) => getComputedStyle(element).flexDirection), 'column');
+    assert.equal(await page.locator('.page-home').evaluate((element) => getComputedStyle(element).display), 'grid');
+    await page.keyboard.press('Control+2');
+    await page.waitForURL('**#/learn');
+    await page.keyboard.press('Control+k');
+    await page.waitForURL('**#/library/search');
+    await page.waitForFunction(() => document.activeElement?.id === 'global-search');
+    await page.keyboard.type('noun');
+    assert.equal(await page.getByRole('searchbox', { name: 'Search Syntax' }).inputValue(), 'noun');
+    await page.keyboard.press('Control+,');
+    await page.waitForURL('**#/profile/settings');
+    await page.keyboard.press('Alt+ArrowLeft');
+    await page.waitForURL('**#/library/search');
+    await page.keyboard.press('Control+1');
+    await page.waitForURL('**#/');
+    await page.setViewportSize({ width: 680, height: 690 });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.desktop-nav')).flexDirection==='row');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 680);
+    await page.setViewportSize(win);
     for (const name of ['Learn', 'Practice', 'Progress', 'Profile']) {
       await nav.getByRole('link', { name, exact: true }).click();
       await page.locator('main h1').first().waitFor();
@@ -64,6 +87,12 @@ async function open() {
     await page.getByRole('heading', { name: 'Settings' }).waitFor();
     assert.equal(await page.getByText('Daily reminder', { exact: true }).count(), 0);
     assert.equal(await page.getByText('Haptics', { exact: true }).count(), 0);
+    await page.getByRole('button', { name: 'Focus', exact: true }).click();
+    assert.equal(await workspace.getAttribute('data-desktop-layout'), 'focus');
+    await page.keyboard.press('Control+1');
+    await page.waitForURL('**#/');
+    assert.equal(await page.locator('.page-home').evaluate((element) => getComputedStyle(element).display), 'flex');
+    await page.screenshot({ path: 'qa-output/Syntax-Windows-Focus-Layout.png', animations: 'disabled' });
     await page.goto('syntax://app/index.html#/profile/backup');
     const backupButton = page.getByRole('button', { name: /export backup/i });
     await backupButton.waitFor();

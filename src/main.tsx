@@ -4,4 +4,5 @@ import { HashRouter } from 'react-router-dom';
 import { Root } from './root';
 import './theme.css';
 import './app.css';
+import './desktop.css';
 createRoot(document.getElementById('root')!).render(<StrictMode><HashRouter><Root/></HashRouter></StrictMode>);
