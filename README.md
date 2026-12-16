@@ -18,15 +18,27 @@ No account, ads, or analytics inside the app.
 - **Quick start:** Watch the offline walkthrough in Profile → Help and support → How to use Syntax. Use the in-app Fullscreen control for a larger view.
 - **Keep your work:** Save notes, bookmarks, and progress. Export a backup you can restore later.
 
+**Download the latest release (free):** [Windows (x64) Setup](https://github.com/MrWalbeck/Syntax/releases/download/v1.5.3/Syntax-1.5.3-Windows-x64-Setup.exe) · [Android APK](https://github.com/MrWalbeck/Syntax/releases/download/v1.5.3/Syntax-1.5.3-Android.apk)
+
 ## Screenshots
 
+**On Windows** — the desktop app in dark mode.
+
+| Home | Tree Visualizer |
+| --- | --- |
+| <img src="docs/screenshots/readme-windows-home-dark.png" width="420" alt="Syntax Home on Windows in dark mode with fictional study progress"> | <img src="docs/screenshots/readme-windows-tree-dark.png" width="420" alt="Tree Visualizer on Windows in dark mode with a parsed sentence tree"> |
+| **Practice** | **Learn** |
+| <img src="docs/screenshots/readme-windows-practice-dark.png" width="420" alt="Quick quiz question on Windows in dark mode"> | <img src="docs/screenshots/readme-windows-learn-dark.png" width="420" alt="Lesson list on Windows in dark mode"> |
+
+**On Android**
+
 <p>
-  <img src="docs/screenshots/readme-home-light.png" width="225" alt="Syntax Home screen with fictional study progress">
-  <img src="docs/screenshots/readme-tree-light.png" width="225" alt="Tree Visualizer in Light mode">
-  <img src="docs/screenshots/readme-practice-dark.png" width="225" alt="Practice modes in Dark mode">
+  <img src="docs/screenshots/readme-home-light.png" width="225" alt="Syntax Home screen on Android with fictional study progress">
+  <img src="docs/screenshots/readme-tree-light.png" width="225" alt="Tree Visualizer on Android in Light mode">
+  <img src="docs/screenshots/readme-practice-dark.png" width="225" alt="Practice modes on Android in Dark mode">
 </p>
 
-Browser previews with fictional study data. Android system bars and launcher widgets are not shown.
+All screenshots use fictional study data. Android system bars and launcher widgets are not shown.
 
 ## 📲 Install on Android (class)
 
@@ -42,9 +54,9 @@ Browser previews with fictional study data. Android system bars and launcher wid
 
 GitHub and the APK download need an internet connection. The installed app stays offline and does not check for updates in the background.
 
-## Install on Windows (x64)
+## 💻 Install on Windows (x64)
 
-1. Go to the [Syntax 1.5.3 release](https://github.com/MrWalbeck/Syntax/releases/tag/v1.5.3) and download `Syntax-1.5.3-Windows-x64-Setup.exe` under **Assets**.
+1. Download [`Syntax-1.5.3-Windows-x64-Setup.exe`](https://github.com/MrWalbeck/Syntax/releases/download/v1.5.3/Syntax-1.5.3-Windows-x64-Setup.exe) from the [Syntax 1.5.3 release](https://github.com/MrWalbeck/Syntax/releases/tag/v1.5.3).
 2. Open Setup and choose **Next**, **Install**, then **Finish**. Choose the current-user option if you only want to install Syntax for yourself.
 3. Leave **Run Syntax** checked to open the app after setup. You can also open it from the Start menu or desktop shortcut. The app works offline once installed.
 
