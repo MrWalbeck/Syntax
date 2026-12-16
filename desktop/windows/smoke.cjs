@@ -34,6 +34,7 @@ async function open() {
     await page.getByRole('button', { name: 'Continue' }).click();
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
     await nav.getByRole('link', { name: 'Home' }).waitFor();
+    assert.equal(await page.locator('.update-notice').count(), 0, 'Android update messaging must not appear on Windows');
     await fs.mkdir('qa-output', { recursive: true });
     await page.screenshot({ path: 'qa-output/Syntax-Windows-Home.png', animations: 'disabled' });
     const workspace = page.locator('.syntax-desktop');
