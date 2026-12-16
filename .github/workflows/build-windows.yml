@@ -50,7 +50,7 @@ jobs:
       - name: Check real Windows install, app and uninstall
         run: ./smoke.ps1
         working-directory: desktop/windows
-      - name: Save Windows app screenshots
+      - name: Save Windows installer and app screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:

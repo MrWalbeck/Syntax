@@ -1,0 +1,51 @@
+{
+  "appName": "Syntax",
+  "version": "1.5.3",
+  "developer": "Syed Rameez Haider Rizvi",
+  "schema": 1,
+  "exportedAt": "2026-12-16T16:55:00.000Z",
+  "data": {
+    "profile": {
+      "name": "Android Transfer QA",
+      "avatar": 0,
+      "level": "Beginner",
+      "goal": 10,
+      "setup": true
+    },
+    "settings": {
+      "theme": "dark",
+      "size": "m",
+      "motion": false,
+      "haptics": true,
+      "sound": false,
+      "reminder": ""
+    },
+    "progress": {
+      "xp": 5,
+      "completed": [],
+      "positions": {},
+      "lastLesson": "",
+      "seconds": {},
+      "days": [
+        "2026-12-16"
+      ],
+      "streakBest": 1,
+      "daily": [],
+      "built": []
+    },
+    "notes": [],
+    "bookmarks": [],
+    "history": [],
+    "favorites": [],
+    "custom": [],
+    "reviews": {},
+    "answers": [
+      {
+        "id": "bank-node-u1-04",
+        "topic": "Foundations",
+        "correct": true,
+        "when": 1797440128795
+      }
+    ]
+  }
+}

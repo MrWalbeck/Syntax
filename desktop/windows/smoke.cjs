@@ -25,7 +25,7 @@ async function open() {
     const mode = process.argv[2];
     page.setDefaultTimeout(12000);
     if (mode === 'persist') {
-      await page.getByText(/Syntax QA/).first().waitFor();
+      await page.getByRole('heading', { name: 'Android Transfer QA' }).waitFor();
       return;
     }
     await page.getByRole('button', { name: 'Skip' }).click();
@@ -60,6 +60,10 @@ async function open() {
     assert.ok(video.width > 0 && video.time > 0, 'Offline video did not play');
     const licenseLength = await page.evaluate(async () => (await (await fetch('./third-party-licenses.txt')).text()).length);
     assert.ok(licenseLength > 1000, 'License notices did not load');
+    await page.goto('syntax://app/index.html#/profile/settings');
+    await page.getByRole('heading', { name: 'Settings' }).waitFor();
+    assert.equal(await page.getByText('Daily reminder', { exact: true }).count(), 0);
+    assert.equal(await page.getByText('Haptics', { exact: true }).count(), 0);
     await page.goto('syntax://app/index.html#/profile/backup');
     const backupButton = page.getByRole('button', { name: /export backup/i });
     await backupButton.waitFor();
@@ -68,6 +72,21 @@ async function open() {
     const download = await downloadPromise;
     const backup = JSON.parse(await fs.readFile(await download.path(), 'utf8'));
     assert.match(JSON.stringify(backup), /Syntax QA/);
+    await page.locator('input[type=file]').setInputFiles({ name: 'roundtrip.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
+    await page.getByRole('button', { name: 'Restore backup', exact: true }).click();
+    await page.getByText('Backup restored.', { exact: true }).waitFor();
+    const androidBackupPath = path.resolve(__dirname, 'fixtures/android-1.5.3-qa-backup.json');
+    const fromAndroid = JSON.parse(await fs.readFile(androidBackupPath, 'utf8'));
+    await page.locator('input[type=file]').setInputFiles(androidBackupPath);
+    await page.getByRole('button', { name: 'Restore backup', exact: true }).click();
+    await page.getByText('Backup restored.', { exact: true }).waitFor();
+    const reExport = page.waitForEvent('download');
+    await backupButton.click();
+    const imported = JSON.parse(await fs.readFile(await (await reExport).path(), 'utf8'));
+    assert.equal(imported.data.profile.name, fromAndroid.data.profile.name);
+    assert.deepEqual(imported.data.answers, fromAndroid.data.answers);
+    assert.equal(imported.data.progress.xp, fromAndroid.data.progress.xp);
+    assert.equal(imported.data.settings.theme, fromAndroid.data.settings.theme);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch((e) => { console.error(e); process.exitCode = 1; });
