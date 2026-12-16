@@ -2,9 +2,17 @@
 
 # Syntax
 
-An offline Android study app for English sentence structure. Learn the course, build and inspect syntax trees, and keep track of practice on your phone. No account, ads, or analytics inside the app.
+## 📚 About Syntax
 
-- **Learn:** 18 short lessons, eight optional course videos (English or Urdu narration with English text), 119 worked trees, and a 209-term glossary.
+Syntax is an offline Android app for learning English syntax.
+
+- Explore sentence structure with interactive syntax trees.
+- Work through step-by-step lessons and practice quizzes.
+- Watch selected lessons with English or Urdu audio and English captions.
+
+No account, ads, or analytics inside the app.
+
+- **Learn:** 18 short lessons, eight optional videos, 119 worked trees, and a 209-term glossary.
 - **Practice:** 311 questions in seven formats, exam mode, and spaced flashcard review.
 - **Analyze:** Build your own bracket tree or ask for a rule-based first pass on an English sentence. Complex or ambiguous sentences can have other valid analyses.
 - **Quick start:** Watch the offline walkthrough in Profile → Help and support → How to use Syntax. Use the in-app Fullscreen control for a larger view.
@@ -20,7 +28,7 @@ An offline Android study app for English sentence structure. Learn the course, b
 
 Browser previews with fictional study data. Android system bars and launcher widgets are not shown.
 
-## Install on Android (class)
+## 📲 Install on Android (class)
 
 1. Open **Releases** on this page and tap the latest release's `.apk` under **Assets** to download it. (The source ZIP is for reading the code, not for installing.)
 2. Tap the downloaded file and choose **Install**. If Android asks, allow installs from your browser or Files app just this once. Android 7.0 or newer is required.
