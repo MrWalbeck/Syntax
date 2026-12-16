@@ -4,7 +4,7 @@
 
 ## 📚 About Syntax
 
-Syntax is an offline Android app for learning English syntax.
+Syntax is an offline app for learning English syntax on Android and Windows (x64).
 
 - Explore sentence structure with interactive syntax trees.
 - Work through step-by-step lessons and practice quizzes.
@@ -34,7 +34,7 @@ Browser previews with fictional study data. Android system bars and launcher wid
 2. Tap the downloaded file and choose **Install**. If Android asks, allow installs from your browser or Files app just this once. Android 7.0 or newer is required.
 3. Open **Syntax** and start. The app works fully offline after install.
 
-## Update an existing install
+## Update an existing Android install
 
 1. In the installed app, open **Profile → Backup and restore → Export backup file** and keep the `.json` somewhere outside Syntax.
 2. Download the newer `.apk` from the same release channel and tap **Update**. Updates require the same app ID and signing key. If you are moving from an older test or unrecognized build, see the migration guide before installing.
@@ -42,7 +42,19 @@ Browser previews with fictional study data. Android system bars and launcher wid
 
 GitHub and the APK download need an internet connection. The installed app stays offline and does not check for updates in the background.
 
-## Build and check the source
+## Install on Windows (x64)
+
+1. Go to the [Syntax 1.5.3 release](https://github.com/MrWalbeck/Syntax/releases/tag/v1.5.3) and download `Syntax-1.5.3-Windows-x64-Setup.exe` under **Assets**.
+2. Open Setup and choose **Next**, **Install**, then **Finish**. Choose the current-user option if you only want to install Syntax for yourself.
+3. Leave **Run Syntax** checked to open the app after setup. You can also open it from the Start menu or desktop shortcut. The app works offline once installed.
+
+The installer is unsigned, so Windows may show an **Unknown Publisher** or **Microsoft Defender SmartScreen** warning. Only download it from this repository's Releases page. This build is for x64 PCs; it is not a native ARM64 or 32-bit build.
+
+**Desktop controls:** At wider window sizes, the sidebar stays visible and the Workspace layout puts study cards side by side. Choose **Settings → Desktop layout → Focus** for a narrower reading column. Syntax remembers your layout on that PC. Press **Ctrl+1** through **Ctrl+5** to open Home, Learn, Practice, Progress or Profile, **Ctrl+K** to search, and **Ctrl+,** to open Settings.
+
+To move study progress from Android, first export a `.json` file via **Profile → Backup and restore → Export backup file**. Move that file to your PC, then open **Profile → Backup and restore → Restore from file** in Windows Syntax. Restoring a backup replaces existing study data on that installation. Android widgets, haptics, and scheduled Android reminders are not part of the Windows app.
+
+## Build and check the Android source
 
 Use Node.js 22.12 or newer in the Node 22 line, JDK 21, and Android SDK Platform/Build Tools 34. Set `JAVA_HOME` and `ANDROID_HOME`, and accept the Android SDK licenses.
 
@@ -63,6 +75,20 @@ The developer-only APK is under `android/app/build/outputs/apk/debug/` from the 
 - [`src/lib`](src/lib): local parser and tree tools
 - [`android`](android): Android shell, manifest, launchers, widgets and native bridge
 - [Changelog](CHANGELOG.md) · [Release checklist](docs/RELEASING.md) · [Backup and update guide](docs/UPDATING.md) · [Android test checklist](docs/QA-ON-ANDROID.md)
+
+## Build Windows Setup from source
+
+On a Windows x64 build machine, use Node.js 22.12 or newer in the Node 22 line. From the repository root:
+
+```sh
+npm ci
+npm run build -- --base ./
+npm --prefix desktop/windows ci
+npm --prefix desktop/windows run prepareAssets
+npm --prefix desktop/windows run dist
+```
+
+The installer is written to `desktop/windows/out/`. The Windows workflow checks the actual installer wizard, app launch, offline media, backup transfer, data persistence, and uninstall. The Android release uses its own build and signing path.
 
 ## License
 
