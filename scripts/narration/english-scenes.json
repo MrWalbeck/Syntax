@@ -1,0 +1,46 @@
+{
+  "u1l2": [
+    "Start with the whole clause. \"The cat\" is the subject, and \"sat on the mat\" is the predicate.",
+    "Now look inside the verb phrase. On the mat is headed by on. It is a prepositional phrase, not another clause.",
+    "A clause is organized around a predicate. A phrase has a head and can sit inside a clause. Here, arrived is the predicate."
+  ],
+  "u2l1": [
+    "The whole subject is the letter from her friend. It acts as one noun phrase.",
+    "Letter is the head noun. The is its determiner. From her friend adds information about the letter.",
+    "Replace the whole noun phrase: \"The letter from her friend arrived\" becomes \"It arrived.\" That supports the grouping."
+  ],
+  "u2l2": [
+    "She is the subject. Is reading a novel is the verb phrase. They sit side by side under S.",
+    "Inside the VP, is is the auxiliary. Reading is the main verb. A novel is the object noun phrase.",
+    "A different verb can take two objects. In gave him a book, him is the recipient and a book is what was given."
+  ],
+  "u2l5": [
+    "Rely in this sense selects an on-phrase that identifies what someone depends on. On his friends is a complement.",
+    "In the library gives the place of the listening. You can say they listened without changing the sense of listened.",
+    "To the teacher is a selected listening target, although people can say they listened without naming it. Removal alone is not enough.",
+    "Try the removal test on put. \"She put the book\" feels unfinished in the placing sense. \"On the shelf\" supplies the destination that put needs."
+  ],
+  "u3l2": [
+    "Label the words first: determiner, noun, verb, determiner, noun. Keep them in the order you hear them.",
+    "Group the cat and the mouse into noun phrases. Then group chased with its object the mouse into the verb phrase.",
+    "Connect the subject noun phrase and the verb phrase under S, the clause node. Check that each word is used once and no branches cross.",
+    "Try a new sentence. \"A child\" is the subject noun phrase. \"The door\" goes with \"opened\" inside the verb phrase, not inside the subject."
+  ],
+  "u3l4": [
+    "Who had the telescope? If I used it to see, with the telescope attaches to the verb phrase, beside the object noun phrase.",
+    "If the man had the telescope, with the telescope attaches inside the object noun phrase. Now it describes the man.",
+    "The words did not change. Only the attachment of the prepositional phrase changed. Paraphrase each reading before drawing its tree."
+  ],
+  "u3l5": [
+    "In \"Who called?\", who is the subject. It is already in the subject slot. There is no inserted do.",
+    "In \"What did you see?\", what is the object of see. You remains the subject, and did comes before it.",
+    "Did she call you? also starts with the auxiliary. Did carries the tense, so the main verb uses its base form, call.",
+    "Check the object with an answer: \"I saw a bird.\" \"A bird\" follows \"saw.\" That is the object slot filled by \"what\" in the question."
+  ],
+  "u4l2": [
+    "In \"The book I read was good\", \"I read\" helps identify the book. This relative clause is inside the subject noun phrase.",
+    "In \"I think she knows\", \"she knows\" tells you what the person thinks. Think selects that content clause inside the verb phrase.",
+    "That can mark a content clause: I think that she is right. Look at what the clause does. The marker alone does not tell you its job.",
+    "Try one more relative clause. \"Who teaches syntax\" tells us which woman. It belongs with the noun \"woman,\" not directly with the verb \"know.\""
+  ]
+}

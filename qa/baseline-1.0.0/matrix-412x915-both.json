@@ -1,0 +1,953 @@
+[
+  {
+    "name": "Loading",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Syntax",
+      "launch": "first"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Welcome",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Understand every sentence"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Welcome-2",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Learn step by step"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Welcome-3",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Practice and track progress"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Setup",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Let's set you up"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Main",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Rameez",
+      "main": 1074
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Learn",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Learn",
+      "main": 851
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Lesson",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "The Noun Phrase",
+      "main": 941
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Tree-Visualizer",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Tree Visualizer",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Tree-Builder",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Tree Builder",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Analysis",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Sentence Analysis",
+      "main": 988
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Practice-Hub",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Practice",
+      "main": 930
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Practice",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Question 1 of 10",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Results",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Quiz complete",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Flashcards",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Flashcards",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Glossary",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Glossary",
+      "main": 16833
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Notes",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Notes and bookmarks",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Empty",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Notes and bookmarks",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Search",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Search",
+      "main": 4018
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Progress",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Progress",
+      "main": 1295
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Achievements",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Achievements",
+      "main": 1556
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Profile",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Profile",
+      "main": 851
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Settings",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Settings",
+      "main": 1001
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Backup",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Backup and restore",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Support",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Help and support",
+      "main": 1205
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Report",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Report a problem",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Privacy",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Privacy policy",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "About",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "About",
+      "main": 1569
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Widgets",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Home screen widgets",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Error",
+    "theme": "dark",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "dark",
+      "header": "Something went wrong",
+      "main": 935
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Loading",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "launch": "returning"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Welcome",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Understand every sentence"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Welcome-2",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Learn step by step"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Welcome-3",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Practice and track progress"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Setup",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Let's set you up"
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Main",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Rameez",
+      "main": 1074
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Learn",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Learn",
+      "main": 851
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Lesson",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "The Noun Phrase",
+      "main": 941
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Tree-Visualizer",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Tree Visualizer",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Tree-Builder",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Tree Builder",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Analysis",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Sentence Analysis",
+      "main": 988
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Practice-Hub",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Practice",
+      "main": 930
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Practice",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Question 1 of 10",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Results",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Quiz complete",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Flashcards",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Flashcards",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Glossary",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Glossary",
+      "main": 16833
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Notes",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Notes and bookmarks",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Empty",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Notes and bookmarks",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Search",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Search",
+      "main": 4018
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Progress",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Progress",
+      "main": 1295
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Achievements",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Achievements",
+      "main": 1556
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Profile",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Profile",
+      "main": 851
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Settings",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Settings",
+      "main": 1001
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Backup",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Backup and restore",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Support",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Help and support",
+      "main": 1205
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Report",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Report a problem",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Privacy",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Privacy policy",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "About",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "About",
+      "main": 1569
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Widgets",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Home screen widgets",
+      "main": 915
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  },
+  {
+    "name": "Error",
+    "theme": "light",
+    "width": 412,
+    "height": 915,
+    "metrics": {
+      "w": 412,
+      "inner": 412,
+      "theme": "light",
+      "header": "Something went wrong",
+      "main": 935
+    },
+    "errors": [],
+    "ext": [],
+    "status": "captured"
+  }
+]

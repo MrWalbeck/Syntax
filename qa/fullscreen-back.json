@@ -1,0 +1,12 @@
+{
+  "offline": true,
+  "bridge": "simulated Capacitor listener in Chrome, not a real Android handset",
+  "checks": [
+    "First Capacitor Android backButton event closes fullscreen, preserves lesson, video element, position and Urdu choice",
+    "Exiting fullscreen during active playback keeps the same media playing in the lesson",
+    "Second Android Back follows normal lesson history",
+    "Walkthrough also exits fullscreen before its route; browser Escape works"
+  ],
+  "errors": [],
+  "outside": []
+}

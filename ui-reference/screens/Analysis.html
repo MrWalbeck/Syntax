@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syntax Sentence Analysis</title>
+
+</head>
+<body>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.p{width:390px;height:844px;box-sizing:border-box;background:#1F1D1A;color:#FAF7F2;font-family:'Inter',system-ui,sans-serif;position:relative;overflow:hidden;padding:56px 20px 0}
+.p h1,.p h2,.serif{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0}
+.c{background:#2A2724;border:1px solid #3A3631;border-radius:18px;padding:16px}
+.m{color:#A39D93;font-size:13px}.a{color:#DB6A33}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;background:#DB6A33;color:#1F1D1A;font-weight:600;font-size:16px;border:0;width:100%;font-family:inherit}
+.row{display:flex;align-items:center;gap:12px}
+.bar{height:8px;border-radius:8px;background:#3A3631;overflow:hidden}.bar i{display:block;height:100%;background:#DB6A33;border-radius:8px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:#24211F;border-top:1px solid #3A3631;display:flex;padding:10px 8px 0;box-sizing:border-box}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#A39D93}
+.tabs .on{color:#DB6A33;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:#2A2724;border:1px solid #3A3631;font-size:13px}
+</style>
+
+<div class="p">
+<div class="row" style="justify-content:space-between;height:34px"><div style="width:30px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></div><h2 style="font-size:23px">Sentence Analysis</h2><div style="width:30px;display:flex;justify-content:flex-end"></div></div>
+<div class="c" style="margin-top:16px"><div class="m">Your sentence</div><div style="font-size:19px;margin-top:4px">She is reading a novel.</div></div>
+<div class="c" style="margin-top:12px;padding:10px 6px;display:flex;justify-content:center"><svg width="350" height="225" viewBox="0 0 350 225"><line x1="200" y1="30" x2="50" y2="90" stroke="#6B645C" stroke-width="1.5"/><line x1="200" y1="30" x2="235" y2="90" stroke="#6B645C" stroke-width="1.5"/><line x1="50" y1="90" x2="50" y2="150" stroke="#6B645C" stroke-width="1.5"/><line x1="235" y1="90" x2="160" y2="150" stroke="#6B645C" stroke-width="1.5"/><line x1="235" y1="90" x2="235" y2="150" stroke="#6B645C" stroke-width="1.5"/><line x1="235" y1="90" x2="310" y2="150" stroke="#6B645C" stroke-width="1.5"/><circle cx="200" cy="30" r="17" fill="#2A2724" stroke="#DB6A33" stroke-width="1.5"/><text x="200" y="34" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="600" font-family="Inter">S</text><circle cx="50" cy="90" r="17" fill="#2A2724" stroke="#DB6A33" stroke-width="1.5"/><text x="50" y="94" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="600" font-family="Inter">NP</text><circle cx="235" cy="90" r="17" fill="#2A2724" stroke="#DB6A33" stroke-width="1.5"/><text x="235" y="94" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="600" font-family="Inter">VP</text><circle cx="50" cy="150" r="17" fill="#2A2724" stroke="#DB6A33" stroke-width="1.5"/><text x="50" y="154" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="600" font-family="Inter">Pron</text><circle cx="160" cy="150" r="17" fill="#2A2724" stroke="#DB6A33" stroke-width="1.5"/><text x="160" y="154" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="600" font-family="Inter">Aux</text><circle cx="235" cy="150" r="17" fill="#2A2724" stroke="#DB6A33" stroke-width="1.5"/><text x="235" y="154" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="600" font-family="Inter">V</text><circle cx="310" cy="150" r="17" fill="#2A2724" stroke="#DB6A33" stroke-width="1.5"/><text x="310" y="154" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="600" font-family="Inter">NP</text><text x="50" y="205" text-anchor="middle" fill="#FAF7F2" font-size="14" font-family="Inter">She</text><text x="160" y="205" text-anchor="middle" fill="#FAF7F2" font-size="14" font-family="Inter">is</text><text x="235" y="205" text-anchor="middle" fill="#FAF7F2" font-size="14" font-family="Inter">reading</text><text x="310" y="205" text-anchor="middle" fill="#FAF7F2" font-size="14" font-family="Inter">a novel</text></svg></div>
+<div class="c" style="margin-top:12px;padding:6px 16px"><div class="serif" style="font-size:20px;padding-top:8px">Key info</div><div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid #3A3631"><span class="m" style="font-size:14px">Subject</span><span style="font-size:14px;font-weight:600">She</span></div><div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid #3A3631"><span class="m" style="font-size:14px">Predicate</span><span style="font-size:14px;font-weight:600">is reading a novel</span></div><div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid #3A3631"><span class="m" style="font-size:14px">Sentence type</span><span style="font-size:14px;font-weight:600">Declarative</span></div><div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid #3A3631"><span class="m" style="font-size:14px">Pattern</span><span style="font-size:14px;font-weight:600">SVO</span></div><div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid #3A3631"><span class="m" style="font-size:14px">Clauses</span><span style="font-size:14px;font-weight:600">1</span></div></div>
+<div class="row" style="gap:12px;margin-top:16px"><div style="flex:1"><div class="btn" style="background:transparent;border:1px solid #3A3631;color:#FAF7F2;font-weight:500">Try another</div></div><div class="btn" style="flex:1">Take a quiz</div></div>
+
+</div>
+
+
+</body>
+</html>

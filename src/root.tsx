@@ -1,0 +1,67 @@
+import { Component, Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { App } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
+import { StatusBar, Style } from '@capacitor/status-bar';
+import { BookOpen, ChartNoAxesColumn, Check, Home, UserRound, Target, TriangleAlert, Flame } from 'lucide-react';
+import { motion, MotionConfig } from 'framer-motion';
+import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Bar, Button, Go, Ring, Seg } from './components/ui';
+import { flush, initialize, useData, type Theme } from './store/data';
+import { developer, supportUrl } from './content/about';
+import { syncAppearance, syncWidgets } from './lib/widget-sync';
+import { dismissFullscreenVideo } from './lib/video-back';
+import { LESSONS } from './content/lessons';
+import { HomeScreen } from './screens/Home';
+const Learn = lazy(()=>import('./screens/Learn'));
+const Practice = lazy(()=>import('./screens/Practice'));
+const Tools = lazy(()=>import('./screens/Tools'));
+const Library = lazy(()=>import('./screens/Library'));
+const Profile = lazy(()=>import('./screens/Profile'));
+const tabs = [['/',Home,'Home'],['/learn',BookOpen,'Learn'],['/practice',Target,'Practice'],['/progress',ChartNoAxesColumn,'Progress'],['/profile',UserRound,'Profile']] as const;
+const entryCopy = [['Understand every sentence','Short lessons, interactive trees and practice quizzes. Works fully offline.'],['Learn step by step','Four units, from parts of speech to complex clauses.'],['Practice and track progress','Quizzes, flashcards, streaks and achievements keep you going.']] as const;
+const startTime=performance.now();
+let dataModules:Promise<unknown>|undefined;
+const warmLearning=()=>dataModules??=import('./content/questions');
+class Boundary extends Component<{children:ReactNode},{failed:boolean}> {
+ state={failed:false};
+ static getDerivedStateFromError(){return {failed:true};}
+ render(){return this.state.failed?<ErrorPage/>:this.props.children;}
+}
+function ErrorPage(){return <div className="entry intro error-screen"><span className="error-mark"><TriangleAlert size={39} className="accent"/></span><h2>Something went wrong</h2><p className="muted">Restart the app, and if this keeps happening, let us know.</p><Button onClick={()=>{window.location.hash='/';window.location.reload();}}>Restart</Button><a className="linkline" href={supportUrl}>Contact support</a></div>;}
+function Launch({full}:{full:boolean}){const reduce=useData(s=>s.data.settings.motion);const [t,setT]=useState(0);useEffect(()=>{const timer=setInterval(()=>setT(performance.now()-startTime),70);return()=>clearInterval(timer);},[]);const msgs=['Preparing lessons...','Loading practice sets...','Almost ready...'];return <div className={`entry intro ${full?'intro-full':'intro-short'}`} aria-label="Syntax loading">{full?<><div className="intro-trace"><img src={reduce?'./logo-mark.svg':'./syntax-logo-draw.svg'} alt=""/></div><h1>Syntax</h1><p className="muted">Learn. Analyze. Excel.</p></>:<img src="./logo-mark.svg" alt="Syntax"/>}<Bar value={Math.min(97,Math.round(t/(full?25:10)))} label="Loading"/>{full&&<><p className="caption" aria-live="polite">{msgs[Math.min(2,Math.floor(t/800))]}</p><p className="caption credit">Developed by {developer}</p></>}</div>;}
+function Onboard(){const [step,setStep]=useState(0), [name,setName]=useState(''), [level,setLevel]=useState('Beginner'),[goal,setGoal]=useState(10),[theme,setTheme]=useState<Theme>('dark');const update=useData(s=>s.change), move=useNavigate();
+ if(step<3){const [title,desc]=entryCopy[step];return <div className={`entry welcome welcome-step-${step+1}`}><div className="row-between"><span/><Button className="skip-intro" kind="ghost" onClick={()=>setStep(3)}>Skip</Button></div><motion.div key={step} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>{step===0?<div className="welcome-mark"><img src="./logo-mark.svg" alt=""/></div>:step===1?<div className="card visual visual-course" aria-label="Preview of the learning path">{['Parts of speech','Noun phrases','Verb phrases'].map((name,i)=><div key={name} className="row"><span className={`course-num ${i===0?'is-done':''}`}>{i===0?<Check size={15}/>:i+1}</span>{name}</div>)}</div>:<div className="card visual visual-streak" aria-label="Example of a study streak"><div className="row"><Ring size={69} value={65}/><div><strong><Flame size={15}/> 5 day streak</strong><p className="caption">Level 4 · 1,240 XP</p></div></div><Bar value={65}/></div>}<h1>{title}</h1><p className="muted">{desc}</p></motion.div><div><div className="dots" aria-label={`Step ${step+1} of 3`}>{entryCopy.map((x,i)=><i className={i===step?'current':''} key={x[0]}/>)}</div><Button className="btn-block" onClick={()=>setStep(step+1)}>{step===2?'Get started':'Next'}</Button></div></div>;}
+ return <form className="entry setup" onSubmit={e=>{e.preventDefault();if(!name.trim())return;update(d=>({...d,profile:{...d.profile,name:name.trim(),level,goal,setup:true},settings:{...d.settings,theme}}));move('/',{replace:true});}}><h1>Let's set you up</h1><p className="muted">You can change all of this later in Settings.</p><label className="label-block mt-4">What should we call you?<input className="input" required maxLength={48} placeholder="Your name" value={name} onChange={e=>setName(e.target.value)}/></label><strong>Your level</strong><Seg label="Level" value={level} values={['Beginner','Intermediate','Advanced']} set={setLevel}/><strong>Daily goal</strong><Seg label="Daily goal" value={goal} values={[5,10,20]} labels={['5 min','10 min','20 min']} set={setGoal}/><strong>Theme</strong><Seg label="Theme" value={theme} values={['system','light','dark']} labels={['System','Light','Dark']} set={v=>{setTheme(v);document.documentElement.dataset.theme=v==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;}}/><Button className="btn-block mt-4 setup-continue" type="submit">Continue</Button></form>;
+}
+function Shell(){const location=useLocation(), navigate=useNavigate(), content=useRef<HTMLElement>(null), lastBack=useRef(0);
+ const [exit,setExit]=useState(false), problem=useData(s=>s.problem), [notice,setNotice]=useState(true);
+ useEffect(()=>{content.current?.scrollTo({top:0,behavior:'instant'});},[location.pathname,location.search]);
+ useEffect(()=>{if(!Capacitor.isNativePlatform())return;const sub=App.addListener('backButton',()=>{if(dismissFullscreenVideo())return;const dialog=document.querySelector<HTMLDialogElement>('dialog[open]:not(.offline-video)');if(dialog){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return;}
+  if(location.pathname!=='/'){if(window.history.state?.idx>0)navigate(-1);else navigate('/',{replace:true});return;}
+  if(Date.now()-lastBack.current<1900){void flush().finally(()=>App.exitApp());return;}lastBack.current=Date.now();setExit(true);setTimeout(()=>setExit(false),1900);
+ });return()=>{void sub.then(s=>s.remove());};},[location.pathname,navigate]);
+ useEffect(()=>{if(!Capacitor.isNativePlatform())return;
+ let active=true;
+ const scheme=App.getInfo().then(({id})=>id==='com.rameez.syntax.qa'?'syntax-qa':id==='com.rameez.syntax'?'syntax':null).catch(()=>null);
+ const open=(url:string)=>{void scheme.then(value=>{if(active&&value&&(url===`${value}://practice`||url===`${value}://practice/`))navigate('/practice');});};
+ const sub=App.addListener('appUrlOpen',({url})=>open(url));void App.getLaunchUrl().then(value=>{if(value?.url)open(value.url);}).catch(()=>{});
+ return()=>{active=false;void sub.then(s=>s.remove());};},[navigate]);
+ const isTab=tabs.some(t=>t[0]===location.pathname);
+ return <div className="app-shell">{exit&&<div role="status" className="toast-local">Press back again to exit</div>}<main ref={content} className="app-content" id="main">{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
+ <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
+ </Routes></Suspense></main>{isTab&&<nav className="tab-bar" aria-label="Main navigation">{tabs.map(([path,Icon,label])=><NavLink key={path} className={({isActive})=>`tab-item ${isActive?'active':''}`} end to={path} onClick={()=>{if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});}}><Icon size={21}/>{label}</NavLink>)}</nav>}</div>;
+}
+export function Root(){const {ready,firstRun,settings,setup}=useData(s=>({ready:s.ready,firstRun:s.firstRun,settings:s.data.settings,setup:s.data.profile.setup}));const [elapsed,setElapsed]=useState(0),[loaded,setLoaded]=useState(false),[loadError,setLoadError]=useState(false);const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);
+ useEffect(()=>{let active=true;void Promise.all([initialize(),warmLearning()]).then(()=>{if(active){setLoaded(true);syncWidgets(useData.getState().data,LESSONS.length);}}).catch(()=>{if(active)setLoadError(true);});const un=useData.subscribe((next,prev)=>{if(next.savedAt!==prev.savedAt)syncWidgets(next.data,LESSONS.length);});const media=matchMedia('(prefers-color-scheme: dark)');const handler=()=>setSystemDark(media.matches);media.addEventListener('change',handler);return()=>{active=false;media.removeEventListener('change',handler);un();};},[]);
+ useEffect(()=>{const short=setTimeout(()=>setElapsed(1000),Math.max(0,1000-(performance.now()-startTime)));const long=setTimeout(()=>setElapsed(2500),Math.max(0,2500-(performance.now()-startTime)));return()=>{clearTimeout(short);clearTimeout(long);};},[]);
+ useLayoutEffect(()=>{if(!ready)return;const theme=settings.theme==='system'?(systemDark?'dark':'light'):settings.theme;Object.assign(document.documentElement.dataset,{theme,fontScale:settings.size,reduceMotion:settings.motion?'1':'0'});try{localStorage.setItem('syntax.theme.hint',settings.theme);}catch{ /* preferences remain the source of truth */ }document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#1F1D1A':'#FAF7F2');syncAppearance(theme==='dark');if(Capacitor.isNativePlatform()){void StatusBar.setStyle({style:theme==='dark'?Style.Dark:Style.Light}).catch(()=>{});}},[ready,settings.theme,settings.size,settings.motion,systemDark]);
+ let body:ReactNode;
+ if(loadError)body=<ErrorPage/>;
+ else if(!ready||!loaded&&!(firstRun&&elapsed<2500))body=elapsed<1000?<Launch full={false}/>:<div className="entry intro" role="status">Loading local data…</div>;
+ else if(firstRun&&elapsed<2500)body=<Launch full/>;
+ else if(!loaded)body=<div className="entry intro" role="status">Loading local data…</div>;
+ else if(!setup)body=<Onboard/>;
+ else body=<Shell/>;
+ return <Boundary><MotionConfig reducedMotion={settings.motion?'always':'user'}>{body}</MotionConfig></Boundary>;
+}

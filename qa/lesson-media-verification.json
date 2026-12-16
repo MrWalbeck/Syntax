@@ -1,0 +1,130 @@
+[
+  {
+    "lesson": "u1l2",
+    "duration": 32,
+    "audio_level": {
+      "en": {
+        "integrated_lufs": -18.0,
+        "true_peak_dbfs": -2.4
+      },
+      "ur": {
+        "integrated_lufs": -16.9,
+        "true_peak_dbfs": -2.3
+      }
+    },
+    "en": "69943b27ce9cbefbc071147ad5453eaace0eca518aca0f9aea89ef4edcd9e826",
+    "ur": "698d12f594269d8a3fe731a170fa0361b89a59eb790e5efe564eb1800f1c9faa"
+  },
+  {
+    "lesson": "u2l1",
+    "duration": 33,
+    "audio_level": {
+      "en": {
+        "integrated_lufs": -17.4,
+        "true_peak_dbfs": -2.2
+      },
+      "ur": {
+        "integrated_lufs": -17.1,
+        "true_peak_dbfs": -2.0
+      }
+    },
+    "en": "539821abe6ae52a078d8040ad3bdcab661427ec0ed1a85176a84424e39350075",
+    "ur": "946c93a89d350913cbe5ae8d01ab697201dc6cca9e8f82fc1cdcb304ac6f9c4b"
+  },
+  {
+    "lesson": "u2l2",
+    "duration": 32,
+    "audio_level": {
+      "en": {
+        "integrated_lufs": -17.5,
+        "true_peak_dbfs": -2.4
+      },
+      "ur": {
+        "integrated_lufs": -17.0,
+        "true_peak_dbfs": -2.2
+      }
+    },
+    "en": "5865a3059c1b2ce8ff4a72ffee2fb707e032a95abaf962e5c4696012b18d7647",
+    "ur": "55047ec3a6aa20b8a7175cc0125e22184ab4d765d42762292d9d531e6c17d8a3"
+  },
+  {
+    "lesson": "u2l5",
+    "duration": 50,
+    "audio_level": {
+      "en": {
+        "integrated_lufs": -17.9,
+        "true_peak_dbfs": -1.8
+      },
+      "ur": {
+        "integrated_lufs": -17.3,
+        "true_peak_dbfs": -1.8
+      }
+    },
+    "en": "6f3e5dac26e852bc1fe83cd4434f669180639e5d61142e134fb1940cb10ffe16",
+    "ur": "90f2843b6dea7e344fdf0829ca9b2f33a0915e9350973578329dbf3a7e169f4e"
+  },
+  {
+    "lesson": "u3l2",
+    "duration": 50,
+    "audio_level": {
+      "en": {
+        "integrated_lufs": -18.8,
+        "true_peak_dbfs": -3.4
+      },
+      "ur": {
+        "integrated_lufs": -17.3,
+        "true_peak_dbfs": -2.3
+      }
+    },
+    "en": "30fd8d05571f8dd81e342d068e4cecb606c096adb5fdb0eca260b08a562c1853",
+    "ur": "9d28a1dc8345cdd0944fa0092e9d2011f5258b1b1e78fef64bbf09c53da2a98a"
+  },
+  {
+    "lesson": "u3l4",
+    "duration": 33,
+    "audio_level": {
+      "en": {
+        "integrated_lufs": -17.4,
+        "true_peak_dbfs": -2.4
+      },
+      "ur": {
+        "integrated_lufs": -17.1,
+        "true_peak_dbfs": -2.4
+      }
+    },
+    "en": "55bf3eedf179f2d26bd787082a90428f7536987c543fa6f95eea3a45a574d45b",
+    "ur": "b0e67b3be043d006b5e06cb0264a7ed83ed4416045e47ceee47e197830c4608b"
+  },
+  {
+    "lesson": "u3l5",
+    "duration": 46,
+    "audio_level": {
+      "en": {
+        "integrated_lufs": -17.6,
+        "true_peak_dbfs": -2.3
+      },
+      "ur": {
+        "integrated_lufs": -17.0,
+        "true_peak_dbfs": -2.1
+      }
+    },
+    "en": "b0158aae1ee1f9d00b593809c5f5719a77ac5f7a3c7f0a66df8ca18f3eb0e608",
+    "ur": "2b46872b9074c39bf5ebafad3f93bdd6d4a1f9875597f66c6d271367104fa0f2"
+  },
+  {
+    "lesson": "u4l2",
+    "duration": 50,
+    "audio_level": {
+      "en": {
+        "integrated_lufs": -17.3,
+        "true_peak_dbfs": -2.4
+      },
+      "ur": {
+        "integrated_lufs": -17.2,
+        "true_peak_dbfs": -2.2
+      }
+    },
+    "en": "ca0b89ac17a547b662de5e3b0d528f6c8f0ffdaa23891c749e16ca8a137c84dd",
+    "ur": "76aa2a13289dce0743e8f980871cf9a59a1ba8e2f2d49384a528a4f26aa0f8ad"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Exact 1.0.0 APK web code exported all demo learner fields",
+    "New production bundle read existing data without rewriting or losing fields",
+    "Genuine old export previewed, confirmed, saved and survived a restart with every field",
+    "No JS errors or external requests during the upgrade and restore scenarios"
+  ],
+  "errors": [],
+  "external": []
+}

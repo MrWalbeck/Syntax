@@ -1,0 +1,5 @@
+<resources>
+<string name="widget_name_streak">Streak and Daily Goal</string><string name="widget_description_streak">See your daily goal and study streak.</string>
+<string name="widget_name_tip">Daily Tip</string><string name="widget_description_tip">See today’s tip and open Practice.</string>
+<string name="widget_name_progress">Progress</string><string name="widget_description_progress">See course progress, XP and answers.</string>
+</resources>

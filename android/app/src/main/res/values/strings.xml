@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Syntax</string>
+    <string name="title_activity_main">Syntax</string>
+    <string name="package_name">com.rameez.syntax</string>
+    <string name="custom_url_scheme">com.rameez.syntax</string>
+</resources>

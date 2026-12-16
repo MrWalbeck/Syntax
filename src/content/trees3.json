@@ -1,0 +1,197 @@
+[
+  {
+    "id": "t081",
+    "sentence": "The book that I read was good",
+    "bracket": "[S [NP [Det the] [N book] [CP [Comp that] [S [NP [Pron I]] [VP [V read]]]]] [VP [V was] [AdjP [Adj good]]]]"
+  },
+  {
+    "id": "t082",
+    "sentence": "The man who called is my uncle",
+    "bracket": "[S [NP [Det the] [N man] [CP [Comp who] [S [VP [V called]]]]] [VP [V is] [NP [Det my] [N uncle]]]]"
+  },
+  {
+    "id": "t083",
+    "sentence": "The movie which we watched was long",
+    "bracket": "[S [NP [Det the] [N movie] [CP [Comp which] [S [NP [Pron we]] [VP [V watched]]]]] [VP [V was] [AdjP [Adj long]]]]"
+  },
+  {
+    "id": "t084",
+    "sentence": "The student who won smiled",
+    "bracket": "[S [NP [Det the] [N student] [CP [Comp who] [S [VP [V won]]]]] [VP [V smiled]]]"
+  },
+  {
+    "id": "t085",
+    "sentence": "The house that they built is large",
+    "bracket": "[S [NP [Det the] [N house] [CP [Comp that] [S [NP [Pron they]] [VP [V built]]]]] [VP [V is] [AdjP [Adj large]]]]"
+  },
+  {
+    "id": "t086",
+    "sentence": "I know the woman who teaches syntax",
+    "bracket": "[S [NP [Pron I]] [VP [V know] [NP [Det the] [N woman] [CP [Comp who] [S [VP [V teaches] [NP [N syntax]]]]]]]]"
+  },
+  {
+    "id": "t087",
+    "sentence": "I think that she is right",
+    "bracket": "[S [NP [Pron I]] [VP [V think] [CP [Comp that] [S [NP [Pron she]] [VP [V is] [AdjP [Adj right]]]]]]]"
+  },
+  {
+    "id": "t088",
+    "sentence": "She said that he was tired",
+    "bracket": "[S [NP [Pron she]] [VP [V said] [CP [Comp that] [S [NP [Pron he]] [VP [V was] [AdjP [Adj tired]]]]]]]"
+  },
+  {
+    "id": "t089",
+    "sentence": "He believes that the earth is round",
+    "bracket": "[S [NP [Pron he]] [VP [V believes] [CP [Comp that] [S [NP [Det the] [N earth]] [VP [V is] [AdjP [Adj round]]]]]]]"
+  },
+  {
+    "id": "t090",
+    "sentence": "We hope that you will come",
+    "bracket": "[S [NP [Pron we]] [VP [V hope] [CP [Comp that] [S [NP [Pron you]] [VP [Aux will] [V come]]]]]]"
+  },
+  {
+    "id": "t091",
+    "sentence": "She knows that I like her",
+    "bracket": "[S [NP [Pron she]] [VP [V knows] [CP [Comp that] [S [NP [Pron I]] [VP [V like] [NP [Pron her]]]]]]]"
+  },
+  {
+    "id": "t092",
+    "sentence": "They told us that the shop was closed",
+    "bracket": "[S [NP [Pron they]] [VP [V told] [NP [Pron us]] [CP [Comp that] [S [NP [Det the] [N shop]] [VP [V was] [AdjP [Adj closed]]]]]]]"
+  },
+  {
+    "id": "t093",
+    "sentence": "Did she call you?",
+    "bracket": "[S [Aux did] [NP [Pron she]] [VP [V call] [NP [Pron you]]]]"
+  },
+  {
+    "id": "t094",
+    "sentence": "Is the shop open?",
+    "bracket": "[S [Aux is] [NP [Det the] [N shop]] [AdjP [Adj open]]]"
+  },
+  {
+    "id": "t095",
+    "sentence": "Will they come tomorrow?",
+    "bracket": "[S [Aux will] [NP [Pron they]] [VP [V come] [AdvP [Adv tomorrow]]]]"
+  },
+  {
+    "id": "t096",
+    "sentence": "Has the train left?",
+    "bracket": "[S [Aux has] [NP [Det the] [N train]] [VP [V left]]]"
+  },
+  {
+    "id": "t097",
+    "sentence": "Can you help me?",
+    "bracket": "[S [Aux can] [NP [Pron you]] [VP [V help] [NP [Pron me]]]]"
+  },
+  {
+    "id": "t098",
+    "sentence": "She left because she was tired",
+    "bracket": "[S [S [NP [Pron she]] [VP [V left]]] [PP [P because] [S [NP [Pron she]] [VP [V was] [AdjP [Adj tired]]]]]]"
+  },
+  {
+    "id": "t099",
+    "sentence": "When it rains, we stay inside",
+    "bracket": "[S [PP [P when] [S [NP [Pron it]] [VP [V rains]]]] [S [NP [Pron we]] [VP [V stay] [AdvP [Adv inside]]]]]"
+  },
+  {
+    "id": "t100",
+    "sentence": "If you study, you will pass",
+    "bracket": "[S [PP [P if] [S [NP [Pron you]] [VP [V study]]]] [S [NP [Pron you]] [VP [Aux will] [V pass]]]]"
+  },
+  {
+    "id": "t101",
+    "sentence": "He works hard although he is rich",
+    "bracket": "[S [S [NP [Pron he]] [VP [V works] [AdvP [Adv hard]]]] [PP [P although] [S [NP [Pron he]] [VP [V is] [AdjP [Adj rich]]]]]]"
+  },
+  {
+    "id": "t102",
+    "sentence": "The teacher gave the students homework because the exam was near",
+    "bracket": "[S [S [NP [Det the] [N teacher]] [VP [V gave] [NP [Det the] [N students]] [NP [N homework]]]] [PP [P because] [S [NP [Det the] [N exam]] [VP [V was] [AdjP [Adj near]]]]]]"
+  },
+  {
+    "id": "t103",
+    "sentence": "The young student read the difficult book carefully",
+    "bracket": "[S [NP [Det the] [AdjP [Adj young]] [N student]] [VP [V read] [NP [Det the] [AdjP [Adj difficult]] [N book]] [AdvP [Adv carefully]]]]"
+  },
+  {
+    "id": "t104",
+    "sentence": "My best friend from school visited me yesterday",
+    "bracket": "[S [NP [Det my] [AdjP [Adj best]] [N friend] [PP [P from] [NP [N school]]]] [VP [V visited] [NP [Pron me]] [AdvP [Adv yesterday]]]]"
+  },
+  {
+    "id": "t105",
+    "sentence": "The little girl gave her mother a beautiful flower",
+    "bracket": "[S [NP [Det the] [AdjP [Adj little]] [N girl]] [VP [V gave] [NP [Det her] [N mother]] [NP [Det a] [AdjP [Adj beautiful]] [N flower]]]]"
+  },
+  {
+    "id": "t106",
+    "sentence": "Three large dogs chased the small cat up the tree",
+    "bracket": "[S [NP [Num three] [AdjP [Adj large]] [N dogs]] [VP [V chased] [NP [Det the] [AdjP [Adj small]] [N cat]] [PP [P up] [NP [Det the] [N tree]]]]]"
+  },
+  {
+    "id": "t107",
+    "sentence": "The experienced pilot landed the plane very smoothly",
+    "bracket": "[S [NP [Det the] [AdjP [Adj experienced]] [N pilot]] [VP [V landed] [NP [Det the] [N plane]] [AdvP [Adv very] [Adv smoothly]]]]"
+  },
+  {
+    "id": "t108",
+    "sentence": "A tired traveler slept under the old bridge",
+    "bracket": "[S [NP [Det a] [AdjP [Adj tired]] [N traveler]] [VP [V slept] [PP [P under] [NP [Det the] [AdjP [Adj old]] [N bridge]]]]]"
+  },
+  {
+    "id": "t109",
+    "sentence": "Who called?",
+    "bracket": "[S [NP [Pron who]] [VP [V called]]]"
+  },
+  {
+    "id": "t110",
+    "sentence": "What did you see?",
+    "bracket": "[S [NP [Pron what]] [Aux did] [NP [Pron you]] [VP [V see]]]"
+  },
+  {
+    "id": "t111",
+    "sentence": "Close the door!",
+    "bracket": "[S [VP [V close] [NP [Det the] [N door]]]]"
+  },
+  {
+    "id": "t112",
+    "sentence": "They painted the door red",
+    "bracket": "[S [NP [Pron they]] [VP [V painted] [NP [Det the] [N door]] [AdjP [Adj red]]]]"
+  },
+  {
+    "id": "t113",
+    "sentence": "I think she knows",
+    "bracket": "[S [NP [Pron I]] [VP [V think] [CP [S [NP [Pron she]] [VP [V knows]]]]]]"
+  },
+  {
+    "id": "t114",
+    "sentence": "The book I read was good",
+    "bracket": "[S [NP [Det the] [N book] [CP [S [NP [Pron I]] [VP [V read]]]]] [VP [V was] [AdjP [Adj good]]]]"
+  },
+  {
+    "id": "t115",
+    "sentence": "I watched the owl through binoculars",
+    "bracket": "[S [NP [Pron I]] [VP [V watched] [NP [Det the] [N owl]] [PP [P through] [NP [N binoculars]]]]]"
+  },
+  {
+    "id": "t116",
+    "sentence": "I greeted the visitor with blue eyes",
+    "bracket": "[S [NP [Pron I]] [VP [V greeted] [NP [Det the] [N visitor] [PP [P with] [NP [AdjP [Adj blue]] [N eyes]]]]]]"
+  },
+  {
+    "id": "t117",
+    "sentence": "The three musicians rehearsed",
+    "bracket": "[S [NP [Det the] [Num three] [N musicians]] [VP [V rehearsed]]]"
+  },
+  {
+    "id": "t118",
+    "sentence": "They listened in the library",
+    "bracket": "[S [NP [Pron they]] [VP [V listened] [PP [P in] [NP [Det the] [N library]]]]]"
+  },
+  {
+    "id": "t119",
+    "sentence": "The narrow gate creaked",
+    "bracket": "[S [NP [Det the] [AdjP [Adj narrow]] [N gate]] [VP [V creaked]]]"
+  }
+]

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "t001",
+    "sentence": "Birds sing",
+    "bracket": "[S [NP [N birds]] [VP [V sing]]]"
+  },
+  {
+    "id": "t002",
+    "sentence": "The baby cried",
+    "bracket": "[S [NP [Det the] [N baby]] [VP [V cried]]]"
+  },
+  {
+    "id": "t003",
+    "sentence": "Dogs bark loudly",
+    "bracket": "[S [NP [N dogs]] [VP [V bark] [AdvP [Adv loudly]]]]"
+  },
+  {
+    "id": "t004",
+    "sentence": "The students arrived",
+    "bracket": "[S [NP [Det the] [N students]] [VP [V arrived]]]"
+  },
+  {
+    "id": "t005",
+    "sentence": "She smiled",
+    "bracket": "[S [NP [Pron she]] [VP [V smiled]]]"
+  },
+  {
+    "id": "t006",
+    "sentence": "The old man slept",
+    "bracket": "[S [NP [Det the] [AdjP [Adj old]] [N man]] [VP [V slept]]]"
+  },
+  {
+    "id": "t007",
+    "sentence": "The cat chased the mouse",
+    "bracket": "[S [NP [Det the] [N cat]] [VP [V chased] [NP [Det the] [N mouse]]]]"
+  },
+  {
+    "id": "t008",
+    "sentence": "John reads books",
+    "bracket": "[S [NP [N John]] [VP [V reads] [NP [N books]]]]"
+  },
+  {
+    "id": "t009",
+    "sentence": "The teacher praised the students",
+    "bracket": "[S [NP [Det the] [N teacher]] [VP [V praised] [NP [Det the] [N students]]]]"
+  },
+  {
+    "id": "t010",
+    "sentence": "Mary kicked the ball",
+    "bracket": "[S [NP [N Mary]] [VP [V kicked] [NP [Det the] [N ball]]]]"
+  },
+  {
+    "id": "t011",
+    "sentence": "The dog bit the mailman",
+    "bracket": "[S [NP [Det the] [N dog]] [VP [V bit] [NP [Det the] [N mailman]]]]"
+  },
+  {
+    "id": "t012",
+    "sentence": "Children love ice cream",
+    "bracket": "[S [NP [N children]] [VP [V love] [NP [N ice] [N cream]]]]"
+  },
+  {
+    "id": "t013",
+    "sentence": "The mechanic fixed the car",
+    "bracket": "[S [NP [Det the] [N mechanic]] [VP [V fixed] [NP [Det the] [N car]]]]"
+  },
+  {
+    "id": "t014",
+    "sentence": "My brother plays the guitar",
+    "bracket": "[S [NP [Det my] [N brother]] [VP [V plays] [NP [Det the] [N guitar]]]]"
+  },
+  {
+    "id": "t015",
+    "sentence": "The chef cooked a delicious meal",
+    "bracket": "[S [NP [Det the] [N chef]] [VP [V cooked] [NP [Det a] [AdjP [Adj delicious]] [N meal]]]]"
+  },
+  {
+    "id": "t016",
+    "sentence": "The scientist discovered a new element",
+    "bracket": "[S [NP [Det the] [N scientist]] [VP [V discovered] [NP [Det a] [AdjP [Adj new]] [N element]]]]"
+  },
+  {
+    "id": "t017",
+    "sentence": "She wrote a letter",
+    "bracket": "[S [NP [Pron she]] [VP [V wrote] [NP [Det a] [N letter]]]]"
+  },
+  {
+    "id": "t018",
+    "sentence": "The baby ate the cookie",
+    "bracket": "[S [NP [Det the] [N baby]] [VP [V ate] [NP [Det the] [N cookie]]]]"
+  },
+  {
+    "id": "t019",
+    "sentence": "We watched the sunset",
+    "bracket": "[S [NP [Pron we]] [VP [V watched] [NP [Det the] [N sunset]]]]"
+  },
+  {
+    "id": "t020",
+    "sentence": "The artist painted a portrait",
+    "bracket": "[S [NP [Det the] [N artist]] [VP [V painted] [NP [Det a] [N portrait]]]]"
+  },
+  {
+    "id": "t021",
+    "sentence": "She gave him a book",
+    "bracket": "[S [NP [Pron she]] [VP [V gave] [NP [Pron him]] [NP [Det a] [N book]]]]"
+  },
+  {
+    "id": "t022",
+    "sentence": "The teacher told the students a story",
+    "bracket": "[S [NP [Det the] [N teacher]] [VP [V told] [NP [Det the] [N students]] [NP [Det a] [N story]]]]"
+  },
+  {
+    "id": "t023",
+    "sentence": "He sent his friend a postcard",
+    "bracket": "[S [NP [Pron he]] [VP [V sent] [NP [Det his] [N friend]] [NP [Det a] [N postcard]]]]"
+  },
+  {
+    "id": "t024",
+    "sentence": "Mother made us dinner",
+    "bracket": "[S [NP [N mother]] [VP [V made] [NP [Pron us]] [NP [N dinner]]]]"
+  },
+  {
+    "id": "t025",
+    "sentence": "The company offered her a job",
+    "bracket": "[S [NP [Det the] [N company]] [VP [V offered] [NP [Pron her]] [NP [Det a] [N job]]]]"
+  },
+  {
+    "id": "t026",
+    "sentence": "Grandma baked the children a cake",
+    "bracket": "[S [NP [N grandma]] [VP [V baked] [NP [Det the] [N children]] [NP [Det a] [N cake]]]]"
+  },
+  {
+    "id": "t027",
+    "sentence": "The soup tastes delicious",
+    "bracket": "[S [NP [Det the] [N soup]] [VP [V tastes] [AdjP [Adj delicious]]]]"
+  },
+  {
+    "id": "t028",
+    "sentence": "She is a doctor",
+    "bracket": "[S [NP [Pron she]] [VP [V is] [NP [Det a] [N doctor]]]]"
+  },
+  {
+    "id": "t029",
+    "sentence": "The sky turned dark",
+    "bracket": "[S [NP [Det the] [N sky]] [VP [V turned] [AdjP [Adj dark]]]]"
+  },
+  {
+    "id": "t030",
+    "sentence": "The students seem happy",
+    "bracket": "[S [NP [Det the] [N students]] [VP [V seem] [AdjP [Adj happy]]]]"
+  },
+  {
+    "id": "t031",
+    "sentence": "He became a teacher",
+    "bracket": "[S [NP [Pron he]] [VP [V became] [NP [Det a] [N teacher]]]]"
+  },
+  {
+    "id": "t032",
+    "sentence": "The keys are on the table",
+    "bracket": "[S [NP [Det the] [N keys]] [VP [V are] [PP [P on] [NP [Det the] [N table]]]]]"
+  },
+  {
+    "id": "t033",
+    "sentence": "The meeting is at noon",
+    "bracket": "[S [NP [Det the] [N meeting]] [VP [V is] [PP [P at] [NP [N noon]]]]]"
+  },
+  {
+    "id": "t034",
+    "sentence": "The children stayed inside",
+    "bracket": "[S [NP [Det the] [N children]] [VP [V stayed] [AdvP [Adv inside]]]]"
+  },
+  {
+    "id": "t035",
+    "sentence": "She is reading a novel",
+    "bracket": "[S [NP [Pron she]] [VP [Aux is] [V reading] [NP [Det a] [N novel]]]]"
+  },
+  {
+    "id": "t036",
+    "sentence": "They have finished the project",
+    "bracket": "[S [NP [Pron they]] [VP [Aux have] [V finished] [NP [Det the] [N project]]]]"
+  },
+  {
+    "id": "t037",
+    "sentence": "The train has arrived",
+    "bracket": "[S [NP [Det the] [N train]] [VP [Aux has] [V arrived]]]"
+  },
+  {
+    "id": "t038",
+    "sentence": "He will call you tomorrow",
+    "bracket": "[S [NP [Pron he]] [VP [Aux will] [V call] [NP [Pron you]] [AdvP [Adv tomorrow]]]]"
+  },
+  {
+    "id": "t039",
+    "sentence": "The students are studying grammar",
+    "bracket": "[S [NP [Det the] [N students]] [VP [Aux are] [V studying] [NP [N grammar]]]]"
+  },
+  {
+    "id": "t040",
+    "sentence": "She can swim very well",
+    "bracket": "[S [NP [Pron she]] [VP [Aux can] [V swim] [AdvP [Adv very] [Adv well]]]]"
+  },
+  {
+    "id": "t041",
+    "sentence": "We should leave now",
+    "bracket": "[S [NP [Pron we]] [VP [Aux should] [V leave] [AdvP [Adv now]]]]"
+  },
+  {
+    "id": "t042",
+    "sentence": "The bird was singing beautifully",
+    "bracket": "[S [NP [Det the] [N bird]] [VP [Aux was] [V singing] [AdvP [Adv beautifully]]]]"
+  },
+  {
+    "id": "t043",
+    "sentence": "He does not like coffee",
+    "bracket": "[S [NP [Pron he]] [VP [Aux does] [Neg not] [V like] [NP [N coffee]]]]"
+  },
+  {
+    "id": "t044",
+    "sentence": "They did not finish the work",
+    "bracket": "[S [NP [Pron they]] [VP [Aux did] [Neg not] [V finish] [NP [Det the] [N work]]]]"
+  },
+  {
+    "id": "t045",
+    "sentence": "She will not come today",
+    "bracket": "[S [NP [Pron she]] [VP [Aux will] [Neg not] [V come] [AdvP [Adv today]]]]"
+  }
+]

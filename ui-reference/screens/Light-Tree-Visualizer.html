@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syntax Light Tree-Visualizer</title>
+
+</head>
+<body>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.p{width:390px;height:844px;box-sizing:border-box;background:#FAF7F2;color:#1F1D1A;font-family:'Inter',system-ui,sans-serif;position:relative;overflow:hidden;padding:56px 20px 0}
+.p h1,.p h2,.serif{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0}
+.c{background:#FFFFFF;border:1px solid #E8E1D6;border-radius:18px;padding:16px}
+.m{color:#6B665E;font-size:13px}.a{color:#B9501D}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;background:#B9501D;color:#FFFFFF;font-weight:600;font-size:16px;border:0;width:100%;font-family:inherit}
+.row{display:flex;align-items:center;gap:12px}
+.bar{height:8px;border-radius:8px;background:#E8E1D6;overflow:hidden}.bar i{display:block;height:100%;background:#B9501D;border-radius:8px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:#FFFFFF;border-top:1px solid #E8E1D6;display:flex;padding:10px 8px 0;box-sizing:border-box}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#6B665E}
+.tabs .on{color:#B9501D;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:#FFFFFF;border:1px solid #E8E1D6;font-size:13px}
+</style>
+
+<div class="p">
+<div class="row" style="justify-content:space-between"><div style="color:#1F1D1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></div><h2 style="font-size:24px">Tree Visualizer</h2><div style="width:22px"></div></div>
+<div class="c" style="margin-top:18px"><div class="m">Your sentence</div><div style="font-size:18px;margin:6px 0 14px">The boy reads a book.</div><div class="btn" style="height:46px">Parse</div></div>
+<div class="row" style="gap:8px;margin:16px 0 8px"><span class="chip" style="background:#B9501D;color:#FFFFFF;border-color:#B9501D;font-weight:600">Tree</span><span class="chip">Brackets</span><span class="chip">Pinch to zoom</span></div>
+<div class="c" style="padding:10px 6px;display:flex;justify-content:center"><svg width="350" height="330" viewBox="0 0 350 330"><line x1="175" y1="40" x2="85" y2="110" stroke="#B8AFA2" stroke-width="1.5"/><line x1="175" y1="40" x2="265" y2="110" stroke="#B8AFA2" stroke-width="1.5"/><line x1="85" y1="110" x2="45" y2="190" stroke="#B8AFA2" stroke-width="1.5"/><line x1="85" y1="110" x2="125" y2="190" stroke="#B8AFA2" stroke-width="1.5"/><line x1="265" y1="110" x2="215" y2="190" stroke="#B8AFA2" stroke-width="1.5"/><line x1="265" y1="110" x2="315" y2="190" stroke="#B8AFA2" stroke-width="1.5"/><line x1="315" y1="190" x2="285" y2="270" stroke="#B8AFA2" stroke-width="1.5"/><line x1="315" y1="190" x2="345" y2="270" stroke="#B8AFA2" stroke-width="1.5"/><line x1="45" y1="190" x2="45" y2="300" stroke="#B8AFA2" stroke-width="1.5"/><line x1="125" y1="190" x2="125" y2="300" stroke="#B8AFA2" stroke-width="1.5"/><line x1="215" y1="190" x2="215" y2="300" stroke="#B8AFA2" stroke-width="1.5"/><line x1="285" y1="270" x2="285" y2="300" stroke="#B8AFA2" stroke-width="1.5"/><line x1="345" y1="270" x2="345" y2="300" stroke="#B8AFA2" stroke-width="1.5"/><circle cx="175" cy="40" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="175" y="44" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">S</text><circle cx="85" cy="110" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="85" y="114" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">NP</text><circle cx="265" cy="110" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="265" y="114" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">VP</text><circle cx="45" cy="190" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="45" y="194" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">Det</text><circle cx="125" cy="190" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="125" y="194" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">N</text><circle cx="215" cy="190" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="215" y="194" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">V</text><circle cx="315" cy="190" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="315" y="194" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">NP</text><circle cx="285" cy="270" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="285" y="274" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">Det</text><circle cx="345" cy="270" r="17" fill="#FFFFFF" stroke="#B9501D" stroke-width="1.5"/><text x="345" y="274" text-anchor="middle" fill="#1F1D1A" font-size="11" font-weight="600" font-family="Inter">N</text><text x="45" y="318" text-anchor="middle" fill="#1F1D1A" font-size="14" font-family="Inter">The</text><text x="125" y="318" text-anchor="middle" fill="#1F1D1A" font-size="14" font-family="Inter">boy</text><text x="215" y="318" text-anchor="middle" fill="#1F1D1A" font-size="14" font-family="Inter">reads</text><text x="285" y="318" text-anchor="middle" fill="#1F1D1A" font-size="14" font-family="Inter">a</text><text x="345" y="318" text-anchor="middle" fill="#1F1D1A" font-size="14" font-family="Inter">book</text></svg></div>
+<div class="m" style="margin-top:12px;line-height:1.5">Results for complex sentences may be approximate. Tap any node to see what it means.</div>
+
+</div>
+
+
+</body>
+</html>

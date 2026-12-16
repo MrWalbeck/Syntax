@@ -1,0 +1,3651 @@
+[
+  {
+    "id": "bank-mcq-u1-01",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In “The lantern beside the gate glowed,” what kind of phrase is “the lantern beside the gate”?",
+    "options": [
+      "PP",
+      "AdvP",
+      "NP",
+      "VP"
+    ],
+    "answer": 2,
+    "explain": "Its head is the noun lantern; beside the gate modifies that noun inside the NP."
+  },
+  {
+    "id": "bank-mcq-u1-02",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In “Nadia whispered the answer,” what kind of phrase is “whispered the answer”?",
+    "options": [
+      "NP",
+      "AdjP",
+      "PP",
+      "VP"
+    ],
+    "answer": 3,
+    "explain": "Whispered is the verb head and the answer is its object."
+  },
+  {
+    "id": "bank-mcq-u1-03",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In “The corridor seemed unusually quiet,” what kind of phrase is “unusually quiet”?",
+    "options": [
+      "AdjP",
+      "AdvP",
+      "VP",
+      "NP"
+    ],
+    "answer": 0,
+    "explain": "Quiet is the adjective head. Unusually modifies its degree."
+  },
+  {
+    "id": "bank-mcq-u1-04",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In “The cyclist turned quite sharply,” what kind of phrase is “quite sharply”?",
+    "options": [
+      "AdjP",
+      "AdvP",
+      "PP",
+      "VP"
+    ],
+    "answer": 1,
+    "explain": "Sharply is the adverb head and quite modifies it."
+  },
+  {
+    "id": "bank-mcq-u1-05",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In “A note lay beneath the vase,” what kind of phrase is “beneath the vase”?",
+    "options": [
+      "NP",
+      "AdvP",
+      "PP",
+      "AdjP"
+    ],
+    "answer": 2,
+    "explain": "Beneath heads the phrase and takes the vase as its complement."
+  },
+  {
+    "id": "bank-mcq-u1-06",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "In “You laughed,” what kind of phrase is the complete subject “you”?",
+    "options": [
+      "VP",
+      "AdvP",
+      "AdjP",
+      "NP"
+    ],
+    "answer": 3,
+    "explain": "A single personal pronoun can form a complete noun phrase."
+  },
+  {
+    "id": "bank-mcq-u1-07",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Which complete subject controls agreement in “The box of marbles is heavy”?",
+    "options": [
+      "The box of marbles",
+      "marbles",
+      "of marbles",
+      "The box"
+    ],
+    "answer": 0,
+    "explain": "The whole subject is the box of marbles; its head box is singular, so the verb is is."
+  },
+  {
+    "id": "bank-mcq-u1-08",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Which word is a verb in both its context and its course-tree label?",
+    "options": [
+      "walk in “a long walk”",
+      "walk in “They walk daily”",
+      "light in “the light glowed”",
+      "well in “the old well”"
+    ],
+    "answer": 1,
+    "explain": "They walk has walk as its predicate verb. The other targets head noun phrases."
+  },
+  {
+    "id": "bank-mcq-u1-09",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "In “A bundle of letters fell,” which word is the head of the subject NP?",
+    "options": [
+      "letters",
+      "of",
+      "bundle",
+      "fell"
+    ],
+    "answer": 2,
+    "explain": "The NP denotes a bundle. Of letters lies inside the modifying PP."
+  },
+  {
+    "id": "bank-mcq-u1-10",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "What is the complete predicate in “Both lamps have stopped working”?",
+    "options": [
+      "stopped",
+      "working",
+      "both lamps have stopped",
+      "have stopped working"
+    ],
+    "answer": 3,
+    "explain": "The VP contains the auxiliary and the complete verbal material; both lamps is the subject."
+  },
+  {
+    "id": "bank-mcq-u1-11",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Which word is a numeral in “These four windows open inward”?",
+    "options": [
+      "four",
+      "These",
+      "windows",
+      "inward"
+    ],
+    "answer": 0,
+    "explain": "Four supplies a cardinal number and is labeled Num in the course trees."
+  },
+  {
+    "id": "bank-mcq-u1-12",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "What is the role of “it” in “It snowed all night”?",
+    "options": [
+      "Direct object",
+      "Nonreferential subject",
+      "Time modifier",
+      "Auxiliary"
+    ],
+    "answer": 1,
+    "explain": "Weather it fills the subject slot without naming something that snowed."
+  },
+  {
+    "id": "bank-mcq-u1-13",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "What is the subject of “Were the children ready”?",
+    "options": [
+      "were",
+      "ready",
+      "the children",
+      "were the children"
+    ],
+    "answer": 2,
+    "explain": "The copula stands before the subject in this question; the children remains the NP subject."
+  },
+  {
+    "id": "bank-mcq-u1-14",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "What grammatical form does “Could you shut the gate?” have?",
+    "options": [
+      "Imperative",
+      "Declarative",
+      "Exclamative",
+      "Interrogative"
+    ],
+    "answer": 3,
+    "explain": "Could comes before the subject you. The interrogative form is used here to make a request."
+  },
+  {
+    "id": "bank-mcq-u1-15",
+    "type": "mcq",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "What grammatical form does “Please take a seat!” have?",
+    "options": [
+      "Imperative",
+      "Exclamative",
+      "Interrogative",
+      "Declarative"
+    ],
+    "answer": 0,
+    "explain": "The base verb take heads a command with understood you. The exclamation mark does not change the form."
+  },
+  {
+    "id": "bank-mcq-u2-01",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In “The rug by the radiator is damp,” what kind of phrase is “the radiator”?",
+    "options": [
+      "PP",
+      "AdjP",
+      "AdvP",
+      "NP"
+    ],
+    "answer": 3,
+    "explain": "It is the noun phrase complement of by. The full PP is by the radiator."
+  },
+  {
+    "id": "bank-mcq-u2-02",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In “The jar is almost empty,” what kind of phrase is “almost empty”?",
+    "options": [
+      "AdjP",
+      "AdvP",
+      "VP",
+      "NP"
+    ],
+    "answer": 0,
+    "explain": "Empty is the adjective being modified. The degree word almost is an adverb, but is not the head."
+  },
+  {
+    "id": "bank-mcq-u2-03",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In “We stayed until the lights went out,” what label does the course use for the full group beginning “until”?",
+    "options": [
+      "NP",
+      "PP",
+      "VP",
+      "AdvP"
+    ],
+    "answer": 1,
+    "explain": "In the course pattern for this adverbial, until is P and its clause complement is S; the parent node is PP."
+  },
+  {
+    "id": "bank-mcq-u2-04",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Which is the direct object in “Mila carried a basket of lemons home”?",
+    "options": [
+      "lemons",
+      "of lemons",
+      "a basket of lemons",
+      "home"
+    ],
+    "answer": 2,
+    "explain": "The whole NP names what Mila carried. Lemons is inside a PP; home adds a destination."
+  },
+  {
+    "id": "bank-mcq-u2-05",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "What is “her sister” in “I sent her sister a photo”?",
+    "options": [
+      "Subject complement",
+      "Direct object",
+      "Adjunct",
+      "Indirect object"
+    ],
+    "answer": 3,
+    "explain": "It names the recipient. A photo is what was sent and is the direct object."
+  },
+  {
+    "id": "bank-mcq-u2-06",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "What does “green” do in “We painted the bench green”?",
+    "options": [
+      "Predicates a result of the object",
+      "Serves as a second object",
+      "Modifies the subject NP",
+      "Introduces a PP"
+    ],
+    "answer": 0,
+    "explain": "The bench becomes green. Adjective green describes the resulting state of the object."
+  },
+  {
+    "id": "bank-mcq-u2-07",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Which PP is a selected directional complement rather than simply a location where an activity happened?",
+    "options": [
+      "in the yard in “The dogs barked in the yard”",
+      "into the box in “Nora put the key into the box”",
+      "at school in “Liam waited at school”",
+      "under a tree in “We chatted under a tree”"
+    ],
+    "answer": 1,
+    "explain": "Putting an item somewhere requires a destination in this use. The others merely locate events."
+  },
+  {
+    "id": "bank-mcq-u2-08",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In “Ravi became a pilot,” how does “a pilot” function?",
+    "options": [
+      "Direct object",
+      "Indirect object",
+      "Subject complement",
+      "Manner adjunct"
+    ],
+    "answer": 2,
+    "explain": "It identifies what Ravi became; it does not name a separate participant affected by the verb."
+  },
+  {
+    "id": "bank-mcq-u2-09",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Which adverb modifies an adjective rather than a VP?",
+    "options": [
+      "quietly in “walk quietly”",
+      "soon in “leave soon”",
+      "slowly in “turn slowly”",
+      "too in “too warm”"
+    ],
+    "answer": 3,
+    "explain": "Too modifies the degree of warm. The other adverbs describe or locate events."
+  },
+  {
+    "id": "bank-mcq-u2-10",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Which use of “fast” is an adjective?",
+    "options": [
+      "fast in “a fast car”",
+      "fast in “travel fast”",
+      "fast in “hold fast”",
+      "fast in “type fast”"
+    ],
+    "answer": 0,
+    "explain": "Fast modifies the noun car and expresses its kind. The other uses modify a verb or verbal expression."
+  },
+  {
+    "id": "bank-mcq-u2-11",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "Which statement about “They listened to the radio” is best?",
+    "options": [
+      "Any optional PP must be an adjunct.",
+      "To the radio is selected on the listening-target reading.",
+      "To the radio is the direct object.",
+      "The PP gives the place where they listened."
+    ],
+    "answer": 1,
+    "explain": "Listen can occur without its target; when the target is expressed this way, listen selects a to-PP."
+  },
+  {
+    "id": "bank-mcq-u2-12",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "In “She put a label on the parcel at noon,” which phrase merely adds the time of the putting?",
+    "options": [
+      "on the parcel",
+      "a label",
+      "at noon",
+      "on the parcel at noon"
+    ],
+    "answer": 2,
+    "explain": "At noon is a time adjunct. On the parcel fills the placement verb’s destination slot."
+  },
+  {
+    "id": "bank-mcq-u2-13",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In “I borrowed the book that you recommended,” what kind of phrase is the entire direct object?",
+    "options": [
+      "CP",
+      "VP",
+      "PP",
+      "NP"
+    ],
+    "answer": 3,
+    "explain": "Book is the head noun of the whole object. The CP that you recommended is inside that NP."
+  },
+  {
+    "id": "bank-mcq-u2-14",
+    "type": "mcq",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "Which account best distinguishes noun-phrase form and subject function?",
+    "options": [
+      "NP is a form; subject is a function that an NP can perform.",
+      "They are both word classes.",
+      "Every NP is a subject.",
+      "Subject is the form; NP is always the object."
+    ],
+    "answer": 0,
+    "explain": "The same NP category can function as a subject, object, or another dependent."
+  },
+  {
+    "id": "bank-mcq-u3-01",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Which pair are sisters in [NP [Det the] [AdjP [Adj cold]] [N soup]]?",
+    "options": [
+      "Det and AdjP",
+      "Adj and N",
+      "NP and Det",
+      "AdjP and Adj"
+    ],
+    "answer": 0,
+    "explain": "Det and AdjP share the immediate parent NP, whereas Adj is one level further down."
+  },
+  {
+    "id": "bank-mcq-u3-02",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "What directly dominates “small” in [NP [Det a] [AdjP [Adj small]] [N dog]]?",
+    "options": [
+      "AdjP",
+      "Adj",
+      "NP",
+      "Det"
+    ],
+    "answer": 1,
+    "explain": "Adj is the immediately higher labeled node; AdjP and NP dominate the word indirectly."
+  },
+  {
+    "id": "bank-mcq-u3-03",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Which string is a constituent in [S [NP [Det the] [N train]] [VP [V stopped] [AdvP [Adv suddenly]]]]?",
+    "options": [
+      "train stopped",
+      "the train stopped",
+      "stopped suddenly",
+      "train stopped suddenly"
+    ],
+    "answer": 2,
+    "explain": "The VP dominates exactly stopped suddenly. The other strings cut across a node boundary."
+  },
+  {
+    "id": "bank-mcq-u3-04",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Why does [PP [P under] [NP [Det the] [N stairs]]] count as a PP?",
+    "options": [
+      "It contains no noun.",
+      "The last word is a preposition.",
+      "It modifies a verb in every possible sentence.",
+      "P under is its head."
+    ],
+    "answer": 3,
+    "explain": "The phrase label is named for its head P. The PP includes an NP complement and can have different functions."
+  },
+  {
+    "id": "bank-mcq-u3-05",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Which bracket expression follows the course rule about bare words?",
+    "options": [
+      "[NP [Det this] [N book]]",
+      "[NP this [N book]]",
+      "[VP [V reads books]]",
+      "[AdjP bright]"
+    ],
+    "answer": 0,
+    "explain": "Det and N each directly dominate one word, and NP immediately dominates labeled nodes only."
+  },
+  {
+    "id": "bank-mcq-u3-06",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "What grouping does “She washed the pans and dried the plates” illustrate?",
+    "options": [
+      "NP coordination within the object of washed",
+      "VP coordination with one overt subject",
+      "Two clauses with separate overt subjects",
+      "Coordination of two adjectives"
+    ],
+    "answer": 1,
+    "explain": "The first coordinated unit is washed the pans and the second is dried the plates, both predicates of she."
+  },
+  {
+    "id": "bank-mcq-u3-07",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "On the reading “I used a camera,” where does “with a camera” attach in “I followed the climber with a camera”?",
+    "options": [
+      "Inside the subject NP",
+      "Inside the object NP as a modifier of climber",
+      "Inside VP as a dependent of followed",
+      "Under the determiner the"
+    ],
+    "answer": 2,
+    "explain": "The camera is an instrument of the event, not something the climber has."
+  },
+  {
+    "id": "bank-mcq-u3-08",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "On the reading “the baker wore the apron,” where does “in a white apron” attach in “I thanked the baker in a white apron”?",
+    "options": [
+      "Inside the subject NP",
+      "Directly under P",
+      "Below the verb’s preterminal",
+      "Inside the object NP"
+    ],
+    "answer": 3,
+    "explain": "The PP describes the baker and is grouped with baker inside the object NP."
+  },
+  {
+    "id": "bank-mcq-u3-09",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Which comparison isolates subject-auxiliary inversion without adding do?",
+    "options": [
+      "Mina will leave / Will Mina leave?",
+      "Mina walked / Did Mina walk?",
+      "Mina left / Who left?",
+      "Mina is here / Mina is not here"
+    ],
+    "answer": 0,
+    "explain": "The same auxiliary will occurs on both sides and changes position relative to the subject."
+  },
+  {
+    "id": "bank-mcq-u3-10",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "In “Which song did Kai choose?”, what is “which song” understood as?",
+    "options": [
+      "Subject of choose",
+      "Object of choose",
+      "Auxiliary of choose",
+      "Adjunct of place"
+    ],
+    "answer": 1,
+    "explain": "Kai chose a song; the question asks for that object, which is expressed at the front."
+  },
+  {
+    "id": "bank-mcq-u3-11",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Which question has the wh-expression in the subject slot, without inversion?",
+    "options": [
+      "What did Mira repair?",
+      "When did Mira arrive?",
+      "Who repaired the clock?",
+      "Which clock did Mira fix?"
+    ],
+    "answer": 2,
+    "explain": "Who is the person doing the repairing; no additional NP is the subject of repaired."
+  },
+  {
+    "id": "bank-mcq-u3-12",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "Which word carries past tense in “Did your cousin visit you”?",
+    "options": [
+      "visit",
+      "cousin",
+      "your",
+      "Did"
+    ],
+    "answer": 3,
+    "explain": "The finite auxiliary carries tense, so visit stays in its base form."
+  },
+  {
+    "id": "bank-mcq-u3-13",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "In a tree for “They can leave,” why is it useful to distinguish Aux from V?",
+    "options": [
+      "Can carries modality; leave supplies the lexical action.",
+      "Can is a noun and leave names an object.",
+      "Aux identifies the NP subject.",
+      "Can and leave must start two different clauses."
+    ],
+    "answer": 0,
+    "explain": "The modal and the main verb belong to one clause but play different grammatical roles."
+  },
+  {
+    "id": "bank-mcq-u3-14",
+    "type": "mcq",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "What pattern do the immediate daughters of [S [NP [Pron you]] [VP [V waited]]] instantiate?",
+    "options": [
+      "VP -> Aux V",
+      "S -> NP VP",
+      "NP -> Det N",
+      "PP -> P NP"
+    ],
+    "answer": 1,
+    "explain": "Read only the nodes directly below S. Those are NP and VP, in that order."
+  },
+  {
+    "id": "bank-mcq-u4-01",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Which core pattern does “The fence collapsed at dusk” have?",
+    "options": [
+      "SVA",
+      "SV",
+      "SVO",
+      "SVC"
+    ],
+    "answer": 1,
+    "explain": "Collapse needs no following core dependent. At dusk is an optional time adjunct."
+  },
+  {
+    "id": "bank-mcq-u4-02",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Which core pattern does “The driver checked the tyres” have?",
+    "options": [
+      "SVC",
+      "SV",
+      "SVO",
+      "SVOO"
+    ],
+    "answer": 2,
+    "explain": "The tyres is one direct object selected by checked."
+  },
+  {
+    "id": "bank-mcq-u4-03",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Which core pattern does “Her hands grew cold” have?",
+    "options": [
+      "SVA",
+      "SVO",
+      "SVOC",
+      "SVC"
+    ],
+    "answer": 3,
+    "explain": "Cold is a subject complement: it describes the state her hands came to have."
+  },
+  {
+    "id": "bank-mcq-u4-04",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Which core pattern does “Jin handed me the keys” have?",
+    "options": [
+      "SVOO",
+      "SVOA",
+      "SVOC",
+      "SVC"
+    ],
+    "answer": 0,
+    "explain": "Me is the recipient object and the keys is the direct object."
+  },
+  {
+    "id": "bank-mcq-u4-05",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Which core pattern does “They left the door open” have on the reading that the door remained open?",
+    "options": [
+      "SVOO",
+      "SVOC",
+      "SVOA",
+      "SVC"
+    ],
+    "answer": 1,
+    "explain": "The door is the object and open predicates a state of that object."
+  },
+  {
+    "id": "bank-mcq-u4-06",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Which core pattern does “The children are in the hall” have under this course’s core-location convention?",
+    "options": [
+      "SV",
+      "SVO",
+      "SVA",
+      "SVOO"
+    ],
+    "answer": 2,
+    "explain": "With locative be in this course, the PP supplies the core location, counted as A."
+  },
+  {
+    "id": "bank-mcq-u4-07",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Which core pattern does “She placed the vase beside the clock” have?",
+    "options": [
+      "SVOO",
+      "SVOC",
+      "SVC",
+      "SVOA"
+    ],
+    "answer": 3,
+    "explain": "The vase is the object and beside the clock is a destination complement counted as a core A."
+  },
+  {
+    "id": "bank-mcq-u4-08",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Which sentence is complex rather than compound?",
+    "options": [
+      "We paused because the floor was slippery.",
+      "Dad called and I answered.",
+      "Nico swept and mopped the floor.",
+      "The kettle boiled."
+    ],
+    "answer": 0,
+    "explain": "There is a main clause and a dependent reason clause. The second option coordinates independent clauses; the others have one clause."
+  },
+  {
+    "id": "bank-mcq-u4-09",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Which sentence is compound-complex?",
+    "options": [
+      "I left, and Noor stayed.",
+      "Because it was late, I left, and Noor stayed.",
+      "I left because it was late.",
+      "Noor stayed and finished the puzzle."
+    ],
+    "answer": 1,
+    "explain": "Because it was late is dependent and the two independent clauses are I left and Noor stayed."
+  },
+  {
+    "id": "bank-mcq-u4-10",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "What does “whether the door was locked” do in “I wondered whether the door was locked”?",
+    "options": [
+      "Modifies the noun door",
+      "Adds the time of wondering",
+      "Acts as an embedded interrogative content clause",
+      "Acts as a second independent clause"
+    ],
+    "answer": 2,
+    "explain": "The entire dependent asks indirectly about the question that the speaker wondered about."
+  },
+  {
+    "id": "bank-mcq-u4-11",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "What does “who waved” do in “I recognized the coach who waved”?",
+    "options": [
+      "Gives the manner of recognizing",
+      "Acts as the main-clause subject",
+      "States the content of recognized",
+      "Acts as a relative clause inside the object NP"
+    ],
+    "answer": 3,
+    "explain": "It modifies coach, helping identify which coach was recognized."
+  },
+  {
+    "id": "bank-mcq-u4-12",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "What is understood as the object of “lent” in “the notebook that Ada lent me”?",
+    "options": [
+      "the notebook",
+      "Ada",
+      "me",
+      "that itself in the surface course tree"
+    ],
+    "answer": 0,
+    "explain": "Ada lent the notebook to me. The relative interpretation links the missing direct object with the antecedent NP."
+  },
+  {
+    "id": "bank-mcq-u4-13",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Which “that” clause states the content of a noun rather than modifying it by leaving a gap?",
+    "options": [
+      "the claim that shocked everyone",
+      "the claim that the earth is flat",
+      "the claim that Lina rejected",
+      "the claim that the editor printed"
+    ],
+    "answer": 1,
+    "explain": "The earth is flat is a complete proposition expressing the claim; the others contain an understood role linked to claim."
+  },
+  {
+    "id": "bank-mcq-u4-14",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "What kind of adverbial relation does “unless the road floods” supply in “We will drive unless the road floods”?",
+    "options": [
+      "Time",
+      "Place",
+      "Condition",
+      "Manner"
+    ],
+    "answer": 2,
+    "explain": "It gives the condition under which the trip will not go ahead."
+  },
+  {
+    "id": "bank-mcq-u4-15",
+    "type": "mcq",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Which has a clause complement with no spoken “that”?",
+    "options": [
+      "I saw the ready crew.",
+      "I called when she was ready.",
+      "She is ready and waiting.",
+      "I know she is ready."
+    ],
+    "answer": 3,
+    "explain": "She is ready expresses what I know. Know licenses this content-clause complement without that."
+  },
+  {
+    "id": "bank-tf-u1-01",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "True or false: In “The musicians have arrived,” have and arrived belong to the same clause.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "Have is an auxiliary supporting the main verb arrived, not another clause by itself."
+  },
+  {
+    "id": "bank-tf-u1-02",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "True or false: The word “light” is an adjective in both “a light bag” and “the light flickered.”",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "In light bag it modifies bag; in the light flickered it is the head noun of the subject NP."
+  },
+  {
+    "id": "bank-tf-u1-03",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "True or false: “Wait!” can express a clause without an overt subject.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "The imperative has a predicate headed by Wait and an understood subject you."
+  },
+  {
+    "id": "bank-tf-u1-04",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "True or false: An exclamation mark is sufficient to make a clause exclamative in form.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "A command like Leave now! can end in an exclamation mark while remaining imperative."
+  },
+  {
+    "id": "bank-tf-u1-05",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "True or false: In “The lamp by the windows is on,” windows controls the form is.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Lamp heads the subject NP. The plural windows is embedded inside the PP and does not control agreement."
+  },
+  {
+    "id": "bank-tf-u1-06",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "True or false: In “Do the homework,” do is an auxiliary helping another verb.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Do names the action and takes the homework as its direct object; it is the main verb here."
+  },
+  {
+    "id": "bank-tf-u1-07",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "True or false: The course assigns the same word label to “her” in “I thanked her” and “her coat.”",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Her is Pron in the first sentence but Det when it marks possession before coat."
+  },
+  {
+    "id": "bank-tf-u1-08",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "True or false: The entire phrase “A friend of Noor” can fill the subject slot in “A friend of Noor arrived.”",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "Friend heads the larger subject NP, and of Noor is contained within it."
+  },
+  {
+    "id": "bank-tf-u1-09",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "True or false: “It” in “It rains often” has to refer to an earlier noun.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Weather it is a nonreferential subject. It does not identify a person or thing from the context."
+  },
+  {
+    "id": "bank-tf-u1-10",
+    "type": "truefalse",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "True or false: “Can you open the gate?” can be interrogative in form and a request in function.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "The auxiliary precedes the subject in question form, even if the speaker wants an action rather than information."
+  },
+  {
+    "id": "bank-tf-u2-01",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "True or false: A phrase with an NP inside it must itself be an NP.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "For example, [PP [P under] [NP [Det the] [N table]]] contains an NP but is headed by P."
+  },
+  {
+    "id": "bank-tf-u2-02",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "True or false: In “The musician wore a coat from Italy,” the PP “from Italy” can modify “coat.”",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "It can indicate the coat’s origin and belong inside the coat NP."
+  },
+  {
+    "id": "bank-tf-u2-03",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "True or false: If a phrase can be omitted, it is necessarily an adjunct.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "In Mia read the instructions, the instructions is a selected object, although Mia read can omit what she read."
+  },
+  {
+    "id": "bank-tf-u2-04",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "True or false: In “I filled the tank with water,” water is the direct object of filled.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "The tank is the direct object of filled; water is inside the PP headed by with."
+  },
+  {
+    "id": "bank-tf-u2-05",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "True or false: In “We found the children cheerful,” cheerful can be predicated of the children.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "Cheerful describes the direct object, not we, in this interpretation of found."
+  },
+  {
+    "id": "bank-tf-u2-06",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "True or false: In “The singer sounds exhausted,” exhausted names an object affected by sounds.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Exhausted describes the subject and functions as a subject complement after the linking verb."
+  },
+  {
+    "id": "bank-tf-u2-07",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "True or false: In “Mina baked Jo a cake,” the first object is the recipient or beneficiary, not what was baked.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "Jo is the beneficiary and a cake is the direct object."
+  },
+  {
+    "id": "bank-tf-u2-08",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "True or false: In “an unusually dry month,” unusually directly modifies month.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Unusually grades the adjective dry. The entire AdjP unusually dry modifies month."
+  },
+  {
+    "id": "bank-tf-u2-09",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "True or false: “She set the pot on the stove at seven” has a selected destination and a separate time adjunct.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "On the stove fills the location selected by placement set, whereas at seven can freely locate the event in time."
+  },
+  {
+    "id": "bank-tf-u2-10",
+    "type": "truefalse",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "True or false: In “They spoke about the timetable,” the PP can name the selected topic even though “They spoke” can stand alone.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "Speak licenses an about-PP for a topic; some selected dependents need not be overt."
+  },
+  {
+    "id": "bank-tf-u3-01",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: In [NP [Det a] [N dog]], a and dog are sisters.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "The words have different immediate parents. Their preterminal labels Det and N are the sisters."
+  },
+  {
+    "id": "bank-tf-u3-02",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: In [VP [V ran] [AdvP [Adv quickly]]], V and AdvP are immediate daughters of VP.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "The Adv is one level lower; the VP has V and AdvP as its two daughters."
+  },
+  {
+    "id": "bank-tf-u3-03",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: A bracket diagram that places [NP the dog] directly under S follows the course’s preterminal rule.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "It leaves the and dog bare under a phrase node. They need Det and N labels first."
+  },
+  {
+    "id": "bank-tf-u3-04",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: At the top of a coordinated-clause tree, S can have an S daughter.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "Each coordinated clause can have its own S node, under one larger S with the coordinator."
+  },
+  {
+    "id": "bank-tf-u3-05",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: A CP must contain a visible Comp word in every course tree.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "An unmarked complement such as she knows in I think she knows can be represented as CP with only S as daughter."
+  },
+  {
+    "id": "bank-tf-u3-06",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: In “Who bought the flowers?”, who functions as the subject of bought.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "The question asks which person bought the flowers, not what that person bought."
+  },
+  {
+    "id": "bank-tf-u3-07",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: “Is the soup hot?” requires do-support because hot is not a verb.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Is is an invertible copula. English does not insert do in this question."
+  },
+  {
+    "id": "bank-tf-u3-08",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: In “Did Sara agree?”, agree must carry the past-tense ending.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Did carries past tense and selects base-form agree."
+  },
+  {
+    "id": "bank-tf-u3-09",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "True or false: Both readings of “I photographed the guide with the camera” can keep exactly the same sequence of words.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "The PP can modify the VP as an instrument or modify guide inside the object NP."
+  },
+  {
+    "id": "bank-tf-u3-10",
+    "type": "truefalse",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "True or false: The only way two trees for the same word string can differ is by changing the meanings of individual words.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Different attachments can give different structures with unchanged word meanings, as in a PP-attachment ambiguity."
+  },
+  {
+    "id": "bank-tf-u4-01",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "True or false: “The bell rang and the lights went out” contains two coordinated clauses.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "Each conjunct has an overt subject and its own predicate: the bell rang and the lights went out."
+  },
+  {
+    "id": "bank-tf-u4-02",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "True or false: “Tariq chopped and fried the onion” necessarily contains two independent clauses because it has two lexical verbs.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "The verbs share the overt subject Tariq; a coordinator between predicates need not coordinate full clauses."
+  },
+  {
+    "id": "bank-tf-u4-03",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "True or false: “When the bell rang” is necessarily an independent question because it starts with when.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "In When the bell rang, we left, that group is a fronted dependent giving the time of departure."
+  },
+  {
+    "id": "bank-tf-u4-04",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "True or false: “I agree that the hall is crowded” contains a content-clause complement of agree.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "The that-clause supplies the proposition the speaker agrees with."
+  },
+  {
+    "id": "bank-tf-u4-05",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "True or false: In “the chair that broke,” the relative clause has the same function as “that we need chairs” in “the claim that we need chairs.”",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "The first modifies chair and links its antecedent to a role inside the relative; the second supplies the content of claim."
+  },
+  {
+    "id": "bank-tf-u4-06",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "True or false: A long sentence with many noun and prepositional phrases can still be simple.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "A simple sentence has one independent clause and no dependent clause, regardless of how long its phrases are."
+  },
+  {
+    "id": "bank-tf-u4-07",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "True or false: In “She mailed Sam a letter,” the clause has one direct and one indirect object.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "Sam is the recipient; a letter is what was mailed."
+  },
+  {
+    "id": "bank-tf-u4-08",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "True or false: In “The child grew taller,” taller is a direct object.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "Taller describes what the subject became. It is a subject complement in SVC."
+  },
+  {
+    "id": "bank-tf-u4-09",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "True or false: Under the course’s core-pattern labels, “We laughed after lunch” is SVA because it has a time phrase.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "explain": "After lunch is freely added, so the core pattern is SV. Core A is a selected adverbial."
+  },
+  {
+    "id": "bank-tf-u4-10",
+    "type": "truefalse",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "True or false: “We stayed indoors because the roads froze, but Eva left” is compound-complex.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explain": "We stayed indoors and Eva left are coordinated independent clauses; because the roads froze is dependent."
+  },
+  {
+    "id": "bank-node-u1-01",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In the course tree for “Dogs bark loudly”, which label is missing at [?] above “loudly”?\n[S [NP [N dogs]] [VP [V bark] [? [Adv loudly]]]]",
+    "options": [
+      "AdjP",
+      "PP",
+      "AdvP",
+      "NP"
+    ],
+    "answer": 2,
+    "explain": "Loudly expresses manner and is an adverb. The phrase immediately around it is an AdvP."
+  },
+  {
+    "id": "bank-node-u1-02",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In the course tree for “The old man slept”, which label is missing at [?] above “old”?\n[S [NP [Det the] [AdjP [? old]] [N man]] [VP [V slept]]]",
+    "options": [
+      "Adv",
+      "N",
+      "Det",
+      "Adj"
+    ],
+    "answer": 3,
+    "explain": "Old describes man and heads the AdjP. Its word-level label is Adj."
+  },
+  {
+    "id": "bank-node-u1-03",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In the course tree for “My brother plays the guitar”, which label is missing at [?] above “my”?\n[S [NP [? my] [N brother]] [VP [V plays] [NP [Det the] [N guitar]]]]",
+    "options": [
+      "Det",
+      "Pron",
+      "N",
+      "Adj"
+    ],
+    "answer": 0,
+    "explain": "Here my marks possession before the noun brother; its course-tree label is Det."
+  },
+  {
+    "id": "bank-node-u1-04",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In the course tree for “The baby ate the cookie”, which label is missing at [?] above “the cookie”?\n[S [NP [Det the] [N baby]] [VP [V ate] [? [Det the] [N cookie]]]]",
+    "options": [
+      "VP",
+      "NP",
+      "PP",
+      "AdjP"
+    ],
+    "answer": 1,
+    "explain": "The cookie is an NP headed by the noun cookie. It is the object of ate."
+  },
+  {
+    "id": "bank-node-u1-05",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In the course tree for “Children love ice cream”, which label is missing at [?] above “ice”?\n[S [NP [N children]] [VP [V love] [NP [? ice] [N cream]]]]",
+    "options": [
+      "Adj",
+      "Det",
+      "N",
+      "V"
+    ],
+    "answer": 2,
+    "explain": "Ice is a noun modifying the noun cream. It is a noun inside the object NP, not an adjective."
+  },
+  {
+    "id": "bank-node-u1-06",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "In the course tree for “She wrote a letter”, which label is missing at [?] above “she”?\n[S [NP [? she]] [VP [V wrote] [NP [Det a] [N letter]]]]",
+    "options": [
+      "N",
+      "Det",
+      "V",
+      "Pron"
+    ],
+    "answer": 3,
+    "explain": "She is an overt personal pronoun and forms the subject NP on its own."
+  },
+  {
+    "id": "bank-node-u1-07",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "In the course tree for “She is reading a novel”, which label is missing at [?] above “is”?\n[S [NP [Pron she]] [VP [? is] [V reading] [NP [Det a] [N novel]]]]",
+    "options": [
+      "Aux",
+      "V",
+      "Adv",
+      "Neg"
+    ],
+    "answer": 0,
+    "explain": "Is supports the progressive reading; reading is the lexical verb. Mark is as Aux."
+  },
+  {
+    "id": "bank-node-u1-08",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "In the course tree for “He does not like coffee”, which label is missing at [?] above “not”?\n[S [NP [Pron he]] [VP [Aux does] [? not] [V like] [NP [N coffee]]]]",
+    "options": [
+      "Aux",
+      "Neg",
+      "Adv",
+      "V"
+    ],
+    "answer": 1,
+    "explain": "The course assigns not its own Neg label after the auxiliary does."
+  },
+  {
+    "id": "bank-node-u1-09",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The three musicians rehearsed”, which label is missing at [?] above “three”?\n[S [NP [Det the] [? three] [N musicians]] [VP [V rehearsed]]]",
+    "options": [
+      "Det",
+      "Adj",
+      "Num",
+      "N"
+    ],
+    "answer": 2,
+    "explain": "The is the determiner; three separately gives the cardinal number and gets Num."
+  },
+  {
+    "id": "bank-node-u1-10",
+    "type": "label-node",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The company offered her a job”, which label is missing at [?] above “her”?\n[S [NP [Det the] [N company]] [VP [V offered] [NP [? her]] [NP [Det a] [N job]]]]",
+    "options": [
+      "Det",
+      "N",
+      "V",
+      "Pron"
+    ],
+    "answer": 3,
+    "explain": "Her stands alone as recipient NP here. It is Pron, not possessive Det."
+  },
+  {
+    "id": "bank-node-u2-01",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The soup tastes delicious”, which label is missing at [?] above “delicious”?\n[S [NP [Det the] [N soup]] [VP [V tastes] [? [Adj delicious]]]]",
+    "options": [
+      "AdvP",
+      "NP",
+      "PP",
+      "AdjP"
+    ],
+    "answer": 3,
+    "explain": "Delicious is an adjective phrase and describes the soup after linking tastes."
+  },
+  {
+    "id": "bank-node-u2-02",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In the course tree for “He will call you tomorrow”, which label is missing at [?] above “tomorrow”?\n[S [NP [Pron he]] [VP [Aux will] [V call] [NP [Pron you]] [? [Adv tomorrow]]]]",
+    "options": [
+      "AdvP",
+      "AdjP",
+      "PP",
+      "NP"
+    ],
+    "answer": 0,
+    "explain": "Tomorrow is a time adverb here, so the course wraps it in AdvP."
+  },
+  {
+    "id": "bank-node-u2-03",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In the course tree for “She can swim very well”, which label is missing at [?] above “very”?\n[S [NP [Pron she]] [VP [Aux can] [V swim] [AdvP [? very] [Adv well]]]]",
+    "options": [
+      "Adj",
+      "Adv",
+      "V",
+      "Neg"
+    ],
+    "answer": 1,
+    "explain": "Very intensifies the head adverb well inside the AdvP; its own label is Adv."
+  },
+  {
+    "id": "bank-node-u2-04",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In the course tree for “He relies on his friends”, which label is missing at [?] above “on his friends”?\n[S [NP [Pron he]] [VP [V relies] [? [P on] [NP [Det his] [N friends]]]]]",
+    "options": [
+      "NP",
+      "AdvP",
+      "PP",
+      "VP"
+    ],
+    "answer": 2,
+    "explain": "Rely selects an on-PP. On heads the PP and his friends is its complement."
+  },
+  {
+    "id": "bank-node-u2-05",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The letter from her friend arrived”, which label is missing at [?] above “her friend”?\n[S [NP [Det the] [N letter] [PP [P from] [? [Det her] [N friend]]]] [VP [V arrived]]]",
+    "options": [
+      "PP",
+      "AdjP",
+      "AdvP",
+      "NP"
+    ],
+    "answer": 3,
+    "explain": "Her friend is the NP complement inside the larger modifier from her friend."
+  },
+  {
+    "id": "bank-node-u2-06",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The very tall man entered”, which label is missing at [?] above “very tall”?\n[S [NP [Det the] [? [Adv very] [Adj tall]] [N man]] [VP [V entered]]]",
+    "options": [
+      "AdjP",
+      "AdvP",
+      "NP",
+      "VP"
+    ],
+    "answer": 0,
+    "explain": "The phrase very tall is headed by the adjective tall and modifies man inside the NP."
+  },
+  {
+    "id": "bank-node-u2-07",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The movie ended rather abruptly”, which label is missing at [?] above “abruptly”?\n[S [NP [Det the] [N movie]] [VP [V ended] [AdvP [Adv rather] [? abruptly]]]]",
+    "options": [
+      "Adj",
+      "Adv",
+      "N",
+      "V"
+    ],
+    "answer": 1,
+    "explain": "Abruptly answers how the movie ended and heads the AdvP rather abruptly."
+  },
+  {
+    "id": "bank-node-u2-08",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In the course tree for “He runs incredibly fast”, which label is missing at [?] above “fast”?\n[S [NP [Pron he]] [VP [V runs] [AdvP [Adv incredibly] [? fast]]]]",
+    "options": [
+      "Adj",
+      "N",
+      "Adv",
+      "Aux"
+    ],
+    "answer": 2,
+    "explain": "Fast modifies the event of running and is the adverb head of incredibly fast here."
+  },
+  {
+    "id": "bank-node-u2-09",
+    "type": "label-node",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "In the course tree for “Three large dogs chased the small cat up the tree”, which label is missing at [?] above “up”?\n[S [NP [Num three] [AdjP [Adj large]] [N dogs]] [VP [V chased] [NP [Det the] [AdjP [Adj small]] [N cat]] [PP [? up] [NP [Det the] [N tree]]]]]",
+    "options": [
+      "Adv",
+      "Conj",
+      "Aux",
+      "P"
+    ],
+    "answer": 3,
+    "explain": "Up is a preposition here: it takes the NP the tree as its complement in the path PP."
+  },
+  {
+    "id": "bank-node-u3-01",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "In the course tree for “John and Mary left”, which label is missing at [?] above “and”?\n[S [NP [NP [N John]] [? and] [NP [N Mary]]] [VP [V left]]]",
+    "options": [
+      "Conj",
+      "P",
+      "Comp",
+      "Det"
+    ],
+    "answer": 0,
+    "explain": "And connects two sibling NPs, so it carries Conj."
+  },
+  {
+    "id": "bank-node-u3-02",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The dog barked and the cat ran”, which label is missing at [?] above “the cat ran”?\n[S [S [NP [Det the] [N dog]] [VP [V barked]]] [Conj and] [? [NP [Det the] [N cat]] [VP [V ran]]]]",
+    "options": [
+      "VP",
+      "S",
+      "NP",
+      "CP"
+    ],
+    "answer": 1,
+    "explain": "The cat ran has its own subject and predicate and is the right coordinated S."
+  },
+  {
+    "id": "bank-node-u3-03",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "In the course tree for “He is poor but honest”, which label is missing at [?] above “poor but honest”?\n[S [NP [Pron he]] [VP [V is] [? [Adj poor] [Conj but] [Adj honest]]]]",
+    "options": [
+      "NP",
+      "AdvP",
+      "AdjP",
+      "VP"
+    ],
+    "answer": 2,
+    "explain": "Poor and honest are coordinated adjectives. Their whole group is an AdjP acting as the subject complement."
+  },
+  {
+    "id": "bank-node-u3-04",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "In the course tree for “He washed the dishes and cleaned the kitchen”, which label is missing at [?] above “cleaned the kitchen”?\n[S [NP [Pron he]] [VP [VP [V washed] [NP [Det the] [N dishes]]] [Conj and] [? [V cleaned] [NP [Det the] [N kitchen]]]]]",
+    "options": [
+      "S",
+      "NP",
+      "PP",
+      "VP"
+    ],
+    "answer": 3,
+    "explain": "Cleaned the kitchen is a full VP with its own object, but shares the higher subject he."
+  },
+  {
+    "id": "bank-node-u3-05",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The man who called is my uncle”, which label is missing at [?] above “who”?\n[S [NP [Det the] [N man] [CP [? who] [S [VP [V called]]]]] [VP [V is] [NP [Det my] [N uncle]]]]",
+    "options": [
+      "Comp",
+      "Conj",
+      "P",
+      "Det"
+    ],
+    "answer": 0,
+    "explain": "The overt relative who is Comp in this simplified notation. It supplies the subject interpretation of called."
+  },
+  {
+    "id": "bank-node-u3-06",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "In the course tree for “Did she call you?”, which label is missing at [?] above “she”?\n[S [Aux did] [? [Pron she]] [VP [V call] [NP [Pron you]]]]",
+    "options": [
+      "VP",
+      "NP",
+      "PP",
+      "AdvP"
+    ],
+    "answer": 1,
+    "explain": "She forms the subject NP even though did is before it."
+  },
+  {
+    "id": "bank-node-u3-07",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "In the course tree for “What did you see?”, which label is missing at [?] above “see”?\n[S [NP [Pron what]] [Aux did] [NP [Pron you]] [? [V see]]]",
+    "options": [
+      "CP",
+      "NP",
+      "VP",
+      "AdjP"
+    ],
+    "answer": 2,
+    "explain": "Only the visible lexical predicate see is inside this VP. The fronted what still supplies its object interpretation."
+  },
+  {
+    "id": "bank-node-u3-08",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "In the course tree for “It rained but we stayed dry”, which label is missing at [?] above “rained”?\n[S [S [NP [Pron it]] [? [V rained]]] [Conj but] [S [NP [Pron we]] [VP [V stayed] [AdjP [Adj dry]]]]]",
+    "options": [
+      "NP",
+      "S",
+      "AdvP",
+      "VP"
+    ],
+    "answer": 3,
+    "explain": "Rained is the predicate of the first clause. Only the VP belongs below that S beside its subject it."
+  },
+  {
+    "id": "bank-node-u3-09",
+    "type": "label-node",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "In the course tree for “My best friend from school visited me yesterday”, which label is missing at [?] above “from school”?\n[S [NP [Det my] [AdjP [Adj best]] [N friend] [? [P from] [NP [N school]]]] [VP [V visited] [NP [Pron me]] [AdvP [Adv yesterday]]]]",
+    "options": [
+      "PP",
+      "AdvP",
+      "NP",
+      "CP"
+    ],
+    "answer": 0,
+    "explain": "From school heads its own PP with preposition from. It modifies friend inside the larger subject NP."
+  },
+  {
+    "id": "bank-node-u4-01",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "In the course tree for “The book that I read was good”, which label is missing at [?] above “that I read”?\n[S [NP [Det the] [N book] [? [Comp that] [S [NP [Pron I]] [VP [V read]]]]] [VP [V was] [AdjP [Adj good]]]]",
+    "options": [
+      "PP",
+      "CP",
+      "AdjP",
+      "NP"
+    ],
+    "answer": 1,
+    "explain": "The CP that I read describes the book and links book to the object interpretation of read."
+  },
+  {
+    "id": "bank-node-u4-02",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "In the course tree for “I think that she is right”, which label is missing at [?] above “she is right”?\n[S [NP [Pron I]] [VP [V think] [CP [Comp that] [? [NP [Pron she]] [VP [V is] [AdjP [Adj right]]]]]]]",
+    "options": [
+      "VP",
+      "CP",
+      "S",
+      "NP"
+    ],
+    "answer": 2,
+    "explain": "She is right is the S immediately inside the embedded CP, next to Comp that."
+  },
+  {
+    "id": "bank-node-u4-03",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "In the course tree for “We hope that you will come”, which label is missing at [?] above “will”?\n[S [NP [Pron we]] [VP [V hope] [CP [Comp that] [S [NP [Pron you]] [VP [? will] [V come]]]]]]",
+    "options": [
+      "V",
+      "Adv",
+      "Conj",
+      "Aux"
+    ],
+    "answer": 3,
+    "explain": "Will is a modal auxiliary inside the embedded clause; come supplies the lexical meaning."
+  },
+  {
+    "id": "bank-node-u4-04",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "In the course tree for “She left because she was tired”, which label is missing at [?] above “because”?\n[S [S [NP [Pron she]] [VP [V left]]] [PP [? because] [S [NP [Pron she]] [VP [V was] [AdjP [Adj tired]]]]]]",
+    "options": [
+      "P",
+      "Comp",
+      "Conj",
+      "Adv"
+    ],
+    "answer": 0,
+    "explain": "Within the course adverbial PP, because is the P head and its sister is a clause S."
+  },
+  {
+    "id": "bank-node-u4-05",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "In the course tree for “If you study, you will pass”, which label is missing at [?] above “if you study”?\n[S [? [P if] [S [NP [Pron you]] [VP [V study]]]] [S [NP [Pron you]] [VP [Aux will] [V pass]]]]",
+    "options": [
+      "CP",
+      "PP",
+      "AdvP",
+      "VP"
+    ],
+    "answer": 1,
+    "explain": "The course treats this whole conditional adverbial as PP, with P if and an S complement."
+  },
+  {
+    "id": "bank-node-u4-06",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "In the course tree for “They painted the door red”, which label is missing at [?] above “red”?\n[S [NP [Pron they]] [VP [V painted] [NP [Det the] [N door]] [? [Adj red]]]]",
+    "options": [
+      "NP",
+      "AdvP",
+      "AdjP",
+      "PP"
+    ],
+    "answer": 2,
+    "explain": "The surface label AdjP identifies the form of the object complement red."
+  },
+  {
+    "id": "bank-node-u4-07",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "In the course tree for “The book I read was good”, which label is missing at [?] above “I read”?\n[S [NP [Det the] [N book] [? [S [NP [Pron I]] [VP [V read]]]]] [VP [V was] [AdjP [Adj good]]]]",
+    "options": [
+      "NP",
+      "AdvP",
+      "VP",
+      "CP"
+    ],
+    "answer": 3,
+    "explain": "This object relative has a CP even without an overt marker: I read is the S inside it."
+  },
+  {
+    "id": "bank-node-u4-08",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "In the course tree for “I think she knows”, which label is missing at [?] above “knows”?\n[S [NP [Pron I]] [VP [V think] [CP [S [NP [Pron she]] [? [V knows]]]]]]",
+    "options": [
+      "VP",
+      "NP",
+      "CP",
+      "AdjP"
+    ],
+    "answer": 0,
+    "explain": "Knows is the simple predicate VP inside the embedded S she knows."
+  },
+  {
+    "id": "bank-node-u4-09",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "In the course tree for “When it rains, we stay inside”, which label is missing at [?] above “it rains”?\n[S [PP [P when] [? [NP [Pron it]] [VP [V rains]]]] [S [NP [Pron we]] [VP [V stay] [AdvP [Adv inside]]]]]",
+    "options": [
+      "PP",
+      "S",
+      "CP",
+      "VP"
+    ],
+    "answer": 1,
+    "explain": "It rains has its own subject and finite predicate. It is the S inside the fronted adverbial PP."
+  },
+  {
+    "id": "bank-node-u4-10",
+    "type": "label-node",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "In the course tree for “The teacher gave the students homework because the exam was near”, which label is missing at [?] above “the students”?\n[S [S [NP [Det the] [N teacher]] [VP [V gave] [? [Det the] [N students]] [NP [N homework]]]] [PP [P because] [S [NP [Det the] [N exam]] [VP [V was] [AdjP [Adj near]]]]]]",
+    "options": [
+      "PP",
+      "VP",
+      "NP",
+      "CP"
+    ],
+    "answer": 2,
+    "explain": "The students is the first object NP, expressing the recipient or beneficiary before the second object homework."
+  },
+  {
+    "id": "bank-tree-u1-01",
+    "type": "choose-tree",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "“The baby cried”\nWhich full tree groups the subject together and puts the predicate beside it?",
+    "options": [
+      "[S [NP [Det the] [N baby]] [VP [V cried]]]",
+      "[S [NP [Det the] [N baby] [VP [V cried]]]]"
+    ],
+    "answer": 0,
+    "explain": "The baby is the complete subject NP. Cried is the entire predicate VP and is a sister of the subject, not inside it."
+  },
+  {
+    "id": "bank-tree-u1-02",
+    "type": "choose-tree",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "“The cat chased the mouse”\nWhich full tree places the mouse in the object slot of the verb?",
+    "options": [
+      "[S [NP [Det the] [N cat]] [VP [V chased]] [NP [Det the] [N mouse]]]",
+      "[S [NP [Det the] [N cat]] [VP [V chased] [NP [Det the] [N mouse]]]]"
+    ],
+    "answer": 1,
+    "explain": "The mouse is selected by chased, so it is inside VP beside the verb. The cat is outside that VP as subject."
+  },
+  {
+    "id": "bank-tree-u1-03",
+    "type": "choose-tree",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "“We watched the sunset”\nWhich full tree makes the single word “we” an entire subject phrase?",
+    "options": [
+      "[S [NP [Pron we]] [VP [V watched] [NP [Det the] [N sunset]]]]",
+      "[S [NP [Pron we] [VP [V watched] [NP [Det the] [N sunset]]]]]"
+    ],
+    "answer": 0,
+    "explain": "The pronoun we alone forms NP, and the VP watched the sunset is a separate sister node."
+  },
+  {
+    "id": "bank-tree-u1-04",
+    "type": "choose-tree",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "“The narrow gate creaked”\nWhich full tree shows that “narrow” belongs with the gate and does not modify the creaking event?",
+    "options": [
+      "[S [NP [Det the] [AdjP [Adj narrow]]] [VP [NP [N gate]] [V creaked]]]",
+      "[S [NP [Det the] [AdjP [Adj narrow]] [N gate]] [VP [V creaked]]]"
+    ],
+    "answer": 1,
+    "explain": "The gate is the head noun of the subject NP, and narrow is inside the same NP as an attributive modifier."
+  },
+  {
+    "id": "bank-tree-u1-05",
+    "type": "choose-tree",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "“We should leave now”\nWhich full tree shows “now” inside the predicate, not inside a subject or auxiliary phrase?",
+    "options": [
+      "[S [NP [Pron we]] [VP [Aux should] [V leave] [AdvP [Adv now]]]]",
+      "[S [NP [Pron we]] [VP [Aux should] [VP [V leave]]] [AdvP [Adv now]]]"
+    ],
+    "answer": 0,
+    "explain": "In this course’s simple VP, should, leave and the time modifier now are daughters of the same VP."
+  },
+  {
+    "id": "bank-tree-u1-06",
+    "type": "choose-tree",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "“Close the door!”\nWhich full tree represents the command without inventing an overt subject?",
+    "options": [
+      "[S [VP [V close]] [NP [Det the] [N door]]]",
+      "[S [VP [V close] [NP [Det the] [N door]]]]"
+    ],
+    "answer": 1,
+    "explain": "The only overt clause daughter is VP. The door is the verb’s object inside that VP; the understood you is not shown."
+  },
+  {
+    "id": "bank-tree-u2-01",
+    "type": "choose-tree",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "“The chef cooked a delicious meal”\nWhich full tree groups the complete object together and attaches “delicious” to the noun?",
+    "options": [
+      "[S [NP [Det the] [N chef]] [VP [V cooked] [NP [Det a] [AdjP [Adj delicious]]] [NP [N meal]]]]",
+      "[S [NP [Det the] [N chef]] [VP [V cooked] [NP [Det a] [AdjP [Adj delicious]] [N meal]]]]"
+    ],
+    "answer": 1,
+    "explain": "The noun meal heads one object NP that includes both a and delicious, not two objects."
+  },
+  {
+    "id": "bank-tree-u2-02",
+    "type": "choose-tree",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "“She gave him a book”\nWhich full tree groups the recipient and the thing given as separate objects of one verb?",
+    "options": [
+      "[S [NP [Pron she]] [VP [V gave] [NP [Pron him]] [NP [Det a] [N book]]]]",
+      "[S [NP [Pron she]] [VP [V gave] [NP [Pron him] [Det a] [N book]]]]"
+    ],
+    "answer": 0,
+    "explain": "Him is one object NP and a book is the second object NP. Both are daughters of the same VP."
+  },
+  {
+    "id": "bank-tree-u2-03",
+    "type": "choose-tree",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "“The sky turned dark”\nWhich full tree shows “dark” as the sky’s resulting state within the predicate?",
+    "options": [
+      "[S [NP [Det the] [N sky]] [VP [V turned]] [AdjP [Adj dark]]]",
+      "[S [NP [Det the] [N sky]] [VP [V turned] [AdjP [Adj dark]]]]"
+    ],
+    "answer": 1,
+    "explain": "Dark is the selected subject complement of linking turned; it belongs inside the VP, not alongside it."
+  },
+  {
+    "id": "bank-tree-u2-04",
+    "type": "choose-tree",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "“She put the book on the shelf”\nWhich full tree treats “on the shelf” as the destination selected by “put”?",
+    "options": [
+      "[S [NP [Pron she]] [VP [V put] [NP [Det the] [N book]] [PP [P on] [NP [Det the] [N shelf]]]]]",
+      "[S [NP [Pron she]] [VP [V put] [NP [Det the] [N book] [PP [P on] [NP [Det the] [N shelf]]]]]]"
+    ],
+    "answer": 0,
+    "explain": "The PP tells where she put the book rather than which book she put. It is a VP dependent alongside the object NP."
+  },
+  {
+    "id": "bank-tree-u2-05",
+    "type": "choose-tree",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "“The students listened to the teacher”\nWhich full tree places “the teacher” inside the listening-target PP?",
+    "options": [
+      "[S [NP [Det the] [N students]] [VP [V listened] [PP [P to]] [NP [Det the] [N teacher]]]]",
+      "[S [NP [Det the] [N students]] [VP [V listened] [PP [P to] [NP [Det the] [N teacher]]]]]"
+    ],
+    "answer": 1,
+    "explain": "To takes the teacher as its complement. The whole to-PP is selected by listened in this use."
+  },
+  {
+    "id": "bank-tree-u2-06",
+    "type": "choose-tree",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "“She speaks French fluently”\nWhich full tree shows that “fluently” modifies the speaking event rather than forming part of its object NP?",
+    "options": [
+      "[S [NP [Pron she]] [VP [V speaks] [NP [N French]] [AdvP [Adv fluently]]]]",
+      "[S [NP [Pron she]] [VP [V speaks] [NP [N French] [AdvP [Adv fluently]]]]]"
+    ],
+    "answer": 0,
+    "explain": "French is the object NP. Fluently describes how she speaks, so the AdvP attaches inside VP but outside the object."
+  },
+  {
+    "id": "bank-tree-u3-01",
+    "type": "choose-tree",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "“The old man and his wife live here”\nWhich full tree gives each coordinated noun phrase its own branch in the subject?",
+    "options": [
+      "[S [NP [NP [Det the] [AdjP [Adj old]] [N man]] [Conj and] [NP [Det his] [N wife]]] [VP [V live] [AdvP [Adv here]]]]",
+      "[S [NP [Det the] [AdjP [Adj old]] [NP [N man] [Conj and] [N his]] [N wife]] [VP [V live] [AdvP [Adv here]]]]"
+    ],
+    "answer": 0,
+    "explain": "The outer subject NP contains two NPs, the old man and his wife. Old modifies only man and his belongs to the second NP."
+  },
+  {
+    "id": "bank-tree-u3-02",
+    "type": "choose-tree",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "“Is the shop open?”\nWhich full tree follows the course’s surface convention for inverted finite “is” and keeps the subject NP intact?",
+    "options": [
+      "[S [NP [Aux is] [Det the] [N shop]] [VP [AdjP [Adj open]]]]",
+      "[S [Aux is] [NP [Det the] [N shop]] [AdjP [Adj open]]]"
+    ],
+    "answer": 1,
+    "explain": "In this inverted copular tree, Aux is a daughter of S before the subject NP. Is is still the copular verb, and open is the AdjP predicative complement."
+  },
+  {
+    "id": "bank-tree-u3-03",
+    "type": "choose-tree",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "“Can you help me?”\nWhich full tree distinguishes the subject “you” after the modal from the object “me” after the verb?",
+    "options": [
+      "[S [Aux can] [NP [Pron you]] [VP [V help] [NP [Pron me]]]]",
+      "[S [Aux can] [VP [NP [Pron you]] [V help] [NP [Pron me]]]]"
+    ],
+    "answer": 0,
+    "explain": "You is the subject NP outside VP, even though it follows can. Me belongs inside VP as the object of help."
+  },
+  {
+    "id": "bank-tree-u3-04",
+    "type": "choose-tree",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "“Who called?”\nWhich full tree shows a subject wh-question, with “who” not an object extracted from the VP?",
+    "options": [
+      "[S [VP [NP [Pron who]] [V called]]]",
+      "[S [NP [Pron who]] [VP [V called]]]"
+    ],
+    "answer": 1,
+    "explain": "Who is the overt subject NP in its ordinary slot, and called is the predicate VP. There is no inversion."
+  },
+  {
+    "id": "bank-tree-u3-05",
+    "type": "choose-tree",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "“I watched the owl through binoculars”\nWhich full tree represents the reading where the speaker uses the binoculars while watching?",
+    "options": [
+      "[S [NP [Pron I]] [VP [V watched] [NP [Det the] [N owl]] [PP [P through] [NP [N binoculars]]]]]",
+      "[S [NP [Pron I]] [VP [V watched] [NP [Det the] [N owl] [PP [P through] [NP [N binoculars]]]]]]"
+    ],
+    "answer": 0,
+    "explain": "The binoculars are the watching instrument. The through-PP is inside VP as a sister of the object NP, not a modifier inside that NP."
+  },
+  {
+    "id": "bank-tree-u3-06",
+    "type": "choose-tree",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "“I greeted the visitor with blue eyes”\nWhich full tree represents the reading where the visitor has blue eyes?",
+    "options": [
+      "[S [NP [Pron I]] [VP [V greeted] [NP [Det the] [N visitor]] [PP [P with] [NP [AdjP [Adj blue]] [N eyes]]]]]",
+      "[S [NP [Pron I]] [VP [V greeted] [NP [Det the] [N visitor] [PP [P with] [NP [AdjP [Adj blue]] [N eyes]]]]]]"
+    ],
+    "answer": 1,
+    "explain": "With blue eyes helps identify the visitor, so it is grouped within the object NP rather than modifying the greeting event."
+  },
+  {
+    "id": "bank-tree-u4-01",
+    "type": "choose-tree",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "“The movie which we watched was long”\nWhich full tree puts the movie’s relative clause under the subject and leaves the main predicate outside it?",
+    "options": [
+      "[S [NP [Det the] [N movie]] [CP [Comp which] [S [NP [Pron we]] [VP [V watched]]]] [VP [V was] [AdjP [Adj long]]]]",
+      "[S [NP [Det the] [N movie] [CP [Comp which] [S [NP [Pron we]] [VP [V watched]]]]] [VP [V was] [AdjP [Adj long]]]]"
+    ],
+    "answer": 1,
+    "explain": "Which we watched modifies movie inside the subject NP; was long is the main predicate VP."
+  },
+  {
+    "id": "bank-tree-u4-02",
+    "type": "choose-tree",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "“She said that he was tired”\nWhich full tree keeps the quoted proposition’s subject and predicate inside its own CP?",
+    "options": [
+      "[S [NP [Pron she]] [VP [V said] [CP [Comp that] [S [NP [Pron he]] [VP [V was] [AdjP [Adj tired]]]]]]]",
+      "[S [NP [Pron she]] [VP [V said] [CP [Comp that] [NP [Pron he]]] [VP [V was] [AdjP [Adj tired]]]]]"
+    ],
+    "answer": 0,
+    "explain": "That he was tired is a single content CP selected by said. Inside it, he is the embedded subject and was tired its predicate."
+  },
+  {
+    "id": "bank-tree-u4-03",
+    "type": "choose-tree",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "“She knows that I like her”\nWhich full tree puts “her” inside the embedded predicate rather than making it an extra object of “knows”?",
+    "options": [
+      "[S [NP [Pron she]] [VP [V knows] [CP [Comp that] [S [NP [Pron I]] [VP [V like]]]] [NP [Pron her]]]]",
+      "[S [NP [Pron she]] [VP [V knows] [CP [Comp that] [S [NP [Pron I]] [VP [V like] [NP [Pron her]]]]]]]"
+    ],
+    "answer": 1,
+    "explain": "Her is what I like; it belongs inside the lower VP. Knows takes the whole content CP."
+  },
+  {
+    "id": "bank-tree-u4-04",
+    "type": "choose-tree",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "“They told us that the shop was closed”\nWhich full tree treats “us” as a recipient of telling and “the shop” as the subject of the embedded clause?",
+    "options": [
+      "[S [NP [Pron they]] [VP [V told] [NP [Pron us]] [CP [Comp that] [S [NP [Det the] [N shop]] [VP [V was] [AdjP [Adj closed]]]]]]]",
+      "[S [NP [Pron they]] [VP [V told] [NP [Pron us]] [CP [Comp that] [NP [Det the] [N shop]]] [VP [V was] [AdjP [Adj closed]]]]]"
+    ],
+    "answer": 0,
+    "explain": "Told takes us and a CP. Inside that CP, the shop was closed forms S and has the shop as subject."
+  },
+  {
+    "id": "bank-tree-u4-05",
+    "type": "choose-tree",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "“He works hard although he is rich”\nWhich full tree shows a main clause plus an adverbial clause headed by “although” in the course notation?",
+    "options": [
+      "[S [S [NP [Pron he]] [VP [V works] [AdvP [Adv hard]]]] [Conj although] [S [NP [Pron he]] [VP [V is] [AdjP [Adj rich]]]]]",
+      "[S [S [NP [Pron he]] [VP [V works] [AdvP [Adv hard]]]] [PP [P although] [S [NP [Pron he]] [VP [V is] [AdjP [Adj rich]]]]]]"
+    ],
+    "answer": 1,
+    "explain": "Although subordinates he is rich. In this convention the group is PP with P and S, not a coordinator between two independent clauses."
+  },
+  {
+    "id": "bank-tree-u4-06",
+    "type": "choose-tree",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "“The little girl gave her mother a beautiful flower”\nWhich full tree shows that only “a beautiful flower” names the gift, while “her mother” names its recipient?",
+    "options": [
+      "[S [NP [Det the] [AdjP [Adj little]] [N girl]] [VP [V gave] [NP [Det her] [N mother]] [NP [Det a] [AdjP [Adj beautiful]] [N flower]]]]",
+      "[S [NP [Det the] [AdjP [Adj little]] [N girl]] [VP [V gave] [NP [Det her] [N mother] [NP [Det a] [AdjP [Adj beautiful]] [N flower]]]]]"
+    ],
+    "answer": 0,
+    "explain": "The two object NPs are sisters inside the same VP. The gift phrase is not a modifier or part of the recipient NP."
+  },
+  {
+    "id": "bank-fill-u1-01",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Type the phrase label for the subject “a brass bell” in “A brass bell rang.”",
+    "answer": "NP",
+    "explain": "Bell is the head noun; a brass bell is a noun phrase containing a determiner and a modifier."
+  },
+  {
+    "id": "bank-fill-u1-02",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Type the phrase label for the full predicate “missed the bus” in “Omar missed the bus.”",
+    "answer": "VP",
+    "explain": "Missed heads the VP, and the bus is its direct object."
+  },
+  {
+    "id": "bank-fill-u1-03",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Type the phrase label for “quite bright” in “The bulb is quite bright.”",
+    "answer": "AdjP",
+    "explain": "Bright is the adjective head and quite modifies the adjective’s degree."
+  },
+  {
+    "id": "bank-fill-u1-04",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Type the phrase label for “very early” in “The train left very early.”",
+    "answer": "AdvP",
+    "explain": "Early describes when the train left, and very grades that adverb."
+  },
+  {
+    "id": "bank-fill-u1-05",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Type the phrase label for “behind the curtain” in “The broom stood behind the curtain.”",
+    "answer": "PP",
+    "explain": "Behind is the head preposition and the curtain is its NP complement."
+  },
+  {
+    "id": "bank-fill-u1-06",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for the whole word group “our new neighbor.”",
+    "answer": "NP",
+    "explain": "The noun neighbor heads the unit. Our is Det and new is an adjective inside it."
+  },
+  {
+    "id": "bank-fill-u1-07",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "In “It vanished,” type the phrase label directly above the Pron node for “it.”",
+    "answer": "NP",
+    "explain": "The token it receives Pron; that single pronoun forms an NP subject."
+  },
+  {
+    "id": "bank-fill-u1-08",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for “has eaten the peach,” including both verbs and the object.",
+    "answer": "VP",
+    "explain": "The main verb eaten and its object sit in VP with auxiliary has."
+  },
+  {
+    "id": "bank-fill-u1-09",
+    "type": "fill-label",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for the modifying group “through the woods” in “A path through the woods appeared.”",
+    "answer": "PP",
+    "explain": "Through is the preposition head. The woods is its NP complement, and the entire PP modifies path."
+  },
+  {
+    "id": "bank-fill-u2-01",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In “An owl sat among the branches,” type the phrase label for “the branches” as a unit, not for the whole locative.",
+    "answer": "NP",
+    "explain": "Branches heads the NP that follows among; the larger phrase beginning with among is a PP."
+  },
+  {
+    "id": "bank-fill-u2-02",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Type the label for the selected destination phrase “into the drawer” in “Leah placed it into the drawer.”",
+    "answer": "PP",
+    "explain": "Into heads the PP. Being a selected destination is its function, not its phrase label."
+  },
+  {
+    "id": "bank-fill-u2-03",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for “rather gently” in “He closed the lid rather gently.”",
+    "answer": "AdvP",
+    "explain": "Gently is the adverb head; rather modifies it."
+  },
+  {
+    "id": "bank-fill-u2-04",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for the predicative “too warm” in “The room became too warm.”",
+    "answer": "AdjP",
+    "explain": "Warm is an adjective and heads this predicative phrase. Too marks degree."
+  },
+  {
+    "id": "bank-fill-u2-05",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "In “My aunt brought me soup,” type the phrase label for the recipient “me,” not its word label.",
+    "answer": "NP",
+    "explain": "Me is a Pron at word level and a complete NP at phrase level."
+  },
+  {
+    "id": "bank-fill-u2-06",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for the selected topic “about the leak” in “He talked about the leak.”",
+    "answer": "PP",
+    "explain": "The phrase is headed by about, a preposition that takes the leak as its complement."
+  },
+  {
+    "id": "bank-fill-u2-07",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "Type the phrase label for the optional time dependent “surprisingly late” in “They arrived surprisingly late.”",
+    "answer": "AdvP",
+    "explain": "The adverb late provides time and heads the phrase. Surprisingly modifies that adverb."
+  },
+  {
+    "id": "bank-fill-u2-08",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "Type the phrase label for “near the entrance” in “The sign near the entrance was crooked.”",
+    "answer": "PP",
+    "explain": "Near heads the PP, which modifies sign inside the subject NP."
+  },
+  {
+    "id": "bank-fill-u2-09",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "Type the phrase label for the object-oriented “completely dry” in “We wiped the table completely dry.”",
+    "answer": "AdjP",
+    "explain": "Dry is an adjective, modified by completely. The phrase describes the resulting state of the table."
+  },
+  {
+    "id": "bank-fill-u2-10",
+    "type": "fill-label",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "Type the phrase label for the whole sequence “those two nurses” in “Those two nurses finished early.”",
+    "answer": "NP",
+    "explain": "Nurses is the head noun, those fills the determiner slot, and two is Num."
+  },
+  {
+    "id": "bank-fill-u3-01",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Type the missing parent label: in a basic place phrase the immediate daughters are [P beside] and [NP [Det the] [N river]].",
+    "answer": "PP",
+    "explain": "A P with an NP complement forms a PP."
+  },
+  {
+    "id": "bank-fill-u3-02",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Type the parent label immediately above [Aux had], [V written] and [NP [Det a] [N note]].",
+    "answer": "VP",
+    "explain": "Written heads the VP. Had and the object NP belong within the same VP."
+  },
+  {
+    "id": "bank-fill-u3-03",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Type the label for the outer phrase that groups [Adv almost] with its head [Adj full].",
+    "answer": "AdjP",
+    "explain": "The adjective full heads the group; the initial adverb does not determine its category."
+  },
+  {
+    "id": "bank-fill-u3-04",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for the coordinated subject “Maya or Imran” in “Maya or Imran will attend.”",
+    "answer": "NP",
+    "explain": "The two conjuncts are noun phrases; together they function as the coordinated NP subject."
+  },
+  {
+    "id": "bank-fill-u3-05",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "On the reading “I used a flashlight to spot the owl,” type the phrase label at the attachment site of “with a flashlight” in “I spotted the owl with a flashlight.”",
+    "answer": "VP",
+    "explain": "On that reading the PP modifies the spotting event, so it attaches inside VP, outside the object NP."
+  },
+  {
+    "id": "bank-fill-u3-06",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "On the reading “the traveler had a scarf,” type the phrase label at the attachment site of “with a scarf” in “I greeted the traveler with a scarf.”",
+    "answer": "NP",
+    "explain": "Here the PP describes the traveler and is inside the object NP."
+  },
+  {
+    "id": "bank-fill-u3-07",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "Type the phrase label shared by “fixed the lock” and “replaced the hinge” in “They fixed the lock and replaced the hinge.”",
+    "answer": "VP",
+    "explain": "Each conjunct has a verb head with its own direct object. The two VPs share the subject they."
+  },
+  {
+    "id": "bank-fill-u3-08",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "In “Whose bicycle did they repair?”, type the phrase label of “whose bicycle,” not its grammatical function.",
+    "answer": "NP",
+    "explain": "Bicycle is the head noun. The fronted NP is understood as the object of repair."
+  },
+  {
+    "id": "bank-fill-u3-09",
+    "type": "fill-label",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "Type the parent phrase label for [Comp that] plus [S [NP [Pron she]] [VP [V agreed]]], used as the object-side content of a verb.",
+    "answer": "CP",
+    "explain": "In the simplified course notation, a complementizer marker and its S form a CP."
+  },
+  {
+    "id": "bank-fill-u4-01",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Type the course phrase label for the complete relative “who smiled” in “the actor who smiled.”",
+    "answer": "CP",
+    "explain": "The relative is marked as CP inside the larger NP, with Comp who plus S in course notation."
+  },
+  {
+    "id": "bank-fill-u4-02",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Type the course phrase label for the complete embedded proposition “that she won” in “I heard that she won.”",
+    "answer": "CP",
+    "explain": "This complement groups Comp that with the clause S she won."
+  },
+  {
+    "id": "bank-fill-u4-03",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for “a valuable contact” in “My mentor became a valuable contact.”",
+    "answer": "NP",
+    "explain": "Contact is a noun. The phrase is a subject complement by function and an NP by form."
+  },
+  {
+    "id": "bank-fill-u4-04",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for the object complement “quiet” in “We kept the room quiet.”",
+    "answer": "AdjP",
+    "explain": "Quiet is a single adjective that forms an AdjP. It describes the object room."
+  },
+  {
+    "id": "bank-fill-u4-05",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for core location “in the drawer” in “The pins are in the drawer.”",
+    "answer": "PP",
+    "explain": "In is a preposition with the drawer as its NP complement. The PP serves as a core adverbial in the course pattern."
+  },
+  {
+    "id": "bank-fill-u4-06",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Type the phrase label for “carefully folded the note” in “She carefully folded the note.”",
+    "answer": "VP",
+    "explain": "Folded heads a VP containing the object and the manner in which the action was done."
+  },
+  {
+    "id": "bank-fill-u4-07",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "In “I hope you return,” type the course label for the node around the subordinate S “you return,” even though there is no that.",
+    "answer": "CP",
+    "explain": "The unmarked content-clause complement is CP with S inside and no overt Comp daughter."
+  },
+  {
+    "id": "bank-fill-u4-08",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Type the course phrase label around “unless we miss the bus” as a whole in “We will be early unless we miss the bus.”",
+    "answer": "PP",
+    "explain": "Under the course convention, P unless selects S we miss the bus. The complete adverbial is PP."
+  },
+  {
+    "id": "bank-fill-u4-09",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "In “the answer I expected,” type the course phrase label for the relative “I expected” with no overt marker.",
+    "answer": "CP",
+    "explain": "The outer relative CP still contains an S. The relative link supplies the understood object of expected."
+  },
+  {
+    "id": "bank-fill-u4-10",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "In “The woman with the red umbrella is a doctor,” type the phrase label for the entire subject, including its modifier.",
+    "answer": "NP",
+    "explain": "Woman is the head noun. With the red umbrella belongs inside its NP as a modifier."
+  },
+  {
+    "id": "bank-fill-u4-11",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Type the phrase label for “when the tide turns” in “When the tide turns, we will leave,” using the course’s adverbial-clause convention.",
+    "answer": "PP",
+    "explain": "The fronted time dependent is a PP shell containing P when and S the tide turns."
+  },
+  {
+    "id": "bank-fill-u4-12",
+    "type": "fill-label",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Type the phrase label for “quite willingly” in “She accepted the invitation quite willingly.”",
+    "answer": "AdvP",
+    "explain": "Willingly is the manner adverb head. Quite modifies its degree and does not change the phrase category."
+  },
+  {
+    "id": "bank-match-u1-01",
+    "type": "match",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Match the three core word classes to their definitions.",
+    "pairs": [
+      [
+        "Noun",
+        "A word class that can head a phrase referring to a person, place, category or thing."
+      ],
+      [
+        "Verb",
+        "A word class that can head a verb phrase and commonly shows tense or a nonfinite form."
+      ],
+      [
+        "Adjective",
+        "A word class that commonly describes a noun or predicates a property of a subject or object."
+      ]
+    ],
+    "answer": "[\"A word class that can head a phrase referring to a person, place, category or thing.\",\"A word class that can head a verb phrase and commonly shows tense or a nonfinite form.\",\"A word class that commonly describes a noun or predicates a property of a subject or object.\"]",
+    "explain": "Noun: A word class that can head a phrase referring to a person, place, category or thing. Verb: A word class that can head a verb phrase and commonly shows tense or a nonfinite form. Adjective: A word class that commonly describes a noun or predicates a property of a subject or object."
+  },
+  {
+    "id": "bank-match-u1-02",
+    "type": "match",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Match the three labels for an NP and its dependents to their definitions.",
+    "pairs": [
+      [
+        "Determiner",
+        "A word such as the or this that helps specify the reference of a noun phrase."
+      ],
+      [
+        "Numeral",
+        "A word such as three that expresses a cardinal number in the course notation."
+      ],
+      [
+        "Pronoun",
+        "A word such as she or them that can stand as a complete NP."
+      ]
+    ],
+    "answer": "[\"A word such as the or this that helps specify the reference of a noun phrase.\",\"A word such as three that expresses a cardinal number in the course notation.\",\"A word such as she or them that can stand as a complete NP.\"]",
+    "explain": "Determiner: A word such as the or this that helps specify the reference of a noun phrase. Numeral: A word such as three that expresses a cardinal number in the course notation. Pronoun: A word such as she or them that can stand as a complete NP."
+  },
+  {
+    "id": "bank-match-u1-03",
+    "type": "match",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Match the three connective and modifying word classes to their definitions.",
+    "pairs": [
+      [
+        "Preposition",
+        "A word such as beneath that heads a phrase and often takes an NP complement."
+      ],
+      [
+        "Coordinator",
+        "A word such as and that links parallel units within a larger structure."
+      ],
+      [
+        "Adverb",
+        "A word such as slowly or quite that can modify a verb, adjective, another adverb or a clause."
+      ]
+    ],
+    "answer": "[\"A word such as beneath that heads a phrase and often takes an NP complement.\",\"A word such as and that links parallel units within a larger structure.\",\"A word such as slowly or quite that can modify a verb, adjective, another adverb or a clause.\"]",
+    "explain": "Preposition: A word such as beneath that heads a phrase and often takes an NP complement. Coordinator: A word such as and that links parallel units within a larger structure. Adverb: A word such as slowly or quite that can modify a verb, adjective, another adverb or a clause."
+  },
+  {
+    "id": "bank-match-u1-04",
+    "type": "match",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Match the three subject and predicate terms to their definitions.",
+    "pairs": [
+      [
+        "Complete subject",
+        "The entire constituent that functions as the subject, including its modifiers."
+      ],
+      [
+        "Simple subject",
+        "The head noun or pronoun of the subject in traditional classroom analysis."
+      ],
+      [
+        "Complete predicate",
+        "The whole expression predicated of the subject, including complements and modifiers in a typical VP."
+      ]
+    ],
+    "answer": "[\"The entire constituent that functions as the subject, including its modifiers.\",\"The head noun or pronoun of the subject in traditional classroom analysis.\",\"The whole expression predicated of the subject, including complements and modifiers in a typical VP.\"]",
+    "explain": "Complete subject: The entire constituent that functions as the subject, including its modifiers. Simple subject: The head noun or pronoun of the subject in traditional classroom analysis. Complete predicate: The whole expression predicated of the subject, including complements and modifiers in a typical VP."
+  },
+  {
+    "id": "bank-match-u1-05",
+    "type": "match",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Match these devices in the verb group to their definitions.",
+    "pairs": [
+      [
+        "Auxiliary",
+        "A helping verb used for features such as aspect, modality or inversion."
+      ],
+      [
+        "Main verb",
+        "The verb that supplies the core action or state of a predicate."
+      ],
+      [
+        "Negation marker",
+        "The item not, shown as Neg in the course trees, that negates a clause or part of it."
+      ]
+    ],
+    "answer": "[\"A helping verb used for features such as aspect, modality or inversion.\",\"The verb that supplies the core action or state of a predicate.\",\"The item not, shown as Neg in the course trees, that negates a clause or part of it.\"]",
+    "explain": "Auxiliary: A helping verb used for features such as aspect, modality or inversion. Main verb: The verb that supplies the core action or state of a predicate. Negation marker: The item not, shown as Neg in the course trees, that negates a clause or part of it."
+  },
+  {
+    "id": "bank-match-u1-06",
+    "type": "match",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Match the three clause forms to their descriptions.",
+    "pairs": [
+      [
+        "Declarative",
+        "The form typically used to state something, often with subject before predicate."
+      ],
+      [
+        "Interrogative",
+        "The form typically used to ask a question, with inversion or a wh-expression in many English examples."
+      ],
+      [
+        "Imperative",
+        "The form typical of commands, often using the base verb and no overt subject."
+      ]
+    ],
+    "answer": "[\"The form typically used to state something, often with subject before predicate.\",\"The form typically used to ask a question, with inversion or a wh-expression in many English examples.\",\"The form typical of commands, often using the base verb and no overt subject.\"]",
+    "explain": "Declarative: The form typically used to state something, often with subject before predicate. Interrogative: The form typically used to ask a question, with inversion or a wh-expression in many English examples. Imperative: The form typical of commands, often using the base verb and no overt subject."
+  },
+  {
+    "id": "bank-match-u2-01",
+    "type": "match",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Match the three relations to a head to their definitions.",
+    "pairs": [
+      [
+        "Head",
+        "The central word determining a phrase’s category and helping license its dependents."
+      ],
+      [
+        "Complement",
+        "A dependent selected by the head, whether required or omissible."
+      ],
+      [
+        "Adjunct",
+        "A freely added dependent that supplies extra information, such as time or manner."
+      ]
+    ],
+    "answer": "[\"The central word determining a phrase’s category and helping license its dependents.\",\"A dependent selected by the head, whether required or omissible.\",\"A freely added dependent that supplies extra information, such as time or manner.\"]",
+    "explain": "Head: The central word determining a phrase’s category and helping license its dependents. Complement: A dependent selected by the head, whether required or omissible. Adjunct: A freely added dependent that supplies extra information, such as time or manner."
+  },
+  {
+    "id": "bank-match-u2-02",
+    "type": "match",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Match the three object-related functions to their definitions.",
+    "pairs": [
+      [
+        "Direct object",
+        "The verb’s object that refers to what is acted on, perceived, moved or transferred in many common examples."
+      ],
+      [
+        "Indirect object",
+        "The earlier of two objects in a double-object construction, often a recipient or beneficiary."
+      ],
+      [
+        "Object complement",
+        "A predicative expression that describes or identifies the direct object."
+      ]
+    ],
+    "answer": "[\"The verb’s object that refers to what is acted on, perceived, moved or transferred in many common examples.\",\"The earlier of two objects in a double-object construction, often a recipient or beneficiary.\",\"A predicative expression that describes or identifies the direct object.\"]",
+    "explain": "Direct object: The verb’s object that refers to what is acted on, perceived, moved or transferred in many common examples. Indirect object: The earlier of two objects in a double-object construction, often a recipient or beneficiary. Object complement: A predicative expression that describes or identifies the direct object."
+  },
+  {
+    "id": "bank-match-u2-03",
+    "type": "match",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Match these related terms for predication to distinct definitions.",
+    "pairs": [
+      [
+        "Linking verb",
+        "A verb such as seem or become connecting a subject to a description or identification."
+      ],
+      [
+        "Subject complement",
+        "The expression that assigns a description or identity to the subject after a linking verb."
+      ],
+      [
+        "Attributive adjective",
+        "An adjective used as a modifier of a noun inside an NP rather than predicated separately."
+      ]
+    ],
+    "answer": "[\"A verb such as seem or become connecting a subject to a description or identification.\",\"The expression that assigns a description or identity to the subject after a linking verb.\",\"An adjective used as a modifier of a noun inside an NP rather than predicated separately.\"]",
+    "explain": "Linking verb: A verb such as seem or become connecting a subject to a description or identification. Subject complement: The expression that assigns a description or identity to the subject after a linking verb. Attributive adjective: An adjective used as a modifier of a noun inside an NP rather than predicated separately."
+  },
+  {
+    "id": "bank-match-u2-04",
+    "type": "match",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Match these semantic roles often expressed by PPs to their definitions.",
+    "pairs": [
+      [
+        "Instrument",
+        "What someone uses to carry out an action."
+      ],
+      [
+        "Destination",
+        "The place or endpoint to which someone or something moves."
+      ],
+      [
+        "Source",
+        "The place or origin from which someone or something comes."
+      ]
+    ],
+    "answer": "[\"What someone uses to carry out an action.\",\"The place or endpoint to which someone or something moves.\",\"The place or origin from which someone or something comes.\"]",
+    "explain": "Instrument: What someone uses to carry out an action. Destination: The place or endpoint to which someone or something moves. Source: The place or origin from which someone or something comes."
+  },
+  {
+    "id": "bank-match-u2-05",
+    "type": "match",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Match these phrase labels to their definitions.",
+    "pairs": [
+      [
+        "AdjP",
+        "A phrase headed by an adjective, possibly with a degree modifier."
+      ],
+      [
+        "AdvP",
+        "A phrase headed by an adverb, possibly with a degree modifier."
+      ],
+      [
+        "PP",
+        "A phrase headed by a preposition, commonly with an NP complement."
+      ]
+    ],
+    "answer": "[\"A phrase headed by an adjective, possibly with a degree modifier.\",\"A phrase headed by an adverb, possibly with a degree modifier.\",\"A phrase headed by a preposition, commonly with an NP complement.\"]",
+    "explain": "AdjP: A phrase headed by an adjective, possibly with a degree modifier. AdvP: A phrase headed by an adverb, possibly with a degree modifier. PP: A phrase headed by a preposition, commonly with an NP complement."
+  },
+  {
+    "id": "bank-match-u2-06",
+    "type": "match",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "Match the three dependent types to the kind of information each supplies.",
+    "pairs": [
+      [
+        "Degree modifier",
+        "Raises, lowers or locates an adjective or adverb on a scale."
+      ],
+      [
+        "Place adjunct",
+        "Adds where an event occurs without filling a required location slot."
+      ],
+      [
+        "Manner adjunct",
+        "Adds how an action happens, such as carefully or without a sound."
+      ]
+    ],
+    "answer": "[\"Raises, lowers or locates an adjective or adverb on a scale.\",\"Adds where an event occurs without filling a required location slot.\",\"Adds how an action happens, such as carefully or without a sound.\"]",
+    "explain": "Degree modifier: Raises, lowers or locates an adjective or adverb on a scale. Place adjunct: Adds where an event occurs without filling a required location slot. Manner adjunct: Adds how an action happens, such as carefully or without a sound."
+  },
+  {
+    "id": "bank-match-u3-01",
+    "type": "match",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Match the three family-tree terms to their definitions.",
+    "pairs": [
+      [
+        "Mother",
+        "The immediate parent node of another node."
+      ],
+      [
+        "Daughter",
+        "A node directly under a given parent node."
+      ],
+      [
+        "Sisters",
+        "Nodes with the same immediate parent."
+      ]
+    ],
+    "answer": "[\"The immediate parent node of another node.\",\"A node directly under a given parent node.\",\"Nodes with the same immediate parent.\"]",
+    "explain": "Mother: The immediate parent node of another node. Daughter: A node directly under a given parent node. Sisters: Nodes with the same immediate parent."
+  },
+  {
+    "id": "bank-match-u3-02",
+    "type": "match",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Match the three tree positions to their definitions.",
+    "pairs": [
+      [
+        "Root",
+        "The highest node of a complete tree."
+      ],
+      [
+        "Preterminal",
+        "A labeled node directly above a single word in this course."
+      ],
+      [
+        "Terminal",
+        "An endpoint with no daughters, corresponding to an overt word in these trees."
+      ]
+    ],
+    "answer": "[\"The highest node of a complete tree.\",\"A labeled node directly above a single word in this course.\",\"An endpoint with no daughters, corresponding to an overt word in these trees.\"]",
+    "explain": "Root: The highest node of a complete tree. Preterminal: A labeled node directly above a single word in this course. Terminal: An endpoint with no daughters, corresponding to an overt word in these trees."
+  },
+  {
+    "id": "bank-match-u3-03",
+    "type": "match",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Match three tree concepts to the description of each.",
+    "pairs": [
+      [
+        "Constituent",
+        "A node together with all the material it dominates."
+      ],
+      [
+        "Dominance",
+        "The vertical relation of a node to a node beneath it, not necessarily one step below."
+      ],
+      [
+        "Bracketing",
+        "A way to encode the tree’s nested groupings with matching square brackets."
+      ]
+    ],
+    "answer": "[\"A node together with all the material it dominates.\",\"The vertical relation of a node to a node beneath it, not necessarily one step below.\",\"A way to encode the tree’s nested groupings with matching square brackets.\"]",
+    "explain": "Constituent: A node together with all the material it dominates. Dominance: The vertical relation of a node to a node beneath it, not necessarily one step below. Bracketing: A way to encode the tree’s nested groupings with matching square brackets."
+  },
+  {
+    "id": "bank-match-u3-04",
+    "type": "match",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Match each movement term to its definition.",
+    "pairs": [
+      [
+        "Subject-auxiliary inversion",
+        "Order in which a finite auxiliary occurs before, not after, the subject."
+      ],
+      [
+        "Do-support",
+        "Insertion of do to support tense in certain questions and negatives that lack another suitable auxiliary."
+      ],
+      [
+        "Gap",
+        "An understood syntactic position that contains no overt word in a particular construction."
+      ]
+    ],
+    "answer": "[\"Order in which a finite auxiliary occurs before, not after, the subject.\",\"Insertion of do to support tense in certain questions and negatives that lack another suitable auxiliary.\",\"An understood syntactic position that contains no overt word in a particular construction.\"]",
+    "explain": "Subject-auxiliary inversion: Order in which a finite auxiliary occurs before, not after, the subject. Do-support: Insertion of do to support tense in certain questions and negatives that lack another suitable auxiliary. Gap: An understood syntactic position that contains no overt word in a particular construction."
+  },
+  {
+    "id": "bank-match-u3-05",
+    "type": "match",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "Match these ways of distinguishing analyses to their definitions.",
+    "pairs": [
+      [
+        "Substitution test",
+        "Replacing a span with a shorter expression to test whether it acts as a unit."
+      ],
+      [
+        "Structural ambiguity",
+        "More than one reading due to different syntactic analyses of the same wording."
+      ],
+      [
+        "Lexical ambiguity",
+        "More than one interpretation of a word without necessarily changing the surrounding grouping."
+      ]
+    ],
+    "answer": "[\"Replacing a span with a shorter expression to test whether it acts as a unit.\",\"More than one reading due to different syntactic analyses of the same wording.\",\"More than one interpretation of a word without necessarily changing the surrounding grouping.\"]",
+    "explain": "Substitution test: Replacing a span with a shorter expression to test whether it acts as a unit. Structural ambiguity: More than one reading due to different syntactic analyses of the same wording. Lexical ambiguity: More than one interpretation of a word without necessarily changing the surrounding grouping."
+  },
+  {
+    "id": "bank-match-u3-06",
+    "type": "match",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "Match these three word-order descriptions to their definitions.",
+    "pairs": [
+      [
+        "Fronting",
+        "Placing an expression before its more usual position."
+      ],
+      [
+        "Canonical order",
+        "A basic or typical arrangement used as the starting comparison for a construction."
+      ],
+      [
+        "Surface order",
+        "The actual linear arrangement of the overt words in the utterance."
+      ]
+    ],
+    "answer": "[\"Placing an expression before its more usual position.\",\"A basic or typical arrangement used as the starting comparison for a construction.\",\"The actual linear arrangement of the overt words in the utterance.\"]",
+    "explain": "Fronting: Placing an expression before its more usual position. Canonical order: A basic or typical arrangement used as the starting comparison for a construction. Surface order: The actual linear arrangement of the overt words in the utterance."
+  },
+  {
+    "id": "bank-match-u4-01",
+    "type": "match",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Match these clause categories to their definitions.",
+    "pairs": [
+      [
+        "Independent clause",
+        "A clause that can normally stand by itself as a sentence."
+      ],
+      [
+        "Dependent clause",
+        "A clause functioning within or in relation to another structure rather than as a standalone sentence in the example."
+      ],
+      [
+        "Matrix clause",
+        "A clause that contains an embedded clause, whether or not the containing clause is itself subordinate."
+      ]
+    ],
+    "answer": "[\"A clause that can normally stand by itself as a sentence.\",\"A clause functioning within or in relation to another structure rather than as a standalone sentence in the example.\",\"A clause that contains an embedded clause, whether or not the containing clause is itself subordinate.\"]",
+    "explain": "Independent clause: A clause that can normally stand by itself as a sentence. Dependent clause: A clause functioning within or in relation to another structure rather than as a standalone sentence in the example. Matrix clause: A clause that contains an embedded clause, whether or not the containing clause is itself subordinate."
+  },
+  {
+    "id": "bank-match-u4-02",
+    "type": "match",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Match the three dependent clause types to their ordinary roles.",
+    "pairs": [
+      [
+        "Relative clause",
+        "Describes an antecedent or is otherwise linked with a role associated with an antecedent."
+      ],
+      [
+        "Content clause",
+        "Expresses a proposition or question that can fill a slot selected by a verb or noun."
+      ],
+      [
+        "Adverbial clause",
+        "Supplies a circumstance such as time, reason or condition."
+      ]
+    ],
+    "answer": "[\"Describes an antecedent or is otherwise linked with a role associated with an antecedent.\",\"Expresses a proposition or question that can fill a slot selected by a verb or noun.\",\"Supplies a circumstance such as time, reason or condition.\"]",
+    "explain": "Relative clause: Describes an antecedent or is otherwise linked with a role associated with an antecedent. Content clause: Expresses a proposition or question that can fill a slot selected by a verb or noun. Adverbial clause: Supplies a circumstance such as time, reason or condition."
+  },
+  {
+    "id": "bank-match-u4-03",
+    "type": "match",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Match the three sentence categories to their definitions.",
+    "pairs": [
+      [
+        "Simple sentence",
+        "One independent clause and no dependent clause."
+      ],
+      [
+        "Compound sentence",
+        "At least two coordinated independent clauses and no dependent clause."
+      ],
+      [
+        "Complex sentence",
+        "One independent clause and at least one dependent clause."
+      ]
+    ],
+    "answer": "[\"One independent clause and no dependent clause.\",\"At least two coordinated independent clauses and no dependent clause.\",\"One independent clause and at least one dependent clause.\"]",
+    "explain": "Simple sentence: One independent clause and no dependent clause. Compound sentence: At least two coordinated independent clauses and no dependent clause. Complex sentence: One independent clause and at least one dependent clause."
+  },
+  {
+    "id": "bank-match-u4-04",
+    "type": "match",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Match the subject and object patterns to what follows the verb in each core pattern.",
+    "pairs": [
+      [
+        "SVC",
+        "A complement predicated of the subject."
+      ],
+      [
+        "SVOO",
+        "Two objects, ordinarily the indirect object followed by the direct object."
+      ],
+      [
+        "SVOC",
+        "A direct object followed by a complement predicated of that object."
+      ]
+    ],
+    "answer": "[\"A complement predicated of the subject.\",\"Two objects, ordinarily the indirect object followed by the direct object.\",\"A direct object followed by a complement predicated of that object.\"]",
+    "explain": "SVC: A complement predicated of the subject. SVOO: Two objects, ordinarily the indirect object followed by the direct object. SVOC: A direct object followed by a complement predicated of that object."
+  },
+  {
+    "id": "bank-match-u4-05",
+    "type": "match",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Match three short patterns to their definitions in the course notation.",
+    "pairs": [
+      [
+        "SV",
+        "A subject and verb with no core object, complement or selected adverbial following the verb."
+      ],
+      [
+        "SVO",
+        "A subject and verb with one direct object."
+      ],
+      [
+        "SVA",
+        "A subject and verb with a core adverbial, such as the location in the taught locative-be examples."
+      ]
+    ],
+    "answer": "[\"A subject and verb with no core object, complement or selected adverbial following the verb.\",\"A subject and verb with one direct object.\",\"A subject and verb with a core adverbial, such as the location in the taught locative-be examples.\"]",
+    "explain": "SV: A subject and verb with no core object, complement or selected adverbial following the verb. SVO: A subject and verb with one direct object. SVA: A subject and verb with a core adverbial, such as the location in the taught locative-be examples."
+  },
+  {
+    "id": "bank-match-u4-06",
+    "type": "match",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Match these differences in clause construction to their definitions.",
+    "pairs": [
+      [
+        "Subject relative",
+        "A relative in which the antecedent supplies the subject interpretation of the embedded predicate."
+      ],
+      [
+        "Object relative",
+        "A relative in which the antecedent supplies the object interpretation of the embedded predicate."
+      ],
+      [
+        "Compound-complex sentence",
+        "A sentence with at least two independent clauses and at least one dependent clause."
+      ]
+    ],
+    "answer": "[\"A relative in which the antecedent supplies the subject interpretation of the embedded predicate.\",\"A relative in which the antecedent supplies the object interpretation of the embedded predicate.\",\"A sentence with at least two independent clauses and at least one dependent clause.\"]",
+    "explain": "Subject relative: A relative in which the antecedent supplies the subject interpretation of the embedded predicate. Object relative: A relative in which the antecedent supplies the object interpretation of the embedded predicate. Compound-complex sentence: A sentence with at least two independent clauses and at least one dependent clause."
+  },
+  {
+    "id": "bank-order-u1-01",
+    "type": "order",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Make a noun phrase with a definite article, a size adjective and a head noun, in that order.",
+    "options": [
+      "the",
+      "small",
+      "window"
+    ],
+    "answer": "[\"the\",\"small\",\"window\"]",
+    "explain": "The article comes before the adjective and the noun. Window is the head."
+  },
+  {
+    "id": "bank-order-u1-02",
+    "type": "order",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Make a singular NP about an umbrella that is yellow. Use the indefinite article.",
+    "options": [
+      "a",
+      "yellow",
+      "umbrella"
+    ],
+    "answer": "[\"a\",\"yellow\",\"umbrella\"]",
+    "explain": "The usual order is article, adjective, noun. English uses a before the consonant sound at the start of yellow."
+  },
+  {
+    "id": "bank-order-u1-03",
+    "type": "order",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Make a plural NP pointing to specific notebooks nearby, then state how many.",
+    "options": [
+      "these",
+      "two",
+      "notebooks"
+    ],
+    "answer": "[\"these\",\"two\",\"notebooks\"]",
+    "explain": "The demonstrative these comes before the numeral two; notebooks is the plural head noun."
+  },
+  {
+    "id": "bank-order-u1-04",
+    "type": "order",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Make a place phrase meaning the shelves are below the location.",
+    "options": [
+      "above",
+      "the",
+      "shelves"
+    ],
+    "answer": "[\"above\",\"the\",\"shelves\"]",
+    "explain": "The P above comes first, followed by its NP complement the shelves."
+  },
+  {
+    "id": "bank-order-u1-05",
+    "type": "order",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Make an AdjP in which a degree word strengthens the description of depth.",
+    "options": [
+      "extremely",
+      "deep"
+    ],
+    "answer": "[\"extremely\",\"deep\"]",
+    "explain": "Extremely modifies the adjective deep and comes before it."
+  },
+  {
+    "id": "bank-order-u1-06",
+    "type": "order",
+    "topic": "Foundations",
+    "difficulty": 1,
+    "prompt": "Make an AdvP with a degree word modifying how smoothly an action happens.",
+    "options": [
+      "quite",
+      "smoothly"
+    ],
+    "answer": "[\"quite\",\"smoothly\"]",
+    "explain": "Smoothly heads the AdvP; quite grades its manner and goes before it."
+  },
+  {
+    "id": "bank-order-u1-07",
+    "type": "order",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Make an NP naming the house that belongs to us. Put the possessive determiner before the head.",
+    "options": [
+      "our",
+      "house"
+    ],
+    "answer": "[\"our\",\"house\"]",
+    "explain": "Our is the possessive determiner of the noun house and goes before it."
+  },
+  {
+    "id": "bank-order-u1-08",
+    "type": "order",
+    "topic": "Foundations",
+    "difficulty": 2,
+    "prompt": "Make an NP naming those particular chairs and their age; keep the demonstrative before its modifier.",
+    "options": [
+      "those",
+      "old",
+      "chairs"
+    ],
+    "answer": "[\"those\",\"old\",\"chairs\"]",
+    "explain": "Those identifies the chairs; old describes them; chairs is the plural head."
+  },
+  {
+    "id": "bank-order-u2-01",
+    "type": "order",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Make a VP meaning someone hurriedly shut a particular door. Put the manner adverb at the right edge.",
+    "options": [
+      "shut",
+      "the",
+      "door",
+      "hurriedly"
+    ],
+    "answer": "[\"shut\",\"the\",\"door\",\"hurriedly\"]",
+    "explain": "The verb is followed by its object NP the door and then its manner adjunct."
+  },
+  {
+    "id": "bank-order-u2-02",
+    "type": "order",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Make a VP for a completed action. Place the perfect auxiliary before the past participle and keep its object together.",
+    "options": [
+      "has",
+      "finished",
+      "the",
+      "report"
+    ],
+    "answer": "[\"has\",\"finished\",\"the\",\"report\"]",
+    "explain": "The auxiliary has comes before finished, which licenses the object the report."
+  },
+  {
+    "id": "bank-order-u2-03",
+    "type": "order",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Make a negative VP with a modal, its negation marker and a base-form main verb.",
+    "options": [
+      "will",
+      "not",
+      "wait"
+    ],
+    "answer": "[\"will\",\"not\",\"wait\"]",
+    "explain": "Not follows the modal auxiliary; wait remains the base-form lexical verb."
+  },
+  {
+    "id": "bank-order-u2-04",
+    "type": "order",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Make a VP with a recipient who is “us” followed by the item sent.",
+    "options": [
+      "sent",
+      "us",
+      "a",
+      "parcel"
+    ],
+    "answer": "[\"sent\",\"us\",\"a\",\"parcel\"]",
+    "explain": "The double-object pattern puts the recipient us before the direct object a parcel."
+  },
+  {
+    "id": "bank-order-u2-05",
+    "type": "order",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Make a VP with the main verb “seemed” and the degree-modified adjective that follows it.",
+    "options": [
+      "seemed",
+      "unusually",
+      "calm"
+    ],
+    "answer": "[\"seemed\",\"unusually\",\"calm\"]",
+    "explain": "The subject complement is unusually calm, headed by calm, and follows linking seemed."
+  },
+  {
+    "id": "bank-order-u2-06",
+    "type": "order",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Make an NP in which a location PP modifies “desk”. It is the desk that is near the stairs.",
+    "options": [
+      "this",
+      "desk",
+      "near",
+      "the",
+      "stairs"
+    ],
+    "answer": "[\"this\",\"desk\",\"near\",\"the\",\"stairs\"]",
+    "explain": "The head desk comes before its modifying PP near the stairs."
+  },
+  {
+    "id": "bank-order-u2-07",
+    "type": "order",
+    "topic": "Phrase structure",
+    "difficulty": 2,
+    "prompt": "Make an NP whose head is the second noun “station,” preceded by another noun telling what kind.",
+    "options": [
+      "the",
+      "train",
+      "station"
+    ],
+    "answer": "[\"the\",\"train\",\"station\"]",
+    "explain": "Train is a noun modifier of station. The article comes first."
+  },
+  {
+    "id": "bank-order-u2-08",
+    "type": "order",
+    "topic": "Phrase structure",
+    "difficulty": 3,
+    "prompt": "Make a PP meaning in the space separating two trees. Use between with the two-noun coordination as its complement; begin that coordination with ash.",
+    "options": [
+      "between",
+      "ash",
+      "and",
+      "oak"
+    ],
+    "answer": "[\"between\",\"ash\",\"and\",\"oak\"]",
+    "explain": "Between heads the PP and the coordinated complement begins with ash, followed by and oak."
+  },
+  {
+    "id": "bank-order-u3-01",
+    "type": "order",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Make a progressive VP. Put the finite auxiliary before the -ing form and its object at the end.",
+    "options": [
+      "is",
+      "repairing",
+      "a",
+      "bicycle"
+    ],
+    "answer": "[\"is\",\"repairing\",\"a\",\"bicycle\"]",
+    "explain": "Progressive is precedes repairing. The repair’s object is a bicycle."
+  },
+  {
+    "id": "bank-order-u3-02",
+    "type": "order",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Make a coordinated adjective phrase meaning cautious in contrast to still optimistic. Put the cautious conjunct first.",
+    "options": [
+      "careful",
+      "but",
+      "hopeful"
+    ],
+    "answer": "[\"careful\",\"but\",\"hopeful\"]",
+    "explain": "But separates the two coordinated adjectives, with careful first."
+  },
+  {
+    "id": "bank-order-u3-03",
+    "type": "order",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Make a coordinated VP meaning the person first skimmed the document and then filed it. Keep both verbs with their own objects.",
+    "options": [
+      "skimmed",
+      "the",
+      "memo",
+      "and",
+      "filed",
+      "it"
+    ],
+    "answer": "[\"skimmed\",\"the\",\"memo\",\"and\",\"filed\",\"it\"]",
+    "explain": "A coordinator links the two VPs skimmed the memo and filed it, with the events in the given order."
+  },
+  {
+    "id": "bank-order-u3-04",
+    "type": "order",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Make an NP for “the collar that belongs to a dog.” Use the simple possessive before the head.",
+    "options": [
+      "the",
+      "dog's",
+      "collar"
+    ],
+    "answer": "[\"the\",\"dog's\",\"collar\"]",
+    "explain": "The possessor the dog's comes before the head collar."
+  },
+  {
+    "id": "bank-order-u3-05",
+    "type": "order",
+    "topic": "Trees",
+    "difficulty": 2,
+    "prompt": "Make a phrase in which the degree word strengthens a manner adverb, not a verb.",
+    "options": [
+      "very",
+      "politely"
+    ],
+    "answer": "[\"very\",\"politely\"]",
+    "explain": "Politely is the manner head, and very precedes it as a degree word."
+  },
+  {
+    "id": "bank-order-u3-06",
+    "type": "order",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "Make a VP on the reading that one uses a key to open the box. Place the instrument after the object and use the definite article with box.",
+    "options": [
+      "opened",
+      "the",
+      "box",
+      "with",
+      "a",
+      "key"
+    ],
+    "answer": "[\"opened\",\"the\",\"box\",\"with\",\"a\",\"key\"]",
+    "explain": "Opened takes the box as direct object; with a key is an instrumental PP attached to the VP on this reading."
+  },
+  {
+    "id": "bank-order-u3-07",
+    "type": "order",
+    "topic": "Trees",
+    "difficulty": 3,
+    "prompt": "Make the object NP for an animal that has a collar. Use the definite article with puppy and add the collar as an NP modifier.",
+    "options": [
+      "the",
+      "puppy",
+      "with",
+      "a",
+      "collar"
+    ],
+    "answer": "[\"the\",\"puppy\",\"with\",\"a\",\"collar\"]",
+    "explain": "With a collar modifies puppy, so it follows the head within the larger NP."
+  },
+  {
+    "id": "bank-order-u4-01",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Make a subject relative describing a caller. Put its time phrase at the end.",
+    "options": [
+      "who",
+      "called",
+      "last",
+      "night"
+    ],
+    "answer": "[\"who\",\"called\",\"last\",\"night\"]",
+    "explain": "The overt relative marker who precedes the predicate; last night gives the time of calling."
+  },
+  {
+    "id": "bank-order-u4-02",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Make a content CP stating “they won,” with an overt that.",
+    "options": [
+      "that",
+      "they",
+      "won"
+    ],
+    "answer": "[\"that\",\"they\",\"won\"]",
+    "explain": "That introduces the embedded clause. The subject they precedes won."
+  },
+  {
+    "id": "bank-order-u4-03",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Make the course PP expressing a condition that the lights go out. Start with the conditional marker.",
+    "options": [
+      "if",
+      "lights",
+      "go",
+      "out"
+    ],
+    "answer": "[\"if\",\"lights\",\"go\",\"out\"]",
+    "explain": "The conditional marker if comes before the clause lights go out; go out groups as the predicate."
+  },
+  {
+    "id": "bank-order-u4-04",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Make the course PP expressing a reason: “Ada felt ill.” Begin with the reason marker.",
+    "options": [
+      "because",
+      "Ada",
+      "felt",
+      "ill"
+    ],
+    "answer": "[\"because\",\"Ada\",\"felt\",\"ill\"]",
+    "explain": "Because precedes a clause with subject Ada and predicate felt ill."
+  },
+  {
+    "id": "bank-order-u4-05",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Make a VP meaning someone caused a wall to become blue. Keep the result adjective at the end.",
+    "options": [
+      "painted",
+      "the",
+      "wall",
+      "blue"
+    ],
+    "answer": "[\"painted\",\"the\",\"wall\",\"blue\"]",
+    "explain": "Blue goes after the entire object the wall because it describes the resulting state. In the blue wall it would be an attributive modifier."
+  },
+  {
+    "id": "bank-order-u4-06",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Make a VP consisting of a placing verb, one object, and its selected destination. Use the racks as the destination. Put it after the object.",
+    "options": [
+      "placed",
+      "boxes",
+      "on",
+      "racks"
+    ],
+    "answer": "[\"placed\",\"boxes\",\"on\",\"racks\"]",
+    "explain": "Placed is followed by what was moved (boxes) and the destination PP on racks."
+  },
+  {
+    "id": "bank-order-u4-07",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 2,
+    "prompt": "Make an NP with a demonstrative and a subject relative after the head noun. The people did the singing.",
+    "options": [
+      "those",
+      "sailors",
+      "who",
+      "sang"
+    ],
+    "answer": "[\"those\",\"sailors\",\"who\",\"sang\"]",
+    "explain": "Those determines sailors. The relative who sang follows the noun and describes those sailors."
+  },
+  {
+    "id": "bank-order-u4-08",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Make a VP with an unmarked content clause. The report is not that someone called Lee; Lee did the calling.",
+    "options": [
+      "said",
+      "Lee",
+      "called"
+    ],
+    "answer": "[\"said\",\"Lee\",\"called\"]",
+    "explain": "Said takes the clause Lee called as complement. Lee is that clause’s subject."
+  },
+  {
+    "id": "bank-order-u4-09",
+    "type": "order",
+    "topic": "Clauses and patterns",
+    "difficulty": 3,
+    "prompt": "Make a VP in which a linking verb introduces a noun phrase naming what someone became.",
+    "options": [
+      "became",
+      "an",
+      "engineer"
+    ],
+    "answer": "[\"became\",\"an\",\"engineer\"]",
+    "explain": "An engineer comes after the linking verb and identifies the subject’s resulting profession."
+  }
+]

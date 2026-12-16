@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Fresh launch → welcome sequence → real setup and light theme",
+    "Returning launch bypasses onboarding; profile theme persists",
+    "Course lock, completion, note and bookmark",
+    "Visualizer, empty validation, label selection, collapse and both exports",
+    "Sentence analysis returns multiple independent fields",
+    "Builder rejects a wrong word label, allows undo, and scores a complete tree",
+    "All 25 exam answers submit without inline correctness, then review appears",
+    "Actual custom flashcard saves and schedules a review",
+    "Backup import validates before confirmation; export is usable",
+    "Reload keeps restored data and Settings can switch theme",
+    "About renders the supplied photo and exact role; no website requests or console issues"
+  ],
+  "errors": [],
+  "outside": []
+}

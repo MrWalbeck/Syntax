@@ -1,0 +1,351 @@
+[
+  {
+    "lesson": "u1l2",
+    "title": "Phrase or clause?",
+    "scenes": [
+      {
+        "caption": "Start with the whole clause. The cat is the subject and sat on the mat is the predicate.",
+        "tag": "Find the subject and predicate",
+        "tree": "t046",
+        "focus": [
+          "0",
+          "1"
+        ],
+        "seconds": 9,
+        "cue": "Subject: the cat   ·   Predicate: sat on the mat"
+      },
+      {
+        "caption": "Now look inside the verb phrase. On the mat is headed by on. It is a prepositional phrase, not another clause.",
+        "tag": "Find the head of the smaller group",
+        "tree": "t046",
+        "focus": [
+          "1.1"
+        ],
+        "seconds": 11,
+        "cue": "Head: on   ·   Its noun phrase: the mat"
+      },
+      {
+        "caption": "A clause is organized around a predicate. A phrase has a head and can sit inside a clause. Here, arrived is the predicate.",
+        "tag": "A second clause example",
+        "tree": "t004",
+        "focus": [
+          "1"
+        ],
+        "seconds": 12,
+        "cue": "Find the clause by locating its predicate"
+      }
+    ]
+  },
+  {
+    "lesson": "u2l1",
+    "title": "Find the noun phrase head",
+    "scenes": [
+      {
+        "caption": "The whole subject is the letter from her friend. It acts as one noun phrase.",
+        "tag": "Find the complete subject",
+        "tree": "t056",
+        "focus": [
+          "0"
+        ],
+        "seconds": 9,
+        "cue": "One subject: the letter from her friend"
+      },
+      {
+        "caption": "Letter is the head noun. The is its determiner. From her friend adds information about the letter.",
+        "tag": "Find the head and its dependents",
+        "tree": "t056",
+        "focus": [
+          "0.0",
+          "0.1",
+          "0.2"
+        ],
+        "seconds": 11,
+        "cue": "the = determiner   ·   letter = head noun"
+      },
+      {
+        "caption": "Replace the entire noun phrase: the letter from her friend arrived becomes it arrived. The replacement supports the grouping.",
+        "tag": "Try a pronoun replacement",
+        "sentence": "It arrived.",
+        "bracket": "[S [NP [Pron it]] [VP [V arrived]]]",
+        "focus": [
+          "0"
+        ],
+        "seconds": 13,
+        "cue": "Substitute it for the whole noun phrase"
+      }
+    ]
+  },
+  {
+    "lesson": "u2l2",
+    "title": "Build the verb phrase",
+    "scenes": [
+      {
+        "caption": "She is the subject. Is reading a novel is the verb phrase. They sit side by side under S.",
+        "tag": "Separate the subject from the VP",
+        "tree": "t035",
+        "focus": [
+          "0",
+          "1"
+        ],
+        "seconds": 10,
+        "cue": "Under S: subject NP + verb phrase"
+      },
+      {
+        "caption": "Inside the VP, is is the auxiliary. Reading is the main verb. A novel is the object noun phrase.",
+        "tag": "Look inside the verb phrase",
+        "tree": "t035",
+        "focus": [
+          "1.0",
+          "1.1",
+          "1.2"
+        ],
+        "seconds": 11,
+        "cue": "is = auxiliary   ·   reading = main verb"
+      },
+      {
+        "caption": "A different verb can take two objects. In gave him a book, him is the recipient and a book is what was given.",
+        "tag": "Two objects, one verb phrase",
+        "tree": "t021",
+        "focus": [
+          "1.1",
+          "1.2"
+        ],
+        "seconds": 11,
+        "cue": "him = recipient   ·   a book = thing given"
+      }
+    ]
+  },
+  {
+    "lesson": "u2l5",
+    "title": "Complement or adjunct?",
+    "scenes": [
+      {
+        "caption": "Rely in this sense selects an on-phrase that identifies what someone depends on. On his friends is a complement.",
+        "tag": "A selected dependent",
+        "tree": "t054",
+        "focus": [
+          "1.1"
+        ],
+        "seconds": 12,
+        "cue": "Selected: rely on someone or something"
+      },
+      {
+        "caption": "In the library gives the place of the listening. You can say they listened without changing the sense of listened.",
+        "tag": "A freely added place",
+        "tree": "t118",
+        "focus": [
+          "1.1"
+        ],
+        "seconds": 11,
+        "cue": "Freely added: tells us where they listened"
+      },
+      {
+        "caption": "To the teacher is a selected listening target, although people can say they listened without naming it. Removal alone is not enough.",
+        "tag": "Selected does not always mean required",
+        "tree": "t052",
+        "focus": [
+          "1.1"
+        ],
+        "seconds": 12,
+        "cue": "Selected but omissible: the listening target"
+      },
+      {
+        "caption": "Try the removal test on put. She put the book feels unfinished in the placing sense. On the shelf supplies the destination put needs.",
+        "tag": "Try it · A required destination",
+        "cue": "put + the book + on the shelf",
+        "tree": "t047",
+        "focus": [
+          "1.0",
+          "1.2"
+        ],
+        "seconds": 15
+      }
+    ]
+  },
+  {
+    "lesson": "u3l2",
+    "title": "Draw a tree from the words up",
+    "scenes": [
+      {
+        "caption": "Label the words first: determiner, noun, verb, determiner, noun. Keep them in the order you hear them.",
+        "tag": "1 · Label the words",
+        "tree": "t007",
+        "stage": "words",
+        "focus": [],
+        "seconds": 14,
+        "cue": "Keep every word in its original position"
+      },
+      {
+        "caption": "Group the cat and the mouse into noun phrases. Then group chased with its object the mouse into the verb phrase.",
+        "tag": "2 · Build the phrases",
+        "tree": "t007",
+        "stage": "phrases",
+        "focus": [
+          "0",
+          "1",
+          "1.1"
+        ],
+        "seconds": 12,
+        "cue": "Verb phrase = verb + object noun phrase"
+      },
+      {
+        "caption": "Connect the subject noun phrase and the verb phrase under S. Check that each word appears once and the branches do not cross.",
+        "tag": "3 · Join the clause",
+        "tree": "t007",
+        "focus": [
+          ""
+        ],
+        "seconds": 12,
+        "cue": "Check every word belongs to one branch"
+      },
+      {
+        "caption": "Try a new sentence. A child is the subject noun phrase. The door goes with opened inside the verb phrase, not inside the subject.",
+        "tag": "Try it · A new sentence",
+        "cue": "Subject: A child   ·   Object: the door",
+        "sentence": "A child opened the door.",
+        "bracket": "[S [NP [Det A] [N child]] [VP [V opened] [NP [Det the] [N door]]]]",
+        "focus": [
+          "0",
+          "1.1"
+        ],
+        "seconds": 12
+      }
+    ]
+  },
+  {
+    "lesson": "u3l4",
+    "title": "One sentence, two trees",
+    "scenes": [
+      {
+        "caption": "Who had the telescope? If I used it to see, with the telescope attaches to the verb phrase, beside the object noun phrase.",
+        "tag": "Reading 1 · I used the telescope",
+        "sentence": "I saw the man with the telescope.",
+        "bracket": "[S [NP [Pron I]] [VP [V saw] [NP [Det the] [N man]] [PP [P with] [NP [Det the] [N telescope]]]]]",
+        "focus": [
+          "1",
+          "1.2"
+        ],
+        "seconds": 11,
+        "cue": "PP attaches to VP: it tells how I saw"
+      },
+      {
+        "caption": "If the man had the telescope, with the telescope attaches inside the object noun phrase. Now it describes the man.",
+        "tag": "Reading 2 · The man had it",
+        "sentence": "I saw the man with the telescope.",
+        "bracket": "[S [NP [Pron I]] [VP [V saw] [NP [Det the] [N man] [PP [P with] [NP [Det the] [N telescope]]]]]]",
+        "focus": [
+          "1.1",
+          "1.1.2"
+        ],
+        "seconds": 11,
+        "cue": "PP attaches inside NP: it describes the man"
+      },
+      {
+        "caption": "The words did not change. Only the attachment of the prepositional phrase changed. Paraphrase each reading before drawing its tree.",
+        "tag": "Compare the two attachments",
+        "sentence": "I saw the man with the telescope.",
+        "compare": true,
+        "focus": [],
+        "seconds": 11,
+        "cue": "Same words, different attachments"
+      }
+    ]
+  },
+  {
+    "lesson": "u3l5",
+    "title": "Subject or object question?",
+    "scenes": [
+      {
+        "caption": "In Who called?, who is the subject. It is already in the subject slot. There is no inserted do.",
+        "tag": "Subject question",
+        "tree": "t109",
+        "focus": [
+          "0"
+        ],
+        "seconds": 10,
+        "cue": "who fills the subject slot"
+      },
+      {
+        "caption": "In What did you see?, what is the object of see. You remains the subject, and did comes before it.",
+        "tag": "Object question",
+        "tree": "t110",
+        "focus": [
+          "0",
+          "1",
+          "2"
+        ],
+        "seconds": 11,
+        "cue": "what = object   ·   did = auxiliary   ·   you = subject"
+      },
+      {
+        "caption": "Did she call you? also starts with the auxiliary. Did carries the tense, so the main verb uses its base form, call.",
+        "tag": "Yes/no question",
+        "tree": "t093",
+        "focus": [
+          "0",
+          "2.0"
+        ],
+        "seconds": 12,
+        "cue": "did carries tense, so use call, not called"
+      },
+      {
+        "caption": "Check the object with an answer: I saw a bird. A bird follows saw. That is the object slot filled by What in the question.",
+        "tag": "Try it · Answer the question",
+        "cue": "What? → a bird, the object of saw",
+        "sentence": "I saw a bird.",
+        "bracket": "[S [NP [Pron I]] [VP [V saw] [NP [Det a] [N bird]]]]",
+        "focus": [
+          "1.1"
+        ],
+        "seconds": 13
+      }
+    ]
+  },
+  {
+    "lesson": "u4l2",
+    "title": "Relative or content clause?",
+    "scenes": [
+      {
+        "caption": "In The book I read was good, I read helps identify the book. The relative clause is attached inside the subject noun phrase.",
+        "tag": "Relative clause · inside the NP",
+        "tree": "t114",
+        "focus": [
+          "0.2"
+        ],
+        "seconds": 11,
+        "cue": "The clause identifies the book"
+      },
+      {
+        "caption": "In I think she knows, she knows tells you the content of the thought. It is a clause selected by think inside the verb phrase.",
+        "tag": "Content clause · inside the VP",
+        "tree": "t113",
+        "focus": [
+          "1.1"
+        ],
+        "seconds": 13,
+        "cue": "The clause expresses the content of think"
+      },
+      {
+        "caption": "That can mark a content clause: I think that she is right. Look at what the clause does. The marker alone does not tell you its job.",
+        "tag": "Classify by function, not just the marker",
+        "tree": "t087",
+        "focus": [
+          "1.1",
+          "1.1.0"
+        ],
+        "seconds": 13,
+        "cue": "that marks a clause; function tells its type"
+      },
+      {
+        "caption": "Try one more relative clause. Who teaches syntax tells us which woman. It belongs with the noun woman, not directly with the verb know.",
+        "tag": "Try it · Find what the clause describes",
+        "cue": "who teaches syntax → modifies woman",
+        "tree": "t086",
+        "focus": [
+          "1.1.2"
+        ],
+        "seconds": 13
+      }
+    ]
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "t046",
+    "sentence": "The cat sat on the mat",
+    "bracket": "[S [NP [Det the] [N cat]] [VP [V sat] [PP [P on] [NP [Det the] [N mat]]]]]"
+  },
+  {
+    "id": "t047",
+    "sentence": "She put the book on the shelf",
+    "bracket": "[S [NP [Pron she]] [VP [V put] [NP [Det the] [N book]] [PP [P on] [NP [Det the] [N shelf]]]]]"
+  },
+  {
+    "id": "t048",
+    "sentence": "The children played in the garden",
+    "bracket": "[S [NP [Det the] [N children]] [VP [V played] [PP [P in] [NP [Det the] [N garden]]]]]"
+  },
+  {
+    "id": "t049",
+    "sentence": "He walked to the station",
+    "bracket": "[S [NP [Pron he]] [VP [V walked] [PP [P to] [NP [Det the] [N station]]]]]"
+  },
+  {
+    "id": "t050",
+    "sentence": "The bird flew over the house",
+    "bracket": "[S [NP [Det the] [N bird]] [VP [V flew] [PP [P over] [NP [Det the] [N house]]]]]"
+  },
+  {
+    "id": "t051",
+    "sentence": "We met at the library",
+    "bracket": "[S [NP [Pron we]] [VP [V met] [PP [P at] [NP [Det the] [N library]]]]]"
+  },
+  {
+    "id": "t052",
+    "sentence": "The students listened to the teacher",
+    "bracket": "[S [NP [Det the] [N students]] [VP [V listened] [PP [P to] [NP [Det the] [N teacher]]]]]"
+  },
+  {
+    "id": "t053",
+    "sentence": "She talked about the movie",
+    "bracket": "[S [NP [Pron she]] [VP [V talked] [PP [P about] [NP [Det the] [N movie]]]]]"
+  },
+  {
+    "id": "t054",
+    "sentence": "He relies on his friends",
+    "bracket": "[S [NP [Pron he]] [VP [V relies] [PP [P on] [NP [Det his] [N friends]]]]]"
+  },
+  {
+    "id": "t055",
+    "sentence": "The gift is for you",
+    "bracket": "[S [NP [Det the] [N gift]] [VP [V is] [PP [P for] [NP [Pron you]]]]]"
+  },
+  {
+    "id": "t056",
+    "sentence": "The letter from her friend arrived",
+    "bracket": "[S [NP [Det the] [N letter] [PP [P from] [NP [Det her] [N friend]]]] [VP [V arrived]]]"
+  },
+  {
+    "id": "t057",
+    "sentence": "The book on the desk is mine",
+    "bracket": "[S [NP [Det the] [N book] [PP [P on] [NP [Det the] [N desk]]]] [VP [V is] [NP [Pron mine]]]]"
+  },
+  {
+    "id": "t058",
+    "sentence": "A student of linguistics wrote the essay",
+    "bracket": "[S [NP [Det a] [N student] [PP [P of] [NP [N linguistics]]]] [VP [V wrote] [NP [Det the] [N essay]]]]"
+  },
+  {
+    "id": "t059",
+    "sentence": "The man with the hat smiled",
+    "bracket": "[S [NP [Det the] [N man] [PP [P with] [NP [Det the] [N hat]]]] [VP [V smiled]]]"
+  },
+  {
+    "id": "t060",
+    "sentence": "She arrived in the morning",
+    "bracket": "[S [NP [Pron she]] [VP [V arrived] [PP [P in] [NP [Det the] [N morning]]]]]"
+  },
+  {
+    "id": "t061",
+    "sentence": "The very tall man entered",
+    "bracket": "[S [NP [Det the] [AdjP [Adv very] [Adj tall]] [N man]] [VP [V entered]]]"
+  },
+  {
+    "id": "t062",
+    "sentence": "She is extremely intelligent",
+    "bracket": "[S [NP [Pron she]] [VP [V is] [AdjP [Adv extremely] [Adj intelligent]]]]"
+  },
+  {
+    "id": "t063",
+    "sentence": "The quite old house survived",
+    "bracket": "[S [NP [Det the] [AdjP [Adv quite] [Adj old]] [N house]] [VP [V survived]]]"
+  },
+  {
+    "id": "t064",
+    "sentence": "He runs incredibly fast",
+    "bracket": "[S [NP [Pron he]] [VP [V runs] [AdvP [Adv incredibly] [Adv fast]]]]"
+  },
+  {
+    "id": "t065",
+    "sentence": "The movie ended rather abruptly",
+    "bracket": "[S [NP [Det the] [N movie]] [VP [V ended] [AdvP [Adv rather] [Adv abruptly]]]]"
+  },
+  {
+    "id": "t066",
+    "sentence": "A small black cat followed me",
+    "bracket": "[S [NP [Det a] [AdjP [Adj small]] [AdjP [Adj black]] [N cat]] [VP [V followed] [NP [Pron me]]]]"
+  },
+  {
+    "id": "t067",
+    "sentence": "The happy children sang songs",
+    "bracket": "[S [NP [Det the] [AdjP [Adj happy]] [N children]] [VP [V sang] [NP [N songs]]]]"
+  },
+  {
+    "id": "t068",
+    "sentence": "She speaks French fluently",
+    "bracket": "[S [NP [Pron she]] [VP [V speaks] [NP [N French]] [AdvP [Adv fluently]]]]"
+  },
+  {
+    "id": "t069",
+    "sentence": "The baby slept peacefully",
+    "bracket": "[S [NP [Det the] [N baby]] [VP [V slept] [AdvP [Adv peacefully]]]]"
+  },
+  {
+    "id": "t070",
+    "sentence": "The old tree fell slowly",
+    "bracket": "[S [NP [Det the] [AdjP [Adj old]] [N tree]] [VP [V fell] [AdvP [Adv slowly]]]]"
+  },
+  {
+    "id": "t071",
+    "sentence": "John and Mary left",
+    "bracket": "[S [NP [NP [N John]] [Conj and] [NP [N Mary]]] [VP [V left]]]"
+  },
+  {
+    "id": "t072",
+    "sentence": "She bought apples and oranges",
+    "bracket": "[S [NP [Pron she]] [VP [V bought] [NP [NP [N apples]] [Conj and] [NP [N oranges]]]]]"
+  },
+  {
+    "id": "t073",
+    "sentence": "The dog barked and the cat ran",
+    "bracket": "[S [S [NP [Det the] [N dog]] [VP [V barked]]] [Conj and] [S [NP [Det the] [N cat]] [VP [V ran]]]]"
+  },
+  {
+    "id": "t074",
+    "sentence": "He is poor but honest",
+    "bracket": "[S [NP [Pron he]] [VP [V is] [AdjP [Adj poor] [Conj but] [Adj honest]]]]"
+  },
+  {
+    "id": "t075",
+    "sentence": "She sings and dances",
+    "bracket": "[S [NP [Pron she]] [VP [V sings] [Conj and] [V dances]]]"
+  },
+  {
+    "id": "t076",
+    "sentence": "Tea or coffee is fine",
+    "bracket": "[S [NP [NP [N tea]] [Conj or] [NP [N coffee]]] [VP [V is] [AdjP [Adj fine]]]]"
+  },
+  {
+    "id": "t077",
+    "sentence": "He washed the dishes and cleaned the kitchen",
+    "bracket": "[S [NP [Pron he]] [VP [VP [V washed] [NP [Det the] [N dishes]]] [Conj and] [VP [V cleaned] [NP [Det the] [N kitchen]]]]]"
+  },
+  {
+    "id": "t078",
+    "sentence": "The old man and his wife live here",
+    "bracket": "[S [NP [NP [Det the] [AdjP [Adj old]] [N man]] [Conj and] [NP [Det his] [N wife]]] [VP [V live] [AdvP [Adv here]]]]"
+  },
+  {
+    "id": "t079",
+    "sentence": "It rained but we stayed dry",
+    "bracket": "[S [S [NP [Pron it]] [VP [V rained]]] [Conj but] [S [NP [Pron we]] [VP [V stayed] [AdjP [Adj dry]]]]]"
+  },
+  {
+    "id": "t080",
+    "sentence": "The big dog and the small cat played",
+    "bracket": "[S [NP [NP [Det the] [AdjP [Adj big]] [N dog]] [Conj and] [NP [Det the] [AdjP [Adj small]] [N cat]]] [VP [V played]]]"
+  }
+]

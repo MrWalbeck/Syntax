@@ -1,0 +1,44 @@
+[
+  {
+    "type": "mcq",
+    "id": "bank-mcq-u1-01",
+    "theme": "dark",
+    "score": "1/1"
+  },
+  {
+    "type": "truefalse",
+    "id": "bank-tf-u1-01",
+    "theme": "light",
+    "score": "1/1"
+  },
+  {
+    "type": "label-node",
+    "id": "bank-node-u1-01",
+    "theme": "dark",
+    "score": "1/1"
+  },
+  {
+    "type": "choose-tree",
+    "id": "bank-tree-u1-01",
+    "theme": "dark",
+    "score": "1/1"
+  },
+  {
+    "type": "fill-label",
+    "id": "bank-fill-u1-01",
+    "theme": "light",
+    "score": "1/1"
+  },
+  {
+    "type": "match",
+    "id": "bank-match-u1-01",
+    "theme": "light",
+    "score": "1/1"
+  },
+  {
+    "type": "order",
+    "id": "bank-order-u1-01",
+    "theme": "dark",
+    "score": "1/1"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "viewport": "360x800",
+  "offline": true,
+  "duration": 35,
+  "fromSupport": true,
+  "playedDecodedFrames": true,
+  "pausedAndSeeked": true,
+  "transcript": true,
+  "backToSupport": true,
+  "outside": [],
+  "errors": []
+}

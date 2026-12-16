@@ -1,0 +1,6 @@
+[
+ {"id":"learn","title":"Start a lesson","caption":"Open Learn, then choose an unlocked lesson. Read the concept and work through the examples.","seconds":8},
+ {"id":"tree","title":"See the sentence tree","caption":"Open Visualizer, enter a sentence, and tap Parse. Tap a node to see what it means.","seconds":9},
+ {"id":"practice","title":"Try a quick quiz","caption":"Open Practice and choose Quick quiz. Select an answer, then tap Check answer for feedback.","seconds":9},
+ {"id":"backup","title":"Keep a copy of your work","caption":"Open Profile, then Backup and restore. Export your backup and save it somewhere outside Syntax.","seconds":9}
+]

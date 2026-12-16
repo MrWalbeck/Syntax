@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syntax Backup and restore</title>
+
+</head>
+<body>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.p{width:390px;height:844px;box-sizing:border-box;background:#1F1D1A;color:#FAF7F2;font-family:'Inter',system-ui,sans-serif;position:relative;overflow:hidden;padding:56px 20px 0}
+.p h1,.p h2,.serif{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0}
+.c{background:#2A2724;border:1px solid #3A3631;border-radius:18px;padding:16px}
+.m{color:#A39D93;font-size:13px}.a{color:#DB6A33}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;background:#DB6A33;color:#1F1D1A;font-weight:600;font-size:16px;border:0;width:100%;font-family:inherit}
+.row{display:flex;align-items:center;gap:12px}
+.bar{height:8px;border-radius:8px;background:#3A3631;overflow:hidden}.bar i{display:block;height:100%;background:#DB6A33;border-radius:8px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:#24211F;border-top:1px solid #3A3631;display:flex;padding:10px 8px 0;box-sizing:border-box}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#A39D93}
+.tabs .on{color:#DB6A33;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:#2A2724;border:1px solid #3A3631;font-size:13px}
+</style>
+
+<div class="p">
+<div class="row" style="justify-content:space-between;height:34px"><div style="width:30px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></div><h2 style="font-size:23px">Backup and restore</h2><div style="width:30px;display:flex;justify-content:flex-end"></div></div>
+<div class="c row" style="margin-top:16px;gap:12px;border-color:#5FB38A"><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5FB38A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div><div><div style="font-weight:600">All changes saved</div><div class="m" style="font-size:12px">Last saved just now. Everything stays on this phone.</div></div></div>
+<div class="btn" style="margin-top:18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M4 20h16"/></svg>&nbsp; Export backup file</div><div style="margin-top:10px"><div class="btn" style="background:transparent;border:1px solid #3A3631;color:#FAF7F2;font-weight:500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>&nbsp; Restore from file</div></div>
+<div class="m" style="text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin:20px 0 4px">Automatic backups</div><div class="row" style="padding:12px 0;border-bottom:1px solid #3A3631"><div style="color:#DB6A33"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div style="flex:1"><div style="font-size:15px">Today, 6:42 PM</div><div class="m" style="font-size:12px">Latest</div></div><span class="a" style="font-size:14px;font-weight:600">Restore</span></div><div class="row" style="padding:12px 0;border-bottom:1px solid #3A3631"><div style="color:#DB6A33"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div style="flex:1"><div style="font-size:15px">Yesterday, 9:15 PM</div><div class="m" style="font-size:12px"></div></div><span class="a" style="font-size:14px;font-weight:600">Restore</span></div><div class="row" style="padding:12px 0;border-bottom:1px solid #3A3631"><div style="color:#DB6A33"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div style="flex:1"><div style="font-size:15px">Dec 13, 7:30 PM</div><div class="m" style="font-size:12px"></div></div><span class="a" style="font-size:14px;font-weight:600">Restore</span></div>
+<div class="m" style="text-transform:uppercase;letter-spacing:.08em;font-size:11px;margin:20px 0 4px">Danger zone</div><div class="c row" style="margin-top:8px;border-color:#E5705A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5705A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><div style="flex:1"><div style="color:#E5705A;font-weight:600">Reset all progress</div><div class="m" style="font-size:12px">This cannot be undone.</div></div></div>
+
+</div>
+
+
+</body>
+</html>

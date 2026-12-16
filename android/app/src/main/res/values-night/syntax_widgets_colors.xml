@@ -1,0 +1,7 @@
+<resources>
+    <color name="widget_background">#2A2724</color>
+    <color name="widget_border">#3A3631</color>
+    <color name="widget_text">#FAF7F2</color>
+    <color name="widget_muted">#A39D93</color>
+    <color name="widget_accent">#DB6A33</color>
+</resources>
