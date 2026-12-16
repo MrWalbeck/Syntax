@@ -30,15 +30,17 @@ No account, ads, or analytics inside the app.
 | **Practice** | **Learn** |
 | <img src="docs/screenshots/readme-windows-practice-dark.png" width="420" alt="Quick quiz question on Windows in dark mode"> | <img src="docs/screenshots/readme-windows-learn-dark.png" width="420" alt="Lesson list on Windows in dark mode"> |
 
-**On Android**
+**On Android** (dark mode)
 
-<p>
-  <img src="docs/screenshots/readme-home-light.png" width="225" alt="Syntax Home screen on Android with fictional study progress">
-  <img src="docs/screenshots/readme-tree-light.png" width="225" alt="Tree Visualizer on Android in Light mode">
-  <img src="docs/screenshots/readme-practice-dark.png" width="225" alt="Practice modes on Android in Dark mode">
-</p>
+| Home | Tree Visualizer |
+| --- | --- |
+| <img src="docs/screenshots/readme-android-home-dark.png" width="240" alt="Syntax Home in dark mode with a fictional learner's daily goal and streak"> | <img src="docs/screenshots/readme-android-tree-dark.png" width="240" alt="Tree Visualizer in dark mode showing a parsed sentence tree"> |
+| **Practice** | **Learn** |
+| <img src="docs/screenshots/readme-android-practice-dark.png" width="240" alt="Practice modes in dark mode, including quizzes and flashcards"> | <img src="docs/screenshots/readme-android-learn-dark.png" width="240" alt="Learn in dark mode showing the Foundations lessons and fictional progress"> |
 
-All screenshots use fictional study data. Android system bars and launcher widgets are not shown.
+The Android images show the web interface bundled in the v1.5.3 APK, captured at phone size without system bars.
+
+All screenshots use fictional study data.
 
 ## 📲 Install on Android (class)
 
