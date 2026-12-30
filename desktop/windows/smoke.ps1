@@ -35,6 +35,8 @@ Invoke-CheckedProcess $uninstaller @('/S','/currentuser') 90
 for ($i=0; $i -lt 20 -and (Test-Path $installed); $i++) { Start-Sleep -Seconds 1 }
 if (Test-Path $installed) { throw 'Uninstall left Syntax.exe in place' }
 if (!(Test-Path (Join-Path $prof 'Local Storage'))) { throw 'Uninstall removed the study profile' }
+# NSIS removes shortcuts just after the process exits, so give them a moment.
+for ($i=0; $i -lt 20 -and ((Test-Path (Join-Path $desktop 'Syntax.lnk')) -or (Test-Path (Join-Path $programs 'Syntax.lnk'))); $i++) { Start-Sleep -Milliseconds 500 }
 if ((Test-Path (Join-Path $desktop 'Syntax.lnk')) -or (Test-Path (Join-Path $programs 'Syntax.lnk'))) { throw 'Uninstall left shortcuts in place' }
 Get-AuthenticodeSignature -FilePath $setup | Select-Object Status, StatusMessage | Format-List
 Get-FileHash -Algorithm SHA256 $setup | Format-List
