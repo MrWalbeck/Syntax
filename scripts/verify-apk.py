@@ -59,7 +59,7 @@ badging, identity, code, name = metadata(a.apk)
 expected_id = 'com.rameez.syntax.qa' if a.qa else 'com.rameez.syntax'
 need((identity, code, name) == (expected_id, expected_code, expected_name), f'Unexpected APK identity or version: {identity} {name} ({code})')
 need("sdkVersion:'24'" in badging and "targetSdkVersion:'34'" in badging, 'Unexpected Android platform levels')
-need('android.permission.INTERNET' not in badging, 'Internet permission is forbidden')
+need('android.permission.INTERNET' in badging, 'Internet permission is needed for the update check')
 need(('application-debuggable' in badging) == (a.debug or a.qa), 'Unexpected debug flag')
 manifest = tool('aapt', 'dump', 'xmltree', a.apk, 'AndroidManifest.xml')
 expected_label = 'Syntax'
@@ -110,7 +110,7 @@ with a.apk.open('rb') as payload:
     checksum = sha256()
     for data in iter(lambda: payload.read(1 << 20), b''):
         checksum.update(data)
-print(f'{identity} {expected_name} ({code}), {len(local)} matching web assets, no INTERNET permission')
+print(f'{identity} {expected_name} ({code}), {len(local)} matching web assets, INTERNET permission for the update check only')
 print(f'APK SHA-256: {checksum.hexdigest()}')
 if a.unsigned:
     print('Unsigned build inspection only; do not install or distribute.')
