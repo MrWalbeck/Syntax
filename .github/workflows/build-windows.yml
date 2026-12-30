@@ -58,3 +58,11 @@ jobs:
           path: desktop/windows/qa-output/*.png
           if-no-files-found: ignore
           retention-days: 7
+      - name: Save the Windows installer
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntax-windows-installer
+          path: desktop/windows/out/Syntax-*-Windows-x64-Setup.exe
+          if-no-files-found: error
+          retention-days: 7
