@@ -21,7 +21,7 @@ function UpdateNotice(){const returning=useData(s=>!s.firstRun);const [show,setS
  },[returning]);
  const dismiss=()=>{try{localStorage.setItem(updateNoticeKey,appVersion);}catch{/* A repeated note is harmless. */}setShow(false);};
  if(!show)return null;
- return <section className="card update-notice"><h2>Updated to Syntax {appVersion}</h2><p className="caption">Your lessons, progress, notes and settings carried over. New: one Back gesture closes a fullscreen video in the same lesson, sharper lesson videos, and playback speed control.</p><div className="split"><Link to="/profile/news" onClick={dismiss}>See what's new</Link><Button kind="ghost" onClick={dismiss}>Dismiss</Button></div></section>;
+ return <section className="card update-notice"><h2>Updated to Syntax {appVersion}</h2><p className="caption">Your lessons, progress, notes and settings carried over. This update gives every screen calmer buttons, tidier spacing and a cleaner Windows sidebar.</p><div className="split"><Link to="/profile/news" onClick={dismiss}>See what's new</Link><Button kind="ghost" onClick={dismiss}>Dismiss</Button></div></section>;
 }
 export function HomeScreen(){const d=useData(s=>s.data);const g=d.progress;const min=Math.floor((g.seconds[localDay()]??0)/60);const progress=score(min,d.profile.goal);const now=new Date().getHours();const greeting=now<12?'Good morning':now<18?'Good afternoon':'Good evening'; const lesson=LESSONS.find(l=>l.id===g.lastLesson)??LESSONS.find(l=>!g.completed.includes(l.id))??LESSONS[0];const section=(g.positions[lesson.id]??0)+1;
  const q=[['/tools/visualizer',Network,'Visualizer'],['/practice/flashcards',PanelsTopLeft,'Flashcards'],['/library/glossary',List,'Glossary'],['/practice/quiz/quick',Target,'Quiz']] as const;

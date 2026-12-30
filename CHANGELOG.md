@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.6
+
+- Calmer, flatter controls across the app: buttons no longer jump or shrink when pressed, and a disabled button now reads as plainly disabled instead of a faded colour.
+- One consistent button and segmented-control style on Android and Windows, with a light hover tint on desktop.
+- Cleaner Windows sidebar: the filler footer line and the edition subtitle are gone, and the brand sits on its own.
+- Tidier screens: the update note no longer wears a full accent border, and long segment labels such as Week and Month stay on one line instead of breaking in half.
+- Version and build number now match the app: 1.5.6 (build 10). The previous package shipped with the 1.5.3 label inside it.
+- No feature, content or saved-data changes. Lessons, progress, notes and settings carry over on an in-place update.
+
+## 1.5.5
+
+- Blank Tree: type a heading and get an empty starter tree to label yourself, from Home quick actions or Practice, Sentence tools, Tree Builder.
+- In-app update check on Android.
+- Windows x64 Setup, with a wide workspace, focus layout and keyboard navigation.
+- No saved-data changes.
+
 ## 1.5.3 (candidate)
 
 - Restored the developer photo on the About screen. No feature or data changes.
