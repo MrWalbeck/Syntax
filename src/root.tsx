@@ -3,7 +3,7 @@ import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { StatusBar, Style } from '@capacitor/status-bar';
-import { BookOpen, ChartNoAxesColumn, Check, Home, UserRound, Search, Settings, Target, TriangleAlert, Flame } from 'lucide-react';
+import { BookOpen, ChartNoAxesColumn, Check, Home, PanelLeft, UserRound, Search, Settings, Target, TriangleAlert, Flame } from 'lucide-react';
 import { motion, MotionConfig } from 'framer-motion';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Bar, Button, Go, Ring, Seg } from './components/ui';
@@ -13,12 +13,14 @@ import { syncAppearance, syncWidgets } from './lib/widget-sync';
 import { dismissFullscreenVideo } from './lib/video-back';
 import { LESSONS } from './content/lessons';
 import { useDesktopLayout, windowsDesktop } from './lib/desktop';
+import { onOpenMenu } from './lib/menu';
 import { HomeScreen } from './screens/Home';
 const Learn = lazy(()=>import('./screens/Learn'));
 const Practice = lazy(()=>import('./screens/Practice'));
 const Tools = lazy(()=>import('./screens/Tools'));
 const Library = lazy(()=>import('./screens/Library'));
 const Profile = lazy(()=>import('./screens/Profile'));
+const sidebarKey='syntax.windows.sidebar';
 const tabs = [['/',Home,'Home'],['/learn',BookOpen,'Learn'],['/practice',Target,'Practice'],['/progress',ChartNoAxesColumn,'Progress'],['/profile',UserRound,'Profile']] as const;
 const entryCopy = [['Understand every sentence','Short lessons, interactive trees and practice quizzes. Works fully offline.'],['Learn step by step','Four units, from parts of speech to complex clauses.'],['Practice and track progress','Quizzes, flashcards, streaks and achievements keep you going.']] as const;
 const startTime=performance.now();
@@ -39,7 +41,7 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  const layout=useDesktopLayout();
  const [exit,setExit]=useState(false), problem=useData(s=>s.problem), [notice,setNotice]=useState(true);
  useEffect(()=>{content.current?.scrollTo({top:0,behavior:'instant'});},[location.pathname,location.search]);
- useEffect(()=>{if(!Capacitor.isNativePlatform())return;const sub=App.addListener('backButton',()=>{if(dismissFullscreenVideo())return;const dialog=document.querySelector<HTMLDialogElement>('dialog[open]:not(.offline-video)');if(dialog){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return;}
+ useEffect(()=>{if(!Capacitor.isNativePlatform())return;const sub=App.addListener('backButton',()=>{if(dismissFullscreenVideo())return;if(document.querySelector('.drawer.open')){setMenuOpen(false);return;}const dialog=document.querySelector<HTMLDialogElement>('dialog[open]:not(.offline-video)');if(dialog){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return;}
   if(location.pathname!=='/'){if(window.history.state?.idx>0)navigate(-1);else navigate('/',{replace:true});return;}
   if(Date.now()-lastBack.current<1900){void flush().finally(()=>App.exitApp());return;}lastBack.current=Date.now();setExit(true);setTimeout(()=>setExit(false),1900);
  });return()=>{void sub.then(s=>s.remove());};},[location.pathname,navigate]);
@@ -68,16 +70,31 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   window.addEventListener('keydown',onKey);
   return()=>window.removeEventListener('keydown',onKey);
  },[navigate]);
- const isTab=tabs.some(t=>t[0]===location.pathname);
- const navigation=<nav className={`tab-bar${windowsDesktop?' desktop-nav':''}${windowsDesktop&&!isTab?' desktop-deep-nav':''}`} aria-label="Main navigation">
-  {windowsDesktop&&<><div className="desktop-brand"><img src="./logo-mark.svg" alt=""/><strong>Syntax</strong></div><span className="desktop-nav-heading">STUDY</span></>}
-  {tabs.map(([path,Icon,label],index)=><NavLink key={path} className={({isActive})=>`tab-item ${isActive?'active':''}`} end={!windowsDesktop||path==='/'} to={path} aria-keyshortcuts={windowsDesktop?`Control+${index+1}`:undefined} onClick={()=>{if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});}}><Icon size={21}/><span>{label}</span>{windowsDesktop&&<kbd className="desktop-key" aria-hidden="true">Ctrl {index+1}</kbd>}</NavLink>)}
-  {windowsDesktop&&<div className="desktop-utilities"><NavLink to="/library/search" aria-keyshortcuts="Control+K" className="desktop-utility"><Search size={18}/>Search<kbd aria-hidden="true">Ctrl K</kbd></NavLink><NavLink to="/profile/settings" aria-keyshortcuts="Control+," className="desktop-utility"><Settings size={18}/>Settings<kbd aria-hidden="true">Ctrl ,</kbd></NavLink></div>}
+ const [menuOpen,setMenuOpen]=useState(false);
+ const [collapsed,setCollapsed]=useState(()=>{try{return localStorage.getItem(sidebarKey)==='collapsed';}catch{return false;}});
+ useEffect(()=>onOpenMenu(()=>setMenuOpen(true)),[]);
+ useEffect(()=>{setMenuOpen(false);},[location.pathname]);
+ useEffect(()=>{if(!menuOpen)return;const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenuOpen(false);};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[menuOpen]);
+ useEffect(()=>{if(!menuOpen)return;const before=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=before;};},[menuOpen]);
+ const toggleSidebar=()=>setCollapsed(open=>{const next=!open;try{localStorage.setItem(sidebarKey,next?'collapsed':'open');}catch{ /* the layout simply reopens next launch */ }return next;});
+ const closeMenu=()=>setMenuOpen(false);
+ const sidebar=<nav className="app-nav" aria-label="Main navigation">
+  <div className="nav-brand"><img src="./logo-mark.svg" alt=""/><strong>Syntax</strong><button type="button" className="nav-toggle" aria-label={windowsDesktop?(collapsed?'Show sidebar':'Hide sidebar'):'Close menu'} aria-expanded={windowsDesktop?!collapsed:menuOpen} onClick={windowsDesktop?toggleSidebar:closeMenu}><PanelLeft size={18}/></button></div>
+  <NavLink className="nav-search" to="/library/search"><Search size={16}/><span>Search</span></NavLink>
+  <div className="nav-list">{tabs.map(([path,Icon,label],index)=><NavLink key={path} className={({isActive})=>`nav-item ${isActive?'active':''}`} end={path==='/'} to={path} aria-keyshortcuts={windowsDesktop?`Control+${index+1}`:undefined} onClick={()=>{closeMenu();if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});}}><Icon size={18}/><span>{label}</span>{windowsDesktop&&<kbd aria-hidden="true">Ctrl {index+1}</kbd>}</NavLink>)}</div>
+  <div className="nav-list nav-extra"><NavLink to="/profile/settings" aria-keyshortcuts={windowsDesktop?"Control+,":undefined} className="nav-item"><Settings size={18}/><span>Settings</span>{windowsDesktop&&<kbd aria-hidden="true">Ctrl ,</kbd>}</NavLink></div>
  </nav>;
- return <div className={`app-shell${windowsDesktop?' syntax-desktop':''}`} data-desktop-layout={windowsDesktop?layout:undefined}>
-  {windowsDesktop&&<><a className="desktop-skip" href="#main" onClick={event=>{event.preventDefault();content.current?.focus();}}>Skip to content</a>{navigation}</>}{exit&&<div role="status" className="toast-local">Press back again to exit</div>}<main ref={content} className="app-content" id="main" tabIndex={windowsDesktop?-1:undefined}>{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
- <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
- </Routes></Suspense></main>{!windowsDesktop&&isTab&&navigation}</div>;
+ return <div className={`app-shell${windowsDesktop?' syntax-desktop':''}`} data-desktop-layout={windowsDesktop?layout:undefined} data-sidebar={windowsDesktop?(collapsed?'collapsed':'open'):undefined}>
+  <a className="desktop-skip" href="#main" onClick={event=>{event.preventDefault();content.current?.focus();}}>Skip to content</a>
+  {windowsDesktop?<aside className="sidebar">{sidebar}</aside>:<><div className={`drawer-scrim ${menuOpen?'open':''}`} onClick={closeMenu} aria-hidden="true"/><aside className={`drawer ${menuOpen?'open':''}`} aria-hidden={!menuOpen}>{sidebar}</aside></>}
+  {exit&&<div role="status" className="toast-local">Press back again to exit</div>}
+  <div className="app-column">
+   {windowsDesktop&&collapsed&&<div className="sidebar-topbar"><button type="button" className="nav-toggle" aria-label="Show sidebar" onClick={toggleSidebar}><PanelLeft size={18}/></button><img src="./logo-mark.svg" alt=""/><strong>Syntax</strong></div>}
+   <main ref={content} className="app-content" id="main" tabIndex={windowsDesktop?-1:undefined}>{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
+   <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
+   </Routes></Suspense></main>
+  </div>
+ </div>;
 }
 export function Root(){const {ready,firstRun,settings,setup}=useData(s=>({ready:s.ready,firstRun:s.firstRun,settings:s.data.settings,setup:s.data.profile.setup}));const [elapsed,setElapsed]=useState(0),[loaded,setLoaded]=useState(false),[loadError,setLoadError]=useState(false);const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);
  useEffect(()=>{let active=true;void Promise.all([initialize(),warmLearning()]).then(()=>{if(active){setLoaded(true);syncWidgets(useData.getState().data,LESSONS.length);}}).catch(()=>{if(active)setLoadError(true);});const un=useData.subscribe((next,prev)=>{if(next.savedAt!==prev.savedAt)syncWidgets(next.data,LESSONS.length);});const media=matchMedia('(prefers-color-scheme: dark)');const handler=()=>setSystemDark(media.matches);media.addEventListener('change',handler);return()=>{active=false;media.removeEventListener('change',handler);un();};},[]);

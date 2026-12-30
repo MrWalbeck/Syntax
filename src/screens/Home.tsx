@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Flame, Lightbulb, List, Network, Search, Target, PanelsTopLeft } from 'lucide-react';
+import { BookOpen, Flame, GitBranch, Lightbulb, List, Network, Search, Target, PanelsTopLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Bar, Button, Ring } from '../components/ui';
+import { Bar, Button, MenuButton, Ring } from '../components/ui';
 import { appVersion } from '../content/about';
 import { windowsDesktop } from '../lib/desktop';
 import { LESSONS } from '../content/lessons';
@@ -25,12 +25,12 @@ function UpdateNotice(){const returning=useData(s=>!s.firstRun);const [show,setS
 }
 export function HomeScreen(){const d=useData(s=>s.data);const g=d.progress;const min=Math.floor((g.seconds[localDay()]??0)/60);const progress=score(min,d.profile.goal);const now=new Date().getHours();const greeting=now<12?'Good morning':now<18?'Good afternoon':'Good evening'; const lesson=LESSONS.find(l=>l.id===g.lastLesson)??LESSONS.find(l=>!g.completed.includes(l.id))??LESSONS[0];const section=(g.positions[lesson.id]??0)+1;
  const q=[['/tools/visualizer',Network,'Visualizer'],['/practice/flashcards',PanelsTopLeft,'Flashcards'],['/library/glossary',List,'Glossary'],['/practice/quiz/quick',Target,'Quiz']] as const;
- return <div className="page page-home"><header className="row-between home-hello"><div><span className="caption">{greeting}</span><h1>{d.profile.name}</h1></div><span className="chip accent"><Flame size={14}/>{currentStreak(g.days)} day streak</span></header>
+ return <div className="page page-home"><header className="row-between home-hello"><div className="row home-hello-start">{!windowsDesktop&&<MenuButton/>}<div><span className="caption">{greeting}</span><h1>{d.profile.name}</h1></div></div><span className="chip accent"><Flame size={14}/>{currentStreak(g.days)} day streak</span></header>
  {!windowsDesktop&&<UpdateNotice/>}
  <section className="card home-goal row"><Ring value={progress}/><div><h2>Daily goal</h2><p className="caption">{min} of {d.profile.goal} minutes done. {progress>=100?'Goal met!':'Keep going!'}</p></div></section>
  <section className="card home-continue"><p className="caption">Continue learning</p><h2>Unit {lesson.unit} · {lesson.title}</h2><Bar value={g.completed.includes(lesson.id)?100:g.positions[lesson.id]?score(section,lesson.sections.length):0}/><div className="row-between"><span className="caption">Section {section} of {lesson.sections.length}</span><Link to={`/learn/${lesson.id}`}>{g.positions[lesson.id]?'Resume':'Start'}</Link></div></section>
  <div className="grid-2 home-duo"><Link to="/practice/quiz/daily" className="card"><Target size={19}/><div><strong>Daily challenge</strong><p className="caption">{g.daily.includes(localDay())?'Completed today':'5 questions'}</p></div></Link><div className="card"><Lightbulb size={19}/><div><strong>Today's tip</strong><p className="caption">{tipFor()}</p></div></div></div>
- <h2>Quick actions</h2><div className="grid-4 home-quick">{q.map(([to,Icon,label])=><Link className="card" key={to} to={to}><Icon size={21}/>{label}</Link>)}</div>
+ <h2>Quick actions</h2><div className="grid-4 home-quick">{q.map(([to,Icon,label])=><Link className="card" key={to} to={to}><Icon size={21}/>{label}</Link>)}<Link className="card home-blank-tree" to="/tools/builder/blank"><GitBranch size={21}/>Blank Tree</Link></div>
  <section className="screen-section home-secondary"><div className="row-between"><h2>Recent activity</h2><Link to="/library/search" className="icon-btn" aria-label="Search Syntax"><Search size={21}/></Link></div><div className="card row"><BookOpen className="accent" size={20}/><div><strong>Level {levelFor(g.xp)} · {g.xp.toLocaleString()} XP</strong><p className="caption">{g.completed.length} lesson{g.completed.length===1?'':'s'} completed · {d.answers.length} answers</p></div></div><div className="card"><h3>This week</h3><MiniBars values={Array.from({length:7},(_,i)=>g.seconds[daysAgo(6-i)]??0)} label="Study time this week"/></div></section>
  </div>;
 }

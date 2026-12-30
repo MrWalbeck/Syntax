@@ -1,6 +1,6 @@
 'use strict';
 
-const { app, BrowserWindow, Menu, net, protocol, session, shell, screen } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, net, protocol, session, shell, screen } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const ORIGIN = 'syntax://app';
@@ -27,6 +27,38 @@ function external(raw) {
     void shell.openExternal(url.href).catch(() => {});
   }
 }
+
+const UPDATE_API = 'https://api.github.com/repos/MrWalbeck/Syntax/releases?per_page=10';
+const RELEASES = 'https://github.com/MrWalbeck/Syntax/releases';
+const UPDATE_LIMIT = 524288;
+
+ipcMain.on('syntax:version', (event) => { event.returnValue = app.getVersion(); });
+ipcMain.handle('syntax:read-releases', async () => {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 8000);
+  try {
+    const response = await net.fetch(UPDATE_API, {
+      signal: stop.signal,
+      headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'Syntax-Update-Check' },
+    });
+    if (!response.ok) throw new Error('Release check unavailable');
+    const type = response.headers.get('content-type') || '';
+    if (!type.startsWith('application/json')) throw new Error('Release check unavailable');
+    const body = await response.text();
+    if (body.length > UPDATE_LIMIT) throw new Error('Update metadata limit exceeded');
+    return { json: body };
+  } finally {
+    clearTimeout(timer);
+  }
+});
+ipcMain.handle('syntax:open-release', async (_event, raw) => {
+  const url = new URL(String(raw));
+  const expected = url.href.startsWith(RELEASES + '/download/v') || url.href === RELEASES;
+  if (url.origin !== 'https://github.com' || url.username || url.password || !expected || !/^\/MrWalbeck\/Syntax(?:\/|$)/.test(url.pathname)) {
+    throw new Error('Browser unavailable');
+  }
+  await shell.openExternal(url.href);
+});
 
 let mainWindow;
 const gotLock = app.requestSingleInstanceLock();
@@ -71,7 +103,7 @@ else {
       minWidth: Math.min(380, area.width), minHeight: Math.min(480, area.height),
       show: false, backgroundColor: '#1F1D1A', title: 'Syntax',
       icon: path.join(__dirname, 'build', 'icon.png'),
-      webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
+      webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, preload: path.join(__dirname, 'preload.js') },
     });
     mainWindow = win;
     win.once('ready-to-show', () => win.show());

@@ -6,6 +6,7 @@ import { Bar, Button, Dialog, Go, Header, Item, Ring, Seg, Toggle } from '../com
 import { MiniBars } from './Home';
 import { OfflineVideo } from '../components/OfflineVideo';
 import { about, appVersion, buildNumber, developer, developerRole, supportUrl } from '../content/about';
+import { UpdateCard } from '../components/UpdateCard';
 import { BADGES } from '../content/badges';
 import { GLOSSARY } from '../content/glossary';
 import { QUESTIONS, topics } from '../content/questions';
@@ -61,7 +62,7 @@ function RateApp({title='Rate this app'}:{title?:string}){const [open,setOpen]=u
 function About(){
  const photo=<img className="portrait-photo" src="./developer-photo.jpg" alt="Syed Rameez Haider Rizvi"/>;
  const highlights=[[Wifi,'Offline'],[Shield,'Private'],[Heart,'Free'],[Moon,'Dark and Light']] as const;
- return <div className="page about-page"><Header title="About"/><div className="about-hero"><img className="logo" src="./logo-mark.svg" alt="Syntax logo"/><h2>Syntax</h2><p className="caption">Learn. Analyze. Excel. · v{appVersion} · Build {buildNumber}</p></div><div className="card"><h3 className="sr-only">About the app</h3><p>{about}</p></div><div className="about-features">{highlights.map(([Icon,label])=><div key={label}><Icon size={19}/>{label}</div>)}</div>
+ return <div className="page about-page"><Header title="About"/><div className="about-hero"><img className="logo" src="./logo-mark.svg" alt="Syntax logo"/><h2>Syntax</h2><p className="caption">Learn. Analyze. Excel. · v{appVersion} · Build {buildNumber}</p></div><div className="card"><h3 className="sr-only">About the app</h3><p>{about}</p></div><UpdateCard/><div className="about-features">{highlights.map(([Icon,label])=><div key={label}><Icon size={19}/>{label}</div>)}</div>
  <div className="card center screen-section"><h3 className="sr-only">Developer</h3><div className="portrait-btn">{photo}</div><h2>{developer}</h2><p className="caption about-role">{developerRole}</p><p>I built Syntax to make syntax and sentence structure easier for students to learn and revise.</p><a className="btn btn-primary" href={supportUrl}><Mail size={17}/>Send feedback</a><ShareButton label="Share app"/></div>
  <h2>What's inside</h2><div className="stat-grid">{[['Lessons',LESSONS.length],['Questions',QUESTIONS.length],['Glossary terms',GLOSSARY.length],['Built-in flashcards',builtInFlashcardCount]].map(([label,count])=><div className="card" key={label}><strong>{count}</strong><span className="caption">{label}</span></div>)}</div>
  {!desktop&&<RateApp title="Rate the app"/>}<Item icon={Shield} title="Privacy policy" to="/profile/privacy"/><Item title="Terms" to="/profile/terms"/><Item icon={Code2} title="Open-source licenses" to="/profile/licenses"/><Item title="What's new" to="/profile/news"/><div className="center caption">© 2026 Syntax. All rights reserved.<br/>Designed &amp; developed by {developer}</div>
