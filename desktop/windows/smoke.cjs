@@ -59,7 +59,7 @@ async function open() {
     await page.setViewportSize({ width: 680, height: 690 });
     // Below the wide breakpoint the sidebar gives way to the drawer and its button.
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.sidebar')).display === 'none');
-    assert.equal(await page.getByRole('button', { name: 'Open main menu' }).count(), 1);
+    await page.waitForFunction(() => { const button = document.querySelector('.menu-btn'); return !!button && getComputedStyle(button).display !== 'none'; });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 680);
     await page.setViewportSize(win);
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.sidebar')).display === 'flex');
