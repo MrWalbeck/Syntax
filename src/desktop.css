@@ -61,6 +61,15 @@
 .syntax-desktop .sidebar{display:flex;width:248px;flex:0 0 248px;padding:22px 16px 14px 12px;scrollbar-width:thin;border-right:1px solid var(--border);overflow:auto}
 .syntax-desktop .sidebar .app-nav{min-height:100%}
 .syntax-desktop[data-sidebar='collapsed'] .sidebar{display:none}
+.syntax-desktop .menu-btn{display:none}
 .syntax-desktop .drawer,.syntax-desktop .drawer-scrim{display:none}
 .syntax-desktop .nav-brand{padding:0 4px 18px}
 .syntax-desktop .nav-item{min-height:42px}
+
+@media (max-width: 819px) {
+  .syntax-desktop .sidebar { display: none; }
+  .syntax-desktop .menu-btn { display: inline-flex; }
+  .syntax-desktop .drawer { display: flex; }
+  .syntax-desktop .drawer-scrim { display: block; }
+  .syntax-desktop .sidebar-topbar { display: none; }
+}

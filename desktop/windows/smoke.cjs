@@ -40,7 +40,10 @@ async function open() {
     const workspace = page.locator('.syntax-desktop');
     const win = page.viewportSize() ?? await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
     assert.ok(win.width >= 820, 'The test must run at a wide desktop size');
-    assert.equal(await nav.evaluate((element) => getComputedStyle(element).flexDirection), 'column');
+    const sidebar = page.locator('.sidebar .app-nav');
+    await sidebar.waitFor();
+    assert.equal(await page.locator('.sidebar .nav-item').count(), 6, 'Sidebar lists five screens and Settings');
+    assert.equal(await sidebar.evaluate((element) => getComputedStyle(element).flexDirection), 'column');
     assert.equal(await page.locator('.page-home').evaluate((element) => getComputedStyle(element).display), 'grid');
     await page.keyboard.press('Control+2');
     await page.waitForURL('**#/learn');
@@ -54,11 +57,14 @@ async function open() {
     await page.keyboard.press('Control+1');
     await page.waitForURL('**#/');
     await page.setViewportSize({ width: 680, height: 690 });
-    await page.waitForFunction(() => getComputedStyle(document.querySelector('.desktop-nav')).flexDirection==='row');
+    // Below the wide breakpoint the sidebar gives way to the drawer and its button.
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.sidebar')).display === 'none');
+    assert.equal(await page.getByRole('button', { name: 'Open main menu' }).count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 680);
     await page.setViewportSize(win);
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.sidebar')).display === 'flex');
     for (const name of ['Learn', 'Practice', 'Progress', 'Profile']) {
-      await nav.getByRole('link', { name, exact: true }).click();
+      await page.locator('.sidebar').getByRole('link', { name, exact: true }).click();
       await page.locator('main h1').first().waitFor();
     }
     await page.goto('syntax://app/index.html#/profile/about');

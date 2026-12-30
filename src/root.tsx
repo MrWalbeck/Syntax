@@ -78,15 +78,17 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  useEffect(()=>{if(!menuOpen)return;const before=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=before;};},[menuOpen]);
  const toggleSidebar=()=>setCollapsed(open=>{const next=!open;try{localStorage.setItem(sidebarKey,next?'collapsed':'open');}catch{ /* the layout simply reopens next launch */ }return next;});
  const closeMenu=()=>setMenuOpen(false);
- const sidebar=<nav className="app-nav" aria-label="Main navigation">
-  <div className="nav-brand"><img src="./logo-mark.svg" alt=""/><strong>Syntax</strong><button type="button" className="nav-toggle" aria-label={windowsDesktop?(collapsed?'Show sidebar':'Hide sidebar'):'Close menu'} aria-expanded={windowsDesktop?!collapsed:menuOpen} onClick={windowsDesktop?toggleSidebar:closeMenu}><PanelLeft size={18}/></button></div>
+ const navList=(kind:'sidebar'|'drawer')=><nav className="app-nav" aria-label="Main navigation">
+  <div className="nav-brand"><img src="./logo-mark.svg" alt=""/><strong>Syntax</strong><button type="button" className="nav-toggle" aria-label={kind==='sidebar'?(collapsed?'Show sidebar':'Hide sidebar'):'Close menu'} aria-expanded={kind==='sidebar'?!collapsed:menuOpen} onClick={kind==='sidebar'?toggleSidebar:closeMenu}><PanelLeft size={18}/></button></div>
   <NavLink className="nav-search" to="/library/search"><Search size={16}/><span>Search</span></NavLink>
   <div className="nav-list">{tabs.map(([path,Icon,label],index)=><NavLink key={path} className={({isActive})=>`nav-item ${isActive?'active':''}`} end={path==='/'} to={path} aria-keyshortcuts={windowsDesktop?`Control+${index+1}`:undefined} onClick={()=>{closeMenu();if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});}}><Icon size={18}/><span>{label}</span>{windowsDesktop&&<kbd aria-hidden="true">Ctrl {index+1}</kbd>}</NavLink>)}</div>
   <div className="nav-list nav-extra"><NavLink to="/profile/settings" aria-keyshortcuts={windowsDesktop?"Control+,":undefined} className="nav-item"><Settings size={18}/><span>Settings</span>{windowsDesktop&&<kbd aria-hidden="true">Ctrl ,</kbd>}</NavLink></div>
  </nav>;
  return <div className={`app-shell${windowsDesktop?' syntax-desktop':''}`} data-desktop-layout={windowsDesktop?layout:undefined} data-sidebar={windowsDesktop?(collapsed?'collapsed':'open'):undefined}>
   <a className="desktop-skip" href="#main" onClick={event=>{event.preventDefault();content.current?.focus();}}>Skip to content</a>
-  {windowsDesktop?<aside className="sidebar">{sidebar}</aside>:<><div className={`drawer-scrim ${menuOpen?'open':''}`} onClick={closeMenu} aria-hidden="true"/><aside className={`drawer ${menuOpen?'open':''}`} aria-hidden={!menuOpen}>{sidebar}</aside></>}
+  {windowsDesktop&&<aside className="sidebar">{navList('sidebar')}</aside>}
+  <div className={`drawer-scrim ${menuOpen?'open':''}`} onClick={closeMenu} aria-hidden="true"/>
+  <aside className={`drawer ${menuOpen?'open':''}`} aria-hidden={!menuOpen}>{navList('drawer')}</aside>
   {exit&&<div role="status" className="toast-local">Press back again to exit</div>}
   <div className="app-column">
    {windowsDesktop&&collapsed&&<div className="sidebar-topbar"><button type="button" className="nav-toggle" aria-label="Show sidebar" onClick={toggleSidebar}><PanelLeft size={18}/></button><img src="./logo-mark.svg" alt=""/><strong>Syntax</strong></div>}
