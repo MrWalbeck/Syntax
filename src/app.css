@@ -140,8 +140,10 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
 
 /* The tab highlight is one indicator that glides between tabs, so a scrubbed
    thumb and a tapped tab both move the same thing. */
-.tabbar-glide{position:absolute;top:4px;left:6px;width:calc((100% - 12px) / 5);height:26px;border-radius:13px;background:var(--accent-soft);pointer-events:none;transition:transform 240ms cubic-bezier(.22,1,.36,1)}
-.tabbar.compact .tabbar-glide{top:50%;margin-top:-13px}
+.tabbar-glide{position:absolute;top:50%;left:10px;width:calc((100% - 12px) / 5 - 8px);height:26px;margin-top:-13px;border-radius:13px;background:var(--accent-soft);pointer-events:none;transition:transform 240ms cubic-bezier(.22,1,.36,1)}
+/* The update notice's two actions sit on one line, centred, with no dead space. */
+.update-notice .split{align-items:center}
+.update-notice .split>*{flex:1;min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin:0}
 
 /* Home quick actions: one card holding a uniform grid of icon and label tiles. */
 .home-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:-4px;padding:8px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
