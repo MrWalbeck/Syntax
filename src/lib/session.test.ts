@@ -6,6 +6,7 @@ import { localDay } from './study';
 // test passes in UTC and in Asia/Karachi. Run with TZ=Asia/Karachi to check the
 // Pakistani midnight boundary itself.
 const at = (day: number, hour: number, minute: number, second = 0, ms = 0) => new Date(2026, 11, day, hour, minute, second, ms).getTime();
+const nextDay = (hour: number, minute: number, second = 0) => new Date(2027, 0, 1, hour, minute, second).getTime();
 
 describe('splitStudyTime', () => {
   it('keeps one day when the session stays inside it', () => {
@@ -13,14 +14,14 @@ describe('splitStudyTime', () => {
   });
 
   it('splits a session that runs past midnight', () => {
-    expect(splitStudyTime(at(31, 23, 59, 30), at(1, 0, 0, 30))).toEqual([
+    expect(splitStudyTime(at(31, 23, 59, 30), nextDay(0, 0, 30))).toEqual([
       { day: '2026-12-31', seconds: 30 },
       { day: '2027-01-01', seconds: 30 },
     ]);
   });
 
   it('credits a long session to each day it covers', () => {
-    expect(splitStudyTime(at(31, 22, 0), at(1, 2, 0))).toEqual([
+    expect(splitStudyTime(at(31, 22, 0), nextDay(2, 0))).toEqual([
       { day: '2026-12-31', seconds: 7200 },
       { day: '2027-01-01', seconds: 7200 },
     ]);
@@ -87,7 +88,7 @@ describe('createSession', () => {
     let time = at(31, 23, 59, 50);
     const session = createSession({ commit, now: () => time });
     session.start();
-    time = at(1, 0, 0, 20);
+    time = nextDay(0, 0, 20);
     session.checkpoint();
     expect(commit).toHaveBeenLastCalledWith([
       { day: '2026-12-31', seconds: 10 },
@@ -120,9 +121,9 @@ describe('createSession', () => {
     let time = at(31, 23, 59, 59);
     const session = createSession({ commit, now: () => time });
     session.start();
-    time = at(1, 0, 1);
+    time = nextDay(0, 1);
     session.pause();
     expect(commit.mock.calls[0][0]).toEqual([{ day: '2026-12-31', seconds: 0 }]);
-    expect(localDay(new Date(at(1, 0, 1)))).toBe('2027-01-01');
+    expect(localDay(new Date(nextDay(0, 1)))).toBe('2027-01-01');
   });
 });
