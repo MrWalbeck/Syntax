@@ -95,7 +95,7 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
 /* Home greeting: a long name steps its font size down so it always clears the streak chip. */
 .home-hello-start{flex:1 1 auto;min-width:0}
 .home-hello-name{min-width:0;flex:1 1 auto}
-.home-hello h1{color:var(--accent);line-height:1.04}
+.home-hello h1{color:var(--accent);line-height:1.18;margin-block:-2px}
 .home-hello .chip{flex:0 0 auto;white-space:nowrap}
 
 /* Test: the question strip shows what is answered and what is flagged. */
