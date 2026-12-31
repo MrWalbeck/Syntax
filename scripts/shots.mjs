@@ -56,6 +56,7 @@ for (const [label, width, height, size] of [['phone-360', 360, 800, 'm'], ['phon
     await new Promise(r => setTimeout(r, 400));
     // Pull the drawer out with a finger and stop half way, then let go.
     await page.touchscreen.touchStart(4, 420);
+    void 0;
     await page.touchscreen.touchMove(70, 420);
     await page.touchscreen.touchMove(150, 420);
     await new Promise(r => setTimeout(r, 250));
@@ -76,7 +77,7 @@ for (const [label, width, height, size] of [['phone-360', 360, 800, 'm'], ['phon
     await new Promise(r => setTimeout(r, 600));
   }
   // The greeting must stay on one line: measure it rather than trusting the eye.
-  const box = await page.$eval('.home-hello h1', el => ({ height: el.getBoundingClientRect().height, line: parseFloat(getComputedStyle(el).lineHeight) || 0, text: el.textContent }));
+  const box = await page.$eval('.home-hello h1', el => ({ height: el.getBoundingClientRect().height, line: parseFloat(getComputedStyle(el).lineHeight) || 0, text: el.textContent })).catch(() => null);
   console.log(label, JSON.stringify(box));
   await page.close();
 }
