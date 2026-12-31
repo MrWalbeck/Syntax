@@ -167,9 +167,9 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
 .app-shell:not(.syntax-desktop){--drawer-x:0px;--drawer-p:0}
 .app-shell.drawer-open:not(.syntax-desktop){--drawer-x:min(82vw,304px);--drawer-p:1}
 .app-shell:not(.syntax-desktop) .app-column{position:relative;z-index:2;background:var(--bg);transform:translateX(var(--drawer-x));transition:transform 260ms cubic-bezier(.22,1,.36,1),border-radius 260ms ease;overflow:hidden}
-.app-shell.drawer-open:not(.syntax-desktop) .app-column{border-radius:22px;box-shadow:-18px 0 40px rgba(0,0,0,.35)}
+.app-shell.drawer-open:not(.syntax-desktop) .app-column,.app-shell.dragging:not(.syntax-desktop) .app-column{border-radius:22px;box-shadow:-18px 0 40px rgba(0,0,0,.35)}
 .app-shell:not(.syntax-desktop) .app-column::after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(0,0,0,.16);opacity:var(--drawer-p);transition:opacity 260ms ease}
-.app-shell:not(.syntax-desktop) .tabbar{transform:translateY(calc(var(--drawer-p) * 14px));opacity:calc(1 - var(--drawer-p));transition:transform 260ms cubic-bezier(.22,1,.36,1),opacity 200ms ease}
+.app-shell:not(.syntax-desktop) .tabbar{transform:translateY(calc(var(--drawer-p) * 14px));opacity:clamp(0,calc(1 - var(--drawer-p) * 3),1);pointer-events:calc(var(--drawer-p) * -1 + 1);transition:transform 260ms cubic-bezier(.22,1,.36,1),opacity 160ms ease}
 .app-shell.dragging:not(.syntax-desktop) .app-column,.app-shell.dragging:not(.syntax-desktop) .app-column::after,.app-shell.dragging:not(.syntax-desktop) .tabbar{transition:none}
 
 /* The tab highlight is a glassy bubble: it follows a scrubbed finger, grows a

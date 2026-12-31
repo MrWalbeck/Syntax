@@ -64,8 +64,8 @@ for (const [label, width, height, size] of [['phone-360', 360, 800, 'm'], ['phon
     await page.touchscreen.touchEnd();
     await new Promise(r => setTimeout(r, 600));
     await page.screenshot({ path: join(out, 'phone-drawer-open.png') });
-    await page.keyboard.press('Escape');
-    await new Promise(r => setTimeout(r, 400));
+    await page.mouse.click(180, 300);
+    await new Promise(r => setTimeout(r, 700));
     // Slide a thumb across the tab bar and stop on the third tab.
     const bar = await page.$eval('.tabbar', el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + r.height / 2, w: r.width }; });
     await page.touchscreen.touchStart(bar.x + bar.w * 0.1, bar.y);
