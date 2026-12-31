@@ -62,6 +62,13 @@ for (const [label, size] of [['phone-360', 'm'], ['phone-360-large-text', 'l']])
   await page.close();
 }
 
+// The collapsed (icons only) bar, which appears once the page is scrolled.
+const compact = await open('compact');
+await compact.$eval('#main', el => el.scrollTo({ top: 320 }));
+await new Promise(r => setTimeout(r, 700));
+await compact.screenshot({ path: join(out, 'phone-tab-compact.png'), clip: { x: 0, y: 690, width: 360, height: 110 } });
+await compact.close();
+
 // Drawer: pull it out with a finger, stop half way, let go.
 const page = await open('phone-360');
 await page.touchscreen.touchStart(4, 420);
