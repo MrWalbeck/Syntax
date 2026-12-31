@@ -93,7 +93,7 @@ a { color: var(--accent); }
 .btn:disabled { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); filter: none; pointer-events: none; }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-.btn-ghost { background: transparent; color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--accent-text); }
 .btn-block { width: 100%; }
 @media (hover: hover) {
   .btn-primary:hover { filter: brightness(1.06); }

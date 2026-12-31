@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.11
+
+- Home's quick actions are the card of six tiles again: 1.5.10 shipped them as plain links because a stylesheet edit dropped their styling.
+- The press feedback and the screen fade are back for the same reason, and the update notice's two actions line up on one line again.
+- Ghost buttons ("Practice now", "Add a custom card") now meet the 4.5:1 contrast line in the dark theme.
+- The A-to-Z glossary letters, the Week/Month switch and the settings switches are easier to hit: every one is at least 44px in both directions.
+- Version 1.5.11 (build 18). No saved-data changes; lessons, progress, notes, settings and your streak carry over.
+
 ## 1.5.10
 
 - Your streak no longer breaks after a day you actually studied. A study screen records its day the moment it opens and saves your time every 20 seconds and whenever the app goes to the background, so closing the app from inside a lesson no longer loses the day. Minutes are counted on the day you spend them, even across midnight.
