@@ -1,0 +1,25 @@
+# Temporary: runs the project's checks on this work branch. Deleted with the branch.
+name: Branch check
+on:
+  push:
+    branches:
+      - 'streak-1.5.10'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test -- --maxWorkers=1
+      - run: npm run validate:content
+      - run: npm run build
