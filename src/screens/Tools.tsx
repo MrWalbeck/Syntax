@@ -9,6 +9,7 @@ import type { TreeNode } from '../content/types';
 import { parseSentence, type Parsed } from '../lib/parser';
 import { isPreterminal, parseBracket, sentenceOf, toBracket } from '../lib/tree';
 import { answerFeedback, shareImage, shareText } from '../lib/native';
+import { useStudySession } from '../lib/use-study-session';
 import { activity, useData } from '../store/data';
 const exampleList=['The boy reads a book.','She is reading a novel.','She gave him a book.','The cat sat on the mat.','Will they come tomorrow?','The dog barked and the cat ran.','She left because she was tired.'];
 async function svgPng(id:string){
@@ -21,6 +22,7 @@ async function svgPng(id:string){
 function Parser({analysis=false}:{analysis?:boolean}){
  const [sentence,setSentence]=useState(''),[parsed,setParsed]=useState<Parsed|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''), [view,setView]=useState<'Tree'|'Brackets'>('Tree'),[examples,showExamples]=useState<'Try an example'|'History'|'Favorites'|null>(null),[sequence,bump]=useState(0);
  const d=useData(s=>s.data),change=useData(s=>s.change);const preview=parsed?sentenceOf(parsed.tree):'';
+ useStudySession(!!parsed);
  function run(input:string){setNotice('');try{const value=parseSentence(input);setParsed(value);setError('');bump(s=>s+1);const key=input.trim();change(d=>{const v=activity(d,0,0);return {...v,history:[key,...d.history.filter(t=>t!==key)].slice(0,80)};});}catch(e){setParsed(null);setError((e as Error).message);}}
  function picked(input:string){setSentence(input);showExamples(null);run(input);}
  const recent=d.history[0]??preview, favored=d.favorites.includes(recent);
@@ -44,6 +46,7 @@ function partsFor(root:TreeNode){let offset=0;const expected:Part[]=[];function 
 function BuildExercise({root,sentence,id,index,total,next}:{root:TreeNode;sentence:string;id:string;index:number;total:number;next:()=>void}){
  const {expected,leaves}=useMemo(()=>partsFor(root),[root]);const [parts,setParts]=useState(leaves),[selected,setSelected]=useState<string[]>([]),[label,selectLabel]=useState('NP'),[result,setResult]=useState(''),[wrong,setWrong]=useState<string[]>([]),[invalid,setInvalid]=useState<TreeNode>(),[won,setWon]=useState(false);
  const change=useData(s=>s.change);
+ useStudySession();
  function group(){const picks=parts.map((p,i)=>selected.includes(p.id)?i:-1).filter(i=>i>=0);if(!picks.length){setResult('Select the words or groups to label.');return;}
  const first=picks[0],last=picks[picks.length-1];if(last-first+1!==picks.length){setResult('Choose adjacent words or groups.');return;}
  const children=parts.slice(first,last+1),a=children[0],b=children[children.length-1];if(phraseLabels.has(label)?children.some(p=>!p.node.children):children.length!==1||children[0].node.children){setResult(phraseLabels.has(label)?'Give each selected word a word-class label first.':'A word-class label goes on exactly one unlabelled word.');return;}

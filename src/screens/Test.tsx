@@ -9,6 +9,7 @@ import type { Question } from '../content/types';
 import { gradeFor, pickQuestions, summarise, type QuizSpec } from '../lib/quiz';
 import { activity, makeId, record, useData } from '../store/data';
 import { score } from '../lib/study';
+import { useStudySession } from '../lib/use-study-session';
 
 const counts = [20, 30, 40] as const;
 const minutesFor = (count: number) => Math.max(10, Math.round(count * 0.75));
@@ -51,6 +52,8 @@ export function TestRun({ spec }: { spec: QuizSpec }) {
  const [draft, setDraft] = useState('');
  const [seconds, setSeconds] = useState(0);
  const [done, setDone] = useState(false);
+ // The whole test counts as study, including a run he leaves before the timer ends.
+ useStudySession(!done);
  const [inspect, showInspect] = useState(false);
  const limit = minutesFor(spec.count) * 60;
  const started = useRef(Date.now());
@@ -68,7 +71,7 @@ export function TestRun({ spec }: { spec: QuizSpec }) {
   const marked = questions.map((question, at) => ({ question, correct: live.current[at]?.correct ?? false }));
   const summary = summarise(marked);
   change(d => {
-   let v = activity(d, elapsed, 0);
+   let v = activity(d, 0, 0);
    for (const m of marked) v = record(v, m.question.id, m.question.topic, m.correct, m.question.difficulty);
    const tests = [...(d.progress.tests ?? []), { id: makeId(), when: Date.now(), score: summary.right, total: summary.total, seconds: elapsed, topics: summary.topics.map(t => t.topic) }].slice(-20);
    return { ...v, progress: { ...v.progress, tests } };

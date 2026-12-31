@@ -1,14 +1,17 @@
-// The Home greeting prints the learner's name beside the streak chip. A long
-// name steps its font size down so it stays clear of the chip; short names keep
-// the full size. The name itself is never shortened.
-export const GREETING_SIZES = [32, 29, 26, 23, 21, 19, 17] as const;
+// The Home greeting prints the learner's name beside the streak chip. The name
+// is measured, not guessed from its length: it steps down until it fits on one
+// line, and only wraps when even the smallest size is too wide for the screen.
+export const GREETING_MAX = 32;
+export const GREETING_MIN = 15;
 
-export function greetingNameSize(name: string): number {
- const length = name.trim().length;
- if (length <= 11) return 32;
- if (length <= 14) return 29;
- if (length <= 16) return 26;
- if (length <= 19) return 21;
- if (length <= 25) return 19;
- return 17;
+export function fitGreetingSize(fits: (size: number) => boolean, max = GREETING_MAX, min = GREETING_MIN): number {
+  if (fits(max)) return max;
+  let low = min;
+  let high = max;
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2);
+    if (fits(mid)) low = mid;
+    else high = mid - 1;
+  }
+  return low;
 }

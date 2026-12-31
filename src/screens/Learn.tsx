@@ -9,6 +9,7 @@ import lessonVideos from '../content/lesson-videos.json';
 import { treeById } from '../content/examples';
 import type { Lesson } from '../content/types';
 import { parseBracket } from '../lib/tree';
+import { useStudySession } from '../lib/use-study-session';
 import { activity, record, useData } from '../store/data';
 const units = [1,2,3,4] as const;
 type Scene={tag:string;caption:string;seconds:number;sentence?:string;tree?:string;cue?:string};
@@ -29,8 +30,7 @@ function LessonVideo({clip}:{clip:Clip}){const [open,setOpen]=useState(false),[f
  <details className="tutorial-transcript" open={failed||undefined}><summary>Read the English transcript</summary><ol>{clip.scenes.map((scene,index)=><li key={scene.tag}><strong>{scene.tag.replace(/^\d+\s*·\s*/,'')}</strong>{index===0&&<p className="caption">Example: {scene.sentence??(scene.tree?treeById(scene.tree)?.sentence:undefined)}</p>}<p>{scene.caption}</p>{scene.cue&&<p className="lesson-video-cue">{scene.cue}</p>}</li>)}</ol></details></div>}
  </details>;}
 function LessonView({lesson,index}:{lesson:Lesson;index:number}){const d=useData(s=>s.data), change=useData(s=>s.change), [pane,pick]=useState<(typeof panes)[number]>('Concept'),[pos,setPos]=useState(Math.min(d.progress.positions[lesson.id]??0,lesson.sections.length-1)), [selection,select]=useState<Record<number,number>>({}), [size,showSize]=useState(false);
- const examples=useMemo(()=>lesson.treeIds.flatMap(id=>{const item=treeById(id);return item?[{...item,tree:parseBracket(item.bracket)}]:[];}),[lesson]);const mount=useRef(Date.now());
- useEffect(()=>{const clock=mount.current; return()=>{const seconds=Math.min(3600,Math.floor((Date.now()-clock)/1000));if(seconds>=2)useData.getState().change(d=>activity(d,seconds));};},[]);
+ const examples=useMemo(()=>lesson.treeIds.flatMap(id=>{const item=treeById(id);return item?[{...item,tree:parseBracket(item.bracket)}]:[];}),[lesson]);useStudySession();
  useEffect(()=>{useData.getState().change(d=>({...d,progress:{...d.progress,lastLesson:lesson.id}}));},[lesson.id]);
  const clip=clipsByLesson.get(lesson.id), section=lesson.sections[pos], marked=d.bookmarks.includes(lesson.id), done=d.progress.completed.includes(lesson.id);
  const changeSection=(target:number)=>{setPos(target);change(d=>({...d,progress:{...d.progress,positions:{...d.progress.positions,[lesson.id]:target}}}));document.getElementById('main')?.scrollTo(0,0);};

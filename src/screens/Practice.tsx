@@ -9,6 +9,7 @@ import { answerFeedback } from '../lib/native';
 import { gradeXp, localDay, schedule, score, type Rating } from '../lib/study';
 import { activity, makeId, record, useData, type CardData } from '../store/data';
 import { availableQuestions, pickQuestions, type QuizSpec } from '../lib/quiz';
+import { useStudySession } from '../lib/use-study-session';
 import { TestRun, TestSetup } from './Test';
 const modes = {daily:'Daily challenge',quick:'Quick quiz',topic:'Topic quiz',custom:'Custom quiz',test:'Test',timed:'Timed challenge',exam:'Exam mode',mistakes:'Mistakes review',weak:'Practice weak topics'} as const;
 type Mode=keyof typeof modes;
@@ -50,11 +51,12 @@ function Quiz({mode,topic,retry,spec}:{mode:Mode;topic:string;retry:()=>void;spe
  const [questions]=useState(()=>questionSet(mode,topic,spec)),[index,setIndex]=useState(0),[results,setResults]=useState<Result[]>([]),[submitted,setSubmitted]=useState(false),[done,setDone]=useState(false),[seconds,setSeconds]=useState(0),[inspect,showInspect]=useState(false);
  const [idx,pick]=useState(-1),[text,setText]=useState(''),[sequence,setSequence]=useState<number[]>([]),[pairs,setPairs]=useState<Record<number,string>>({});
  const start=useRef(Date.now()),complete=useRef(false),guard=useRef(false), live=useRef(results);live.current=results;
+ useStudySession(!done);
  const change=useData(s=>s.change),name=useData(s=>s.data.profile.name);
  const q=questions[index], order=useMemo(()=>random((q?.options??[]).map((_,j)=>j)),[q]), pairOpts=useMemo(()=>random((q?.pairs??[]).map((_,j)=>j)).map(j=>q.pairs![j][1]),[q]);
  const end=()=>{if(complete.current)return;complete.current=true;const elapsed=Math.round((Date.now()-start.current)/1000);setSeconds(elapsed);let revised=live.current;
  if(mode==='timed'&&revised.length<questions.length){const unanswered=questions.slice(revised.length).map(q=>({q,correct:false,picked:'Not answered',full:false})); revised=[...revised,...unanswered];setResults(revised);}
- change(d=>{const day=localDay(), bonus=mode==='daily'&&!d.progress.daily.includes(day)?30:0;let v=activity(d,elapsed,bonus);if(mode==='exam')for(const r of revised.filter(x=>x.full))v=record(v,r.q.id,r.q.topic,r.correct,r.q.difficulty);if(bonus)v={...v,progress:{...v.progress,daily:[...v.progress.daily,day]}};return v;});setDone(true);};
+ change(d=>{const day=localDay(), bonus=mode==='daily'&&!d.progress.daily.includes(day)?30:0;let v=activity(d,0,bonus);if(mode==='exam')for(const r of revised.filter(x=>x.full))v=record(v,r.q.id,r.q.topic,r.correct,r.q.difficulty);if(bonus)v={...v,progress:{...v.progress,daily:[...v.progress.daily,day]}};return v;});setDone(true);};
  const endRef=useRef(end);endRef.current=end;
  useEffect(()=>{if(done||!questions.length)return;const timer=setInterval(()=>{const t=Math.floor((Date.now()-start.current)/1000);setSeconds(t);if(mode==='timed'&&t>=60)endRef.current();},250);return ()=>clearInterval(timer);},[done,mode,questions.length]);
  function submit(){if(guard.current||complete.current)return;guard.current=true;
@@ -78,6 +80,7 @@ function Quiz({mode,topic,retry,spec}:{mode:Mode;topic:string;retry:()=>void;spe
 const decks=['Terms','Labels','Rules','Examples','Bookmarks','My cards'] as const;
 type Deck=typeof decks[number];
 function Flashcards(){const [deck,setDeck]=useState<Deck>('Terms'),[flipped,flip]=useState(false),[create,showCreate]=useState(false), [front,setFront]=useState(''),[back,setBack]=useState('');const data=useData(s=>s.data),change=useData(s=>s.change);
+ useStudySession();
  const cards:CardData[]=deck==='Bookmarks'?bookmarkedCards(data.bookmarks):deck==='My cards'?data.custom:builtInDecks[deck];
  const due=cards.filter(c=>(data.reviews[c.id]?.due??0)<=Date.now()), card=due[0], ratings:Rating[]=['Again','Hard','Good','Easy'];
  function add(){if(!front.trim()||!back.trim())return;change(d=>({...d,custom:[...d.custom,{id:`custom-${makeId()}`,front:front.trim(),back:back.trim()}]}));setFront('');setBack('');setDeck('My cards');showCreate(false);}

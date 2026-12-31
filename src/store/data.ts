@@ -105,6 +105,6 @@ export function initialize(){return boot??=(async()=>{let initial=fresh(), saved
  document.addEventListener('visibilitychange',()=>{if(document.hidden)void flush();}); window.addEventListener('pagehide',()=>void flush());
  if(Capacitor.isNativePlatform()){void App.addListener('pause',()=>void flush());void App.addListener('appStateChange',({isActive})=>{if(!isActive)void flush();});}
  })();}
-export function activity(d:Data, seconds=0, xp=0):Data {const today=localDay(), p=d.progress; const days=p.days.includes(today)?p.days:[...p.days,today]; return {...d,progress:{...p,xp:p.xp+xp,days,streakBest:Math.max(p.streakBest,bestStreak(days)),seconds:seconds?{...p.seconds,[today]:(p.seconds[today]??0)+seconds}:p.seconds}};}
+export function activity(d:Data, seconds=0, xp=0, day=localDay()):Data {const today=day, p=d.progress; const days=p.days.includes(today)?p.days:[...p.days,today]; return {...d,progress:{...p,xp:p.xp+xp,days,streakBest:Math.max(p.streakBest,bestStreak(days)),seconds:seconds?{...p.seconds,[today]:(p.seconds[today]??0)+seconds}:p.seconds}};}
 export function record(d:Data,id:string,topic:string,correct:boolean,difficulty:1|2|3, now=Date.now()):Data { const changed=activity(d,0,gradeXp(correct,difficulty)); return {...changed,answers:[...d.answers,{id,topic,correct,when:now}].slice(-20000)}; }
 export const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);

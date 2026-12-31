@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { GitBranch } from 'lucide-react';
 import { Button, Dialog, Header } from '../components/ui';
 import { addChild, branchSize, canAddChild, layout, MAX_LABEL, MAX_TITLE, parentsOf, removeBranch, STARTER_PARENTS } from '../lib/blank-tree';
+import { useStudySession } from '../lib/use-study-session';
 import { useData } from '../store/data';
 
 // A heading plus empty circles: the student writes every label and decides the
@@ -15,6 +16,8 @@ export default function BlankTreeScreen() {
   const [confirming, setConfirming] = useState<'remove' | 'replace' | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
   const canvas = useRef<HTMLDivElement>(null);
+  // A tree that exists means he is building one: that is study time.
+  useStudySession(!!tree);
   const title = draft ?? tree?.title ?? '';
   const parents = tree ? parentsOf(tree) : STARTER_PARENTS;
   const { width, height, nodes } = layout(parents);

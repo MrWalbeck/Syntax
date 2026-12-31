@@ -76,6 +76,9 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  },[navigate]);
  const [menuOpen,setMenuOpen]=useState(false);
  const [compact,setCompact]=useState(false);
+ const tabbar=useRef<HTMLElement>(null);
+ const [scrub,setScrub]=useState<number|null>(null);
+ const activeTab=Math.max(0,tabs.findIndex(([path])=>path==='/'?location.pathname==='/':location.pathname===path||location.pathname.startsWith(`${path}/`)));
  const [collapsed,setCollapsed]=useState(()=>{try{return localStorage.getItem(sidebarKey)==='collapsed';}catch{return false;}});
  // Remember what had focus so closing the drawer puts it back there.
  const openDrawer=()=>{const active=document.activeElement;menuReturn.current=active instanceof HTMLElement?active:null;setMenuOpen(true);};
@@ -92,11 +95,52 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   window.addEventListener('scroll',onScroll,{passive:true});
   return()=>{scroller.removeEventListener('scroll',onScroll);window.removeEventListener('scroll',onScroll);};
  },[windowsDesktop]);
- // A sideways swipe in from the left edge opens the drawer, the way a phone app does.
+ // A thumb slid across the tab bar carries the highlight with it, and the tab it
+ // is released over opens: the bar behaves like one control, not five buttons.
  useEffect(()=>{
-  if(windowsDesktop||menuOpen)return;
-  const edge=24,slop=8,trigger=56;
-  let startX=0,startY=0,phase:'idle'|'watch'|'drag'='idle';
+  const bar=tabbar.current;
+  if(!bar||windowsDesktop)return;
+  const indexAt=(x:number)=>{const rect=bar.getBoundingClientRect(),step=(rect.width-12)/tabs.length;return Math.max(0,Math.min(tabs.length-1,Math.floor((x-rect.left-6)/step)));};
+  let tracking=false,index=-1;
+  const onStart=(event:TouchEvent)=>{
+   if(event.touches.length!==1)return;
+   const touch=event.touches[0],rect=bar.getBoundingClientRect();
+   if(touch.clientY<rect.top-8||touch.clientY>rect.bottom+8)return;
+   tracking=true;index=indexAt(touch.clientX);setScrub(index);
+  };
+  const onMove=(event:TouchEvent)=>{
+   if(!tracking)return;
+   const touch=event.touches[0];if(!touch)return;
+   const next=indexAt(touch.clientX);
+   if(next!==index){
+    index=next;setScrub(next);
+    // A light tick per tab under the finger, the way a native tab bar feels.
+    if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});
+   }
+  };
+  const onEnd=(event:TouchEvent)=>{
+   if(!tracking)return;
+   tracking=false;
+   const target=index;
+   setScrub(null);
+   // The tab is chosen here, so the delayed click on the link must not fire twice.
+   if(event.cancelable)event.preventDefault();
+   if(target>=0)navigate(tabs[target][0]);
+  };
+  bar.addEventListener('touchstart',onStart,{passive:true});
+  bar.addEventListener('touchmove',onMove,{passive:true});
+  bar.addEventListener('touchend',onEnd);
+  bar.addEventListener('touchcancel',onEnd);
+  return()=>{bar.removeEventListener('touchstart',onStart);bar.removeEventListener('touchmove',onMove);bar.removeEventListener('touchend',onEnd);bar.removeEventListener('touchcancel',onEnd);};
+ },[navigate,windowsDesktop,location.pathname]);
+
+ // The drawer follows the finger: a drag from the left edge pulls it out, a drag
+ // back over it pushes it in, and it settles open or closed from where it is let go.
+ useEffect(()=>{
+  if(windowsDesktop)return;
+  const edge=24,slop=8,scrim=document.querySelector<HTMLElement>('.drawer-scrim');
+  let phase:'idle'|'watch'|'drag'='idle',startX=0,startY=0,lastX=0,lastTime=0,speed=0,x=0;
+  const width=()=>drawer.current?.offsetWidth||Math.min(window.innerWidth*.82,304);
   const blocked=(target:EventTarget|null)=>{
    if(!(target instanceof Element)||document.querySelector('dialog[open]'))return true;
    // Leave a horizontal scroller (glossary letters, blank tree) its own gesture.
@@ -106,11 +150,31 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
    }
    return false;
   };
+  // Paint straight to the element: a React state update per touch move would stutter.
+  const paint=(next:number)=>{
+   const panel=drawer.current;if(!panel)return;
+   x=next;
+   panel.style.transition='none';
+   panel.style.transform=`translateX(${next}px)`;
+   if(scrim){scrim.style.transition='none';scrim.style.opacity=String(Math.max(0,Math.min(1,1+next/width())));}
+  };
+  const settle=(open:boolean)=>{
+   const panel=drawer.current;
+   if(panel)panel.style.transition='';
+   if(scrim)scrim.style.transition='';
+   // Let the transition apply to the change from the released position.
+   window.requestAnimationFrame(()=>{if(panel)panel.style.transform='';if(scrim)scrim.style.opacity='';});
+   if(open){
+    if(!menuOpen&&Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});
+    openDrawer();
+   }else if(menuOpen)closeMenu();
+  };
   const onStart=(event:TouchEvent)=>{
    if(event.touches.length!==1)return;
    const touch=event.touches[0];
-   if(touch.clientX>edge||blocked(event.target))return;
-   startX=touch.clientX;startY=touch.clientY;phase='watch';
+   if(!menuOpen&&(touch.clientX>edge||blocked(event.target)))return;
+   if(menuOpen&&blocked(event.target))return;
+   startX=touch.clientX;startY=touch.clientY;lastX=touch.clientX;lastTime=performance.now();speed=0;phase='watch';
   };
   const onMove=(event:TouchEvent)=>{
    if(phase==='idle')return;
@@ -118,23 +182,27 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
    const dx=touch.clientX-startX,dy=touch.clientY-startY;
    if(phase==='watch'){
     if(Math.abs(dx)<slop&&Math.abs(dy)<slop)return;
-    // Only a sideways drag from the edge counts. Up or down is a scroll, not the drawer.
-    if(dx<=0||Math.abs(dy)>Math.abs(dx)){phase='idle';return;}
+    // Only a sideways drag counts: up or down is a scroll, not the drawer.
+    if(Math.abs(dy)>Math.abs(dx)||(menuOpen?dx>0:dx<0)){phase='idle';return;}
     phase='drag';
    }
    if(event.cancelable)event.preventDefault();
-   if(dx<trigger)return;
-   phase='idle';
-   openDrawer();
-   if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});
+   const now=performance.now(),span=now-lastTime;
+   if(span>0){speed=(touch.clientX-lastX)/span;lastX=touch.clientX;lastTime=now;}
+   paint(Math.max(-width(),Math.min(0,(menuOpen?0:-width())+dx)));
   };
-  const onEnd=()=>{phase='idle';};
+  const onEnd=()=>{
+   if(phase!=='drag'){phase='idle';return;}
+   phase='idle';
+   const open=x>-width()*.5||speed>.35;
+   settle(open);
+  };
   window.addEventListener('touchstart',onStart,{passive:true});
   window.addEventListener('touchmove',onMove,{passive:false});
   window.addEventListener('touchend',onEnd);
   window.addEventListener('touchcancel',onEnd);
   return()=>{window.removeEventListener('touchstart',onStart);window.removeEventListener('touchmove',onMove);window.removeEventListener('touchend',onEnd);window.removeEventListener('touchcancel',onEnd);};
- },[menuOpen]);
+ },[menuOpen,windowsDesktop]);
  useEffect(()=>{setMenuOpen(false);},[location.pathname]);
  useEffect(()=>{
   const panel=drawer.current;
@@ -170,7 +238,7 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
    <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
    </Routes></Suspense></main>
   </div>
-  {!windowsDesktop&&<nav className={`tabbar${compact?' compact':''}`} aria-label="Main sections">{tabs.map(([path,Icon,label])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>`tabbar-item ${isActive?'active':''}`}><span className="tabbar-pill" aria-hidden="true"/><Icon size={22}/><span className="tabbar-label">{label}</span></NavLink>)}</nav>}
+  {!windowsDesktop&&<nav ref={tabbar} className={`tabbar${compact?' compact':''}`} aria-label="Main sections"><span className="tabbar-glide" aria-hidden="true" style={{transform:`translateX(${(scrub??activeTab)*100}%)`}}/>{tabs.map(([path,Icon,label])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>`tabbar-item ${isActive?'active':''}`}><Icon size={22}/><span className="tabbar-label">{label}</span></NavLink>)}</nav>}
  </div>;
 }
 export function Root(){const {ready,firstRun,settings,setup}=useData(s=>({ready:s.ready,firstRun:s.firstRun,settings:s.data.settings,setup:s.data.profile.setup}));const [elapsed,setElapsed]=useState(0),[loaded,setLoaded]=useState(false),[loadError,setLoadError]=useState(false);const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);
