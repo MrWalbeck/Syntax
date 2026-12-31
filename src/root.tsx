@@ -10,6 +10,7 @@ import { Bar, Button, Go, Ring, Seg } from './components/ui';
 import { flush, initialize, useData, type Theme } from './store/data';
 import { developer, supportUrl } from './content/about';
 import { syncAppearance, syncWidgets } from './lib/widget-sync';
+import { tabIndexAt } from './lib/tabs';
 import { dismissFullscreenVideo } from './lib/video-back';
 import { LESSONS } from './content/lessons';
 import { useDesktopLayout, windowsDesktop } from './lib/desktop';
@@ -100,7 +101,7 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  useEffect(()=>{
   const bar=tabbar.current;
   if(!bar||windowsDesktop)return;
-  const indexAt=(x:number)=>{const rect=bar.getBoundingClientRect(),step=(rect.width-12)/tabs.length;return Math.max(0,Math.min(tabs.length-1,Math.floor((x-rect.left-6)/step)));};
+  const indexAt=(x:number)=>{const rect=bar.getBoundingClientRect();return tabIndexAt(x,rect.left,rect.width,tabs.length);};
   let tracking=false,index=-1;
   const onStart=(event:TouchEvent)=>{
    if(event.touches.length!==1)return;
