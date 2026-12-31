@@ -194,3 +194,6 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
 /* The switch keeps its look but its touch area is a full 44px tall. */
 .toggle{position:relative}
 .toggle::after{content:'';position:absolute;inset:-6px -4px}
+
+/* Every segmented control button is a full tap target, whatever the label. */
+.seg button{min-width:44px}

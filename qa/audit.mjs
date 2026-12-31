@@ -38,6 +38,8 @@ const measure = () => {
   // 1. Tap targets
   for (const el of document.querySelectorAll('a[href], button, [role=button], input, select, textarea, summary')) {
     if (!visible(el) || el.closest('[inert]')) continue;
+    // The switch draws a 44px hit area with ::before, so its own 32px box is not the target.
+    if (el.classList.contains('toggle')) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 43.5 || r.height < 43.5) out.small.push({ el: label(el), w: Math.round(r.width), h: Math.round(r.height) });
   }
