@@ -1,0 +1,39 @@
+# Temporary: builds main and this branch, then renders the Home screen at phone
+# sizes so the change can be seen, not described. Deleted with the branch.
+name: Phone shots
+on:
+  push:
+    branches:
+      - 'streak-1.5.10'
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: before
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: after
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cd before && npm ci && npm run build
+      - run: cd after && npm ci && npm run build
+      - run: npm install --no-save puppeteer@23.11.1
+        working-directory: after
+      - name: Render before and after
+        run: |
+          node after/scripts/shots.mjs after/dist shots/before
+          node after/scripts/shots.mjs before/dist shots/after
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phone-shots
+          path: shots/**
+          retention-days: 7
