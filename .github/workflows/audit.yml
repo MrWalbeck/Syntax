@@ -1,0 +1,31 @@
+# Temporary: runs the design audit on this branch. Deleted with the branch.
+name: Design audit
+on:
+  push:
+    branches:
+      - 'audit-1.5.11'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save puppeteer@23.11.1
+      - name: Audit every screen
+        run: node qa/audit.mjs dist audit-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit
+          path: audit-out/**
+          retention-days: 7
