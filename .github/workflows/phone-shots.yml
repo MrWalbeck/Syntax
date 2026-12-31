@@ -30,8 +30,8 @@ jobs:
         working-directory: after
       - name: Render before and after
         run: |
-          node after/scripts/shots.mjs after/dist shots/before
-          node after/scripts/shots.mjs before/dist shots/after
+          node after/scripts/shots.mjs before/dist shots/before
+          node after/scripts/shots.mjs after/dist shots/after
       - uses: actions/upload-artifact@v4
         with:
           name: phone-shots
