@@ -107,7 +107,7 @@ describe('createSession', () => {
 
   it('never commits an empty checkpoint', () => {
     const commit = vi.fn();
-    let time = at(31, 10, 0);
+    const time = at(31, 10, 0);
     const session = createSession({ commit, now: () => time });
     session.start();
     session.checkpoint();

@@ -132,7 +132,7 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   bar.addEventListener('touchend',onEnd);
   bar.addEventListener('touchcancel',onEnd);
   return()=>{bar.removeEventListener('touchstart',onStart);bar.removeEventListener('touchmove',onMove);bar.removeEventListener('touchend',onEnd);bar.removeEventListener('touchcancel',onEnd);};
- },[navigate,windowsDesktop,location.pathname]);
+ },[navigate,location.pathname]);
 
  // The drawer follows the finger: a drag from the left edge pulls it out, a drag
  // back over it pushes it in, and it settles open or closed from where it is let go.
@@ -202,7 +202,7 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   window.addEventListener('touchend',onEnd);
   window.addEventListener('touchcancel',onEnd);
   return()=>{window.removeEventListener('touchstart',onStart);window.removeEventListener('touchmove',onMove);window.removeEventListener('touchend',onEnd);window.removeEventListener('touchcancel',onEnd);};
- },[menuOpen,windowsDesktop]);
+ },[menuOpen]);
  useEffect(()=>{setMenuOpen(false);},[location.pathname]);
  useEffect(()=>{
   const panel=drawer.current;
