@@ -41,7 +41,10 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  const layout=useDesktopLayout();
  const [exit,setExit]=useState(false), problem=useData(s=>s.problem), [notice,setNotice]=useState(true);
  useEffect(()=>{content.current?.scrollTo({top:0,behavior:'instant'});},[location.pathname,location.search]);
- useEffect(()=>{if(firstRoute.current){firstRoute.current=false;return;}content.current?.focus({preventScroll:true});},[location.pathname]);
+ useEffect(()=>{if(firstRoute.current){firstRoute.current=false;return;}
+ // Move focus to the new screen, unless the screen already focused something inside it.
+ const frame=window.requestAnimationFrame(()=>{const active=document.activeElement;if(active&&active!==document.body&&content.current?.contains(active))return;content.current?.focus({preventScroll:true});});
+ return()=>window.cancelAnimationFrame(frame);},[location.pathname]);
  useEffect(()=>{if(!Capacitor.isNativePlatform())return;const sub=App.addListener('backButton',()=>{if(dismissFullscreenVideo())return;if(document.querySelector('.drawer.open')){setMenuOpen(false);return;}const dialog=document.querySelector<HTMLDialogElement>('dialog[open]:not(.offline-video)');if(dialog){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return;}
   if(location.pathname!=='/'){if(window.history.state?.idx>0)navigate(-1);else navigate('/',{replace:true});return;}
   if(Date.now()-lastBack.current<1900){void flush().finally(()=>App.exitApp());return;}lastBack.current=Date.now();setExit(true);setTimeout(()=>setExit(false),1900);
