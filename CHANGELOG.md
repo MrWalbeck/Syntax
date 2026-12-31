@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.9
+
+- Screen readers and keyboards get the app properly: the closed side menu can no longer be tabbed into, its items are hidden from assistive tech while it is shut, focus moves to the new screen when you change section, and every tab keeps its spoken name while the bar is shrunk to icons.
+- Locked lessons and achievements no longer fade the whole row: they use muted colours that still clear the 4.5:1 contrast line, in both themes.
+- Pinch to zoom works again on Android and Windows.
+- The welcome tour and the setup form are proper page landmarks, and the step counter is announced.
+- The loading screen holds for a shorter moment before the app appears.
+- Version 1.5.9 (build 16). No saved-data changes; lessons, progress, notes and settings carry over.
+
 ## 1.5.8
 
 - Phones get a floating tab bar: Home, Learn, Practice, Progress and Profile one tap away, with the current section marked in the accent colour. It shrinks to icons while you scroll and gives the space back. The side menu is still there, from the top-left button or a swipe in from the left edge.

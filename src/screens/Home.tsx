@@ -22,7 +22,7 @@ function UpdateNotice(){const returning=useData(s=>!s.firstRun);const [show,setS
  },[returning]);
  const dismiss=()=>{try{localStorage.setItem(updateNoticeKey,appVersion);}catch{/* A repeated note is harmless. */}setShow(false);};
  if(!show)return null;
- return <section className="card update-notice"><h2>Updated to Syntax {appVersion}</h2><p className="caption">Your lessons, progress, notes and settings carried over. This update adds a floating tab bar on phones, a Test mode and a Custom quiz, 27 new achievements, and clearer text colours in both themes.</p><div className="split"><Link to="/profile/news" onClick={dismiss}>See what's new</Link><Button kind="ghost" onClick={dismiss}>Dismiss</Button></div></section>;
+ return <section className="card update-notice"><h2>Updated to Syntax {appVersion}</h2><p className="caption">Your lessons, progress, notes and settings carried over. This update is about access: the closed side menu no longer takes keyboard focus, screen readers hear every tab, locked lessons meet the contrast line, and pinch zoom works.</p><div className="split"><Link to="/profile/news" onClick={dismiss}>See what's new</Link><Button kind="ghost" onClick={dismiss}>Dismiss</Button></div></section>;
 }
 function GreetingName({name}:{name:string}){
  return <h1 style={{fontSize:`calc(${greetingNameSize(name)}px * var(--font-scale))`}}>{name}</h1>;

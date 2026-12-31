@@ -22,14 +22,15 @@ const shipped = {
     blankTree: { title: 'The small black cat followed me.', labels: ['NP', 'Det', 'N', '', '', '', ''], parents: [-1, 0, 0, 1, 1, 2, 2] },
   },
 };
+type WithTree = ReturnType<typeof decode> & { blankTree?: { title: string; labels: string[]; parents: number[] } };
 const loaded = decode(JSON.stringify(shipped));
-const kept = (loaded as any).blankTree;
+const kept = (loaded as WithTree).blankTree;
 console.log('blank tree kept:', !!kept, kept?.title, kept?.labels.slice(0, 3).join('/'), 'parents:', kept?.parents?.join(','));
 console.log('notes kept:', loaded.notes.length, 'bookmarks:', loaded.bookmarks.length, 'xp:', loaded.progress.xp);
 const again = decode(encode(loaded));
-console.log('round trip stable:', JSON.stringify((again as any).blankTree) === JSON.stringify(kept));
+console.log('round trip stable:', JSON.stringify((again as WithTree).blankTree) === JSON.stringify(kept));
 // A broken blank tree must not take the whole backup down with it.
 const broken = JSON.parse(JSON.stringify(shipped));
 broken.data.blankTree = { title: '', labels: [], parents: [0] };
 const salvaged = decode(JSON.stringify(broken));
-console.log('broken tree dropped, rest kept:', (salvaged as any).blankTree === undefined && salvaged.notes.length === 1);
+console.log('broken tree dropped, rest kept:', (salvaged as WithTree).blankTree === undefined && salvaged.notes.length === 1);

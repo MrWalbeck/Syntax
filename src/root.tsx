@@ -32,15 +32,16 @@ class Boundary extends Component<{children:ReactNode},{failed:boolean}> {
  render(){return this.state.failed?<ErrorPage/>:this.props.children;}
 }
 function ErrorPage(){return <div className="entry intro error-screen"><span className="error-mark"><TriangleAlert size={39} className="accent"/></span><h2>Something went wrong</h2><p className="muted">Restart the app, and if this keeps happening, let us know.</p><Button onClick={()=>{window.location.hash='/';window.location.reload();}}>Restart</Button><a className="linkline" href={supportUrl}>Contact support</a></div>;}
-function Launch({full}:{full:boolean}){const reduce=useData(s=>s.data.settings.motion);const [t,setT]=useState(0);useEffect(()=>{const timer=setInterval(()=>setT(performance.now()-startTime),70);return()=>clearInterval(timer);},[]);const msgs=['Preparing lessons...','Loading practice sets...','Almost ready...'];return <div className={`entry intro ${full?'intro-full':'intro-short'}`} aria-label="Syntax loading">{full?<><div className="intro-trace"><img src={reduce?'./logo-mark.svg':'./syntax-logo-draw.svg'} alt=""/></div><h1>Syntax</h1><p className="muted">Learn. Analyze. Excel.</p></>:<img src="./logo-mark.svg" alt="Syntax"/>}<Bar value={Math.min(97,Math.round(t/(full?25:10)))} label="Loading"/>{full&&<><p className="caption" aria-live="polite">{msgs[Math.min(2,Math.floor(t/800))]}</p><p className="caption credit">Developed by {developer}</p></>}</div>;}
+function Launch({full}:{full:boolean}){const reduce=useData(s=>s.data.settings.motion);const [t,setT]=useState(0);useEffect(()=>{const timer=setInterval(()=>setT(performance.now()-startTime),70);return()=>clearInterval(timer);},[]);const msgs=['Preparing lessons...','Loading practice sets...','Almost ready...'];return <div className={`entry intro ${full?'intro-full':'intro-short'}`} role="status" aria-label="Syntax loading">{full?<><div className="intro-trace"><img src={reduce?'./logo-mark.svg':'./syntax-logo-draw.svg'} alt=""/></div><h1>Syntax</h1><p className="muted">Learn. Analyze. Excel.</p></>:<img src="./logo-mark.svg" alt="Syntax"/>}<Bar value={Math.min(97,Math.round(t/(full?25:10)))} label="Loading"/>{full&&<><p className="caption" aria-live="polite">{msgs[Math.min(2,Math.floor(t/800))]}</p><p className="caption credit">Developed by {developer}</p></>}</div>;}
 function Onboard(){const [step,setStep]=useState(0), [name,setName]=useState(''), [level,setLevel]=useState('Beginner'),[goal,setGoal]=useState(10),[theme,setTheme]=useState<Theme>('dark');const update=useData(s=>s.change), move=useNavigate();
- if(step<3){const [title,desc]=entryCopy[step];return <div className={`entry welcome welcome-step-${step+1}`}><div className="row-between"><span/><Button className="skip-intro" kind="ghost" onClick={()=>setStep(3)}>Skip</Button></div><motion.div key={step} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>{step===0?<div className="welcome-mark"><img src="./logo-mark.svg" alt=""/></div>:step===1?<div className="card visual visual-course" aria-label="Preview of the learning path">{['Parts of speech','Noun phrases','Verb phrases'].map((name,i)=><div key={name} className="row"><span className={`course-num ${i===0?'is-done':''}`}>{i===0?<Check size={15}/>:i+1}</span>{name}</div>)}</div>:<div className="card visual visual-streak" aria-label="Example of a study streak"><div className="row"><Ring size={69} value={65}/><div><strong><Flame size={15}/> 5 day streak</strong><p className="caption">Level 4 · 1,240 XP</p></div></div><Bar value={65}/></div>}<h1>{title}</h1><p className="muted">{desc}</p></motion.div><div><div className="dots" aria-label={`Step ${step+1} of 3`}>{entryCopy.map((x,i)=><i className={i===step?'current':''} key={x[0]}/>)}</div><Button className="btn-block" onClick={()=>setStep(step+1)}>{step===2?'Get started':'Next'}</Button></div></div>;}
- return <form className="entry setup" onSubmit={e=>{e.preventDefault();if(!name.trim())return;update(d=>({...d,profile:{...d.profile,name:name.trim(),level,goal,setup:true},settings:{...d.settings,theme}}));move('/',{replace:true});}}><h1>Let's set you up</h1><p className="muted">You can change all of this later in Settings.</p><label className="label-block mt-4">What should we call you?<input className="input" required maxLength={48} placeholder="Your name" value={name} onChange={e=>setName(e.target.value)}/></label><strong>Your level</strong><Seg label="Level" value={level} values={['Beginner','Intermediate','Advanced']} set={setLevel}/><strong>Daily goal</strong><Seg label="Daily goal" value={goal} values={[5,10,20]} labels={['5 min','10 min','20 min']} set={setGoal}/><strong>Theme</strong><Seg label="Theme" value={theme} values={['system','light','dark']} labels={['System','Light','Dark']} set={v=>{setTheme(v);document.documentElement.dataset.theme=v==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;}}/><Button className="btn-block mt-4 setup-continue" type="submit">Continue</Button></form>;
+ if(step<3){const [title,desc]=entryCopy[step];return <main className={`entry welcome welcome-step-${step+1}`}><div className="row-between"><span/><Button className="skip-intro" kind="ghost" onClick={()=>setStep(3)}>Skip</Button></div><motion.div key={step} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>{step===0?<div className="welcome-mark"><img src="./logo-mark.svg" alt=""/></div>:step===1?<div className="card visual visual-course" aria-label="Preview of the learning path">{['Parts of speech','Noun phrases','Verb phrases'].map((name,i)=><div key={name} className="row"><span className={`course-num ${i===0?'is-done':''}`}>{i===0?<Check size={15}/>:i+1}</span>{name}</div>)}</div>:<div className="card visual visual-streak" aria-label="Example of a study streak"><div className="row"><Ring size={69} value={65}/><div><strong><Flame size={15}/> 5 day streak</strong><p className="caption">Level 4 · 1,240 XP</p></div></div><Bar value={65}/></div>}<h1>{title}</h1><p className="muted">{desc}</p></motion.div><div><p className="sr-only" aria-live="polite">Step {step+1} of 3</p><div className="dots" aria-hidden="true">{entryCopy.map((x,i)=><i className={i===step?'current':''} key={x[0]}/>)}</div><Button className="btn-block" onClick={()=>setStep(step+1)}>{step===2?'Get started':'Next'}</Button></div></main>;}
+ return <main><form className="entry setup" onSubmit={e=>{e.preventDefault();if(!name.trim())return;update(d=>({...d,profile:{...d.profile,name:name.trim(),level,goal,setup:true},settings:{...d.settings,theme}}));move('/',{replace:true});}}><h1>Let's set you up</h1><p className="muted">You can change all of this later in Settings.</p><label className="label-block mt-4">What should we call you?<input className="input" required maxLength={48} placeholder="Your name" value={name} onChange={e=>setName(e.target.value)}/></label><strong>Your level</strong><Seg label="Level" value={level} values={['Beginner','Intermediate','Advanced']} set={setLevel}/><strong>Daily goal</strong><Seg label="Daily goal" value={goal} values={[5,10,20]} labels={['5 min','10 min','20 min']} set={setGoal}/><strong>Theme</strong><Seg label="Theme" value={theme} values={['system','light','dark']} labels={['System','Light','Dark']} set={v=>{setTheme(v);document.documentElement.dataset.theme=v==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;}}/><Button className="btn-block mt-4 setup-continue" type="submit">Continue</Button></form></main>;
 }
-function Shell(){const location=useLocation(), navigate=useNavigate(), content=useRef<HTMLElement>(null), lastBack=useRef(0);
+function Shell(){const location=useLocation(), navigate=useNavigate(), content=useRef<HTMLElement>(null), drawer=useRef<HTMLElement>(null), menuReturn=useRef<HTMLElement|null>(null), lastBack=useRef(0), firstRoute=useRef(true);
  const layout=useDesktopLayout();
  const [exit,setExit]=useState(false), problem=useData(s=>s.problem), [notice,setNotice]=useState(true);
  useEffect(()=>{content.current?.scrollTo({top:0,behavior:'instant'});},[location.pathname,location.search]);
+ useEffect(()=>{if(firstRoute.current){firstRoute.current=false;return;}content.current?.focus({preventScroll:true});},[location.pathname]);
  useEffect(()=>{if(!Capacitor.isNativePlatform())return;const sub=App.addListener('backButton',()=>{if(dismissFullscreenVideo())return;if(document.querySelector('.drawer.open')){setMenuOpen(false);return;}const dialog=document.querySelector<HTMLDialogElement>('dialog[open]:not(.offline-video)');if(dialog){dialog.dispatchEvent(new Event('cancel',{cancelable:true}));return;}
   if(location.pathname!=='/'){if(window.history.state?.idx>0)navigate(-1);else navigate('/',{replace:true});return;}
   if(Date.now()-lastBack.current<1900){void flush().finally(()=>App.exitApp());return;}lastBack.current=Date.now();setExit(true);setTimeout(()=>setExit(false),1900);
@@ -73,7 +74,10 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  const [menuOpen,setMenuOpen]=useState(false);
  const [compact,setCompact]=useState(false);
  const [collapsed,setCollapsed]=useState(()=>{try{return localStorage.getItem(sidebarKey)==='collapsed';}catch{return false;}});
- useEffect(()=>onOpenMenu(()=>setMenuOpen(true)),[]);
+ // Remember what had focus so closing the drawer puts it back there.
+ const openDrawer=()=>{const active=document.activeElement;menuReturn.current=active instanceof HTMLElement?active:null;setMenuOpen(true);};
+ const closeMenu=()=>{setMenuOpen(false);const back=menuReturn.current;menuReturn.current=null;if(back&&document.contains(back))window.setTimeout(()=>back.focus({preventScroll:true}),0);};
+ useEffect(()=>onOpenMenu(openDrawer),[]);
  // The phone tab bar shrinks while the page is scrolled, so it gives the content back a few pixels.
  useEffect(()=>{
   const scroller=content.current;
@@ -118,7 +122,7 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
    if(event.cancelable)event.preventDefault();
    if(dx<trigger)return;
    phase='idle';
-   setMenuOpen(true);
+   openDrawer();
    if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});
   };
   const onEnd=()=>{phase='idle';};
@@ -129,10 +133,23 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   return()=>{window.removeEventListener('touchstart',onStart);window.removeEventListener('touchmove',onMove);window.removeEventListener('touchend',onEnd);window.removeEventListener('touchcancel',onEnd);};
  },[menuOpen]);
  useEffect(()=>{setMenuOpen(false);},[location.pathname]);
- useEffect(()=>{if(!menuOpen)return;const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenuOpen(false);};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[menuOpen]);
+ useEffect(()=>{
+  const panel=drawer.current;
+  if(!panel)return;
+  const focusables=[...panel.querySelectorAll<HTMLElement>('a[href],button')];
+  if(menuOpen){
+   panel.removeAttribute('inert');
+   focusables.forEach(node=>node.removeAttribute('tabindex'));
+   const timer=window.setTimeout(()=>panel.querySelector<HTMLElement>('.nav-toggle')?.focus({preventScroll:true}),30);
+   return()=>window.clearTimeout(timer);
+  }
+  // A closed drawer must not take focus: it is aria-hidden and off-screen.
+  panel.setAttribute('inert','');
+  focusables.forEach(node=>node.setAttribute('tabindex','-1'));
+ }, [menuOpen]);
+ useEffect(()=>{if(!menuOpen)return;const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')closeMenu();};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[menuOpen]);
  useEffect(()=>{if(!menuOpen)return;const before=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=before;};},[menuOpen]);
  const toggleSidebar=()=>setCollapsed(open=>{const next=!open;try{localStorage.setItem(sidebarKey,next?'collapsed':'open');}catch{ /* the layout simply reopens next launch */ }return next;});
- const closeMenu=()=>setMenuOpen(false);
  const navList=(kind:'sidebar'|'drawer')=><nav className="app-nav" aria-label="Main navigation">
   <div className="nav-brand"><img src="./logo-mark.svg" alt=""/><strong>Syntax</strong><button type="button" className="nav-toggle" aria-label={kind==='sidebar'?(collapsed?'Show sidebar':'Hide sidebar'):'Close menu'} aria-expanded={kind==='sidebar'?!collapsed:menuOpen} onClick={kind==='sidebar'?toggleSidebar:closeMenu}><PanelLeft size={18}/></button></div>
   <NavLink className="nav-search" to="/library/search"><Search size={16}/><span>Search</span></NavLink>
@@ -143,10 +160,10 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   <a className="desktop-skip" href="#main" onClick={event=>{event.preventDefault();content.current?.focus();}}>Skip to content</a>
   {windowsDesktop&&(collapsed?<aside className="sidebar-rail"><button type="button" className="nav-toggle" aria-label="Show sidebar" onClick={toggleSidebar}><PanelLeft size={18}/></button><img src="./logo-mark.svg" alt=""/></aside>:<aside className="sidebar">{navList('sidebar')}</aside>)}
   <div className={`drawer-scrim ${menuOpen?'open':''}`} onClick={closeMenu} aria-hidden="true"/>
-  <aside className={`drawer ${menuOpen?'open':''}`} aria-hidden={!menuOpen}>{navList('drawer')}</aside>
+  <aside ref={drawer} className={`drawer ${menuOpen?'open':''}`} aria-hidden={!menuOpen}>{navList('drawer')}</aside>
   {exit&&<div role="status" className="toast-local">Press back again to exit</div>}
   <div className="app-column">
-   <main ref={content} className="app-content" id="main" tabIndex={windowsDesktop?-1:undefined}>{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
+   <main ref={content} className="app-content" id="main" tabIndex={-1}>{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
    <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
    </Routes></Suspense></main>
   </div>
@@ -155,11 +172,11 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
 }
 export function Root(){const {ready,firstRun,settings,setup}=useData(s=>({ready:s.ready,firstRun:s.firstRun,settings:s.data.settings,setup:s.data.profile.setup}));const [elapsed,setElapsed]=useState(0),[loaded,setLoaded]=useState(false),[loadError,setLoadError]=useState(false);const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);
  useEffect(()=>{let active=true;void Promise.all([initialize(),warmLearning()]).then(()=>{if(active){setLoaded(true);syncWidgets(useData.getState().data,LESSONS.length);}}).catch(()=>{if(active)setLoadError(true);});const un=useData.subscribe((next,prev)=>{if(next.savedAt!==prev.savedAt)syncWidgets(next.data,LESSONS.length);});const media=matchMedia('(prefers-color-scheme: dark)');const handler=()=>setSystemDark(media.matches);media.addEventListener('change',handler);return()=>{active=false;media.removeEventListener('change',handler);un();};},[]);
- useEffect(()=>{const short=setTimeout(()=>setElapsed(1000),Math.max(0,1000-(performance.now()-startTime)));const long=setTimeout(()=>setElapsed(2500),Math.max(0,2500-(performance.now()-startTime)));return()=>{clearTimeout(short);clearTimeout(long);};},[]);
+ useEffect(()=>{const short=setTimeout(()=>setElapsed(320),Math.max(0,320-(performance.now()-startTime)));const long=setTimeout(()=>setElapsed(2500),Math.max(0,2500-(performance.now()-startTime)));return()=>{clearTimeout(short);clearTimeout(long);};},[]);
  useLayoutEffect(()=>{if(!ready)return;const theme=settings.theme==='system'?(systemDark?'dark':'light'):settings.theme;Object.assign(document.documentElement.dataset,{theme,fontScale:settings.size,reduceMotion:settings.motion?'1':'0'});try{localStorage.setItem('syntax.theme.hint',settings.theme);}catch{ /* preferences remain the source of truth */ }document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#1F1D1A':'#FAF7F2');syncAppearance(theme==='dark');if(Capacitor.isNativePlatform()){void StatusBar.setStyle({style:theme==='dark'?Style.Dark:Style.Light}).catch(()=>{});}},[ready,settings.theme,settings.size,settings.motion,systemDark]);
  let body:ReactNode;
  if(loadError)body=<ErrorPage/>;
- else if(!ready||!loaded&&!(firstRun&&elapsed<2500))body=elapsed<1000?<Launch full={false}/>:<div className="entry intro" role="status">Loading local data…</div>;
+ else if(!ready||!loaded&&!(firstRun&&elapsed<2500))body=elapsed<320?<Launch full={false}/>:<div className="entry intro" role="status">Loading local data…</div>;
  else if(firstRun&&elapsed<2500)body=<Launch full/>;
  else if(!loaded)body=<div className="entry intro" role="status">Loading local data…</div>;
  else if(!setup)body=<Onboard/>;
