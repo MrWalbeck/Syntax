@@ -15,17 +15,17 @@
 :root, [data-theme='dark'] {
   color-scheme: dark;
   --bg: #1F1D1A; --surface: #2A2724; --surface-2: #332F2B;
-  --border: #3A3631; --text: #FAF7F2; --text-muted: #A39D93;
-  --accent: #DB6A33; --accent-soft: rgba(219, 106, 51, 0.14);
+  --border: #3A3631; --text: #FAF7F2; --text-muted: #B0AAA0;
+  --accent: #DB6A33; --accent-soft: rgba(219, 106, 51, 0.14); --accent-text: #F0915F;
   --success: #5FB38A; --warning: #E0A93B; --danger: #E5705A;
   --on-accent: #1F1D1A;
 }
 
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #FAF7F2; --surface: #FFFFFF; --surface-2: #F3EEE6;
-  --border: #E8E1D6; --text: #1F1D1A; --text-muted: #6B665E;
-  --accent: #B9501D; --accent-soft: rgba(185, 80, 29, 0.10);
+  --bg: #F7F7F5; --surface: #FFFFFF; --surface-2: #F1F1EE;
+  --border: #E8E1D6; --text: #1F1D1A; --text-muted: #5F5A53;
+  --accent: #B9501D; --accent-soft: rgba(185, 80, 29, 0.10); --accent-text: #9E4016;
   --success: #2F8F62; --warning: #B7791F; --danger: #C0392B;
   --on-accent: #FAF7F2;
 }

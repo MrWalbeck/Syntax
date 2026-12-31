@@ -1,31 +1,53 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, ChevronRight, CircleHelp, Clock, Files, GraduationCap, Layers3, Network, ScanText, Target, Undo2 } from 'lucide-react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { Bar, Button, Dialog, Empty, Go, Header, Item, Ring } from '../components/ui';
+import { Bar, Button, Dialog, Empty, Go, Header, Item, Ring, Seg } from '../components/ui';
 import { builtInDecks, bookmarkedCards } from '../content/decks';
 import { QUESTIONS, topics } from '../content/questions';
 import type { Question } from '../content/types';
 import { answerFeedback } from '../lib/native';
 import { gradeXp, localDay, schedule, score, type Rating } from '../lib/study';
 import { activity, makeId, record, useData, type CardData } from '../store/data';
-const modes = {daily:'Daily challenge',quick:'Quick quiz',topic:'Topic quiz',timed:'Timed challenge',exam:'Exam mode',mistakes:'Mistakes review',weak:'Practice weak topics'} as const;
+import { availableQuestions, pickQuestions, type QuizSpec } from '../lib/quiz';
+import { TestRun, TestSetup } from './Test';
+const modes = {daily:'Daily challenge',quick:'Quick quiz',topic:'Topic quiz',custom:'Custom quiz',test:'Test',timed:'Timed challenge',exam:'Exam mode',mistakes:'Mistakes review',weak:'Practice weak topics'} as const;
 type Mode=keyof typeof modes;
-const modeCards=[['quick',Target,'Quick quiz','10 questions'],['topic',BookOpen,'Topic quiz','Pick a topic'],['timed',Clock,'Timed','60 seconds'],['exam',GraduationCap,'Exam mode','No hints'],['mistakes',Undo2,'Mistakes','Review and fix'],['flashcards',Layers3,'Flashcards','Spaced repetition']] as const;
+const modeCards=[['quick',Target,'Quick quiz','10 questions'],['custom',CircleHelp,'Custom quiz','You pick the topics'],['test',GraduationCap,'Test','Timed and scored'],['topic',BookOpen,'Topic quiz','Pick a topic'],['timed',Clock,'Timed','60 seconds'],['exam',GraduationCap,'Exam mode','No hints'],['mistakes',Undo2,'Mistakes','Review and fix'],['flashcards',Layers3,'Flashcards','Spaced repetition']] as const;
 const random=(arr:readonly number[],rng=Math.random)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function randomSeed(str:string){let hashed=Array.from(str).reduce((seed,ch)=>Math.imul(seed,31)+ch.charCodeAt(0)|0,187);return ()=>{hashed=Math.imul(hashed,1664525)+1013904223|0;return (hashed>>>0)/4294967296;};}
 const secs=(time:number)=>`${Math.floor(time/60)}:${String(time%60).padStart(2,'0')}`;
-function Hub(){const data=useData(s=>s.data);const did=data.progress.daily.includes(localDay());return <div className="page root-page"><Header title="Practice" back={false}/><p className="caption">{QUESTIONS.length} questions across every topic</p><section className="card home-continue daily-card"><div className="row-between"><p className="accent"><Target size={15}/> Daily challenge</p><span className="badge badge-accent">{did?'Done today':'+30 XP'}</span></div><h2>5 mixed questions</h2><p className="caption mt-1 mb-3">New every day. Keep your streak alive.</p><Go className="btn-block" to="quiz/daily">{did?'Review':'Start'}</Go></section><div className="grid-2 home-duo">{modeCards.map(([name,Icon,label,desc])=><Link className="card" to={name==='flashcards'?'flashcards':`quiz/${name}`} key={name}><Icon size={20}/><div><strong>{label}</strong><p className="caption">{desc}</p></div></Link>)}</div><h2>Sentence tools</h2><Item to="/tools/builder" icon={Network} title="Tree Builder" desc="Group words from the bottom up"/><Item to="/tools/analysis" icon={ScanText} title="Sentence Analysis"/><Item to="/tools/visualizer" icon={Files} title="Tree Visualizer"/></div>;}
-function questionSet(mode:Mode,topic:string){const d=useData.getState().data, latest=new Map(d.answers.map(a=>[a.id,a])), recent=new Set(d.answers.slice(-35).map(a=>a.id));const pool=QUESTIONS.filter(q=>mode==='mistakes'?latest.get(q.id)?.correct===false:topic?q.topic===topic:true);
+function Hub(){const data=useData(s=>s.data);const did=data.progress.daily.includes(localDay());return <div className="page root-page"><Header title="Practice" back={false}/><p className="caption">{QUESTIONS.length} questions across every topic</p><section className="card home-continue daily-card"><div className="row-between"><p className="accent"><Target size={15}/> Daily challenge</p><span className="badge badge-accent">{did?'Done today':'+30 XP'}</span></div><h2>5 mixed questions</h2><p className="caption mt-1 mb-3">New every day. Keep your streak alive.</p><Go className="btn-block" to="quiz/daily">{did?'Review':'Start'}</Go></section><div className="grid-2 home-duo">{modeCards.map(([name,Icon,label,desc])=><Link className="card" to={name==='flashcards'?'flashcards':name==='custom'?'custom':name==='test'?'test':`quiz/${name}`} key={name}><Icon size={20}/><div><strong>{label}</strong><p className="caption">{desc}</p></div></Link>)}</div><h2>Sentence tools</h2><Item to="/tools/builder" icon={Network} title="Tree Builder" desc="Group words from the bottom up"/><Item to="/tools/analysis" icon={ScanText} title="Sentence Analysis"/><Item to="/tools/visualizer" icon={Files} title="Tree Visualizer"/></div>;}
+function questionSet(mode:Mode,topic:string,spec?:QuizSpec){const d=useData.getState().data;
+ if(mode==='custom'&&spec)return pickQuestions(QUESTIONS,spec,d.answers);
+ const latest=new Map(d.answers.map(a=>[a.id,a])), recent=new Set(d.answers.slice(-35).map(a=>a.id));const pool=QUESTIONS.filter(q=>mode==='mistakes'?latest.get(q.id)?.correct===false:topic?q.topic===topic:true);
  const userLevel=d.profile.level==='Beginner'?1:d.profile.level==='Intermediate'?2:3,rng=mode==='daily'?randomSeed(localDay()):Math.random;
  const ids=random(pool.map((_,i)=>i),rng);if(mode!=='daily')ids.sort((a,b)=>Number(recent.has(pool[a].id))-Number(recent.has(pool[b].id))+(mode==='quick'?.2*(Math.abs(pool[a].difficulty-userLevel)-Math.abs(pool[b].difficulty-userLevel)):0));
  return ids.slice(0,mode==='daily'?5:mode==='exam'?25:10).map(i=>pool[i]);}
-function QuizRoute(){const {mode:m}=useParams();const mode=(m&&m in modes?m:'quick') as Mode;const [topic,pick]=useState(''), [run,bump]=useState(0);const nums=new URLSearchParams(location.hash.split('?')[1]).get('topic'); const active=mode==='weak'?nums??topics[0]:topic;
+function CustomQuiz(){const [picked,setPicked]=useState<string[]>(topics),[level,setLevel]=useState<'any'|'easy'|'medium'|'hard'>('any'),[count,setCount]=useState(10);
+ const levels=(level==='any'?[]:[level==='easy'?1:level==='medium'?2:3]) as (1|2|3)[];
+ const available=availableQuestions(QUESTIONS,{topics:picked,levels});
+ const query=new URLSearchParams({topics:picked.join(','),levels:levels.join(','),count:String(count)}).toString();
+ const toggle=(topic:string)=>setPicked(current=>current.includes(topic)?(current.length>1?current.filter(t=>t!==topic):current):[...current,topic]);
+ return <div className="page"><Header title="Custom quiz"/><p className="caption">Pick what you want to practise, then start. {QUESTIONS.length} questions to draw from.</p>
+ <h2>Topics</h2><div className="pill-row">{topics.map(t=><button key={t} type="button" className={`chip ${picked.includes(t)?'active':''}`} aria-pressed={picked.includes(t)} onClick={()=>toggle(t)}>{t}</button>)}</div>
+ <h2>Difficulty</h2><Seg label="Difficulty" value={level} values={['any','easy','medium','hard']} labels={['Any','Easy','Medium','Hard']} set={setLevel}/>
+ <h2>How many questions</h2><Seg label="How many questions" value={count} values={[10,20,30,50]} set={setCount}/>
+ <p className="caption" role="status">{available<count?`${available} question${available===1?'':'s'} match this choice, so the quiz will have ${available}.`:`${available} questions match this choice.`}</p>
+ <Go to={`/practice/quiz/custom?${query}`} className="btn-block">Start quiz</Go></div>;}
+function QuizRoute(){const {mode:m}=useParams();const mode=(m&&m in modes?m:'quick') as Mode;const [topic,pick]=useState(''), [run,bump]=useState(0);const params=new URLSearchParams(location.hash.split('?')[1]);const nums=params.get('topic'); const active=mode==='weak'?nums??topics[0]:topic;
+ const spec:QuizSpec|undefined=mode==='custom'?{topics:(params.get('topics')??'').split(',').filter(Boolean),levels:(params.get('levels')??'').split(',').filter(Boolean).map(Number) as (1|2|3)[],count:Math.min(100,Math.max(1,Number(params.get('count'))||10))}:undefined;
+ if(mode==='custom'&&!params.get('count'))return <CustomQuiz/>;
+ if(mode==='test'){
+  const count=Math.min(100,Math.max(1,Number(params.get('count'))||20));
+  if(!params.get('count'))return <TestSetup/>;
+  return <TestRun spec={{topics:(params.get('topics')??'').split(',').filter(Boolean),levels:[],count}}/>;
+ }
  if(mode==='topic'&&!topic)return <div className="page"><Header title="Topic quiz"/><p>Pick a topic for this quiz.</p>{topics.map(t=><Item key={t} title={t} icon={CircleHelp} onClick={()=>pick(t)}/>)}</div>;
- return <Quiz key={`${mode}-${active}-${run}`} mode={mode} topic={active} retry={()=>bump(r=>r+1)}/>;
+ return <Quiz key={`${mode}-${active}-${run}`} mode={mode} topic={active} retry={()=>bump(r=>r+1)} spec={spec}/>;
 }
 type Result={q:Question; correct:boolean;picked:string;full:boolean};
-function Quiz({mode,topic,retry}:{mode:Mode;topic:string;retry:()=>void}){
- const [questions]=useState(()=>questionSet(mode,topic)),[index,setIndex]=useState(0),[results,setResults]=useState<Result[]>([]),[submitted,setSubmitted]=useState(false),[done,setDone]=useState(false),[seconds,setSeconds]=useState(0),[inspect,showInspect]=useState(false);
+function Quiz({mode,topic,retry,spec}:{mode:Mode;topic:string;retry:()=>void;spec?:QuizSpec}){
+ const [questions]=useState(()=>questionSet(mode,topic,spec)),[index,setIndex]=useState(0),[results,setResults]=useState<Result[]>([]),[submitted,setSubmitted]=useState(false),[done,setDone]=useState(false),[seconds,setSeconds]=useState(0),[inspect,showInspect]=useState(false);
  const [idx,pick]=useState(-1),[text,setText]=useState(''),[sequence,setSequence]=useState<number[]>([]),[pairs,setPairs]=useState<Record<number,string>>({});
  const start=useRef(Date.now()),complete=useRef(false),guard=useRef(false), live=useRef(results);live.current=results;
  const change=useData(s=>s.change),name=useData(s=>s.data.profile.name);
@@ -63,4 +85,4 @@ function Flashcards(){const [deck,setDeck]=useState<Deck>('Terms'),[flipped,flip
  <Button kind="ghost" onClick={()=>showCreate(true)}>Add a custom card</Button>{create&&<Dialog title="Add a custom card" close={()=>showCreate(false)}><label className="label-block">Front<input className="input" value={front} onChange={e=>setFront(e.target.value)} maxLength={180}/></label><label className="label-block">Back<textarea className="input" value={back} onChange={e=>setBack(e.target.value)} maxLength={1000}/></label><Button disabled={!front.trim()||!back.trim()} onClick={add}>Save card</Button></Dialog>}</div>;
 }
 function Missing(){const nav=useNavigate();return <div className="page"><Header title="Practice screen not found"/><Button onClick={()=>nav('/practice')}>Practice</Button></div>;}
-export default function Practice(){return <Routes><Route index element={<Hub/>}/><Route path="quiz/:mode" element={<QuizRoute/>}/><Route path="flashcards" element={<Flashcards/>}/><Route path="*" element={<Missing/>}/></Routes>;}
+export default function Practice(){return <Routes><Route index element={<Hub/>}/><Route path="quiz/:mode" element={<QuizRoute/>}/><Route path="custom" element={<CustomQuiz/>}/><Route path="test" element={<TestSetup/>}/><Route path="flashcards" element={<Flashcards/>}/><Route path="*" element={<Missing/>}/></Routes>;}

@@ -71,8 +71,63 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   return()=>window.removeEventListener('keydown',onKey);
  },[navigate]);
  const [menuOpen,setMenuOpen]=useState(false);
+ const [compact,setCompact]=useState(false);
  const [collapsed,setCollapsed]=useState(()=>{try{return localStorage.getItem(sidebarKey)==='collapsed';}catch{return false;}});
  useEffect(()=>onOpenMenu(()=>setMenuOpen(true)),[]);
+ // The phone tab bar shrinks while the page is scrolled, so it gives the content back a few pixels.
+ useEffect(()=>{
+  const scroller=content.current;
+  if(!scroller||windowsDesktop)return;
+  const onScroll=()=>setCompact(Math.max(scroller.scrollTop,window.scrollY,document.documentElement.scrollTop)>24);
+  onScroll();
+  scroller.addEventListener('scroll',onScroll,{passive:true});
+  // The lesson and quiz screens scroll the window in some builds, so listen there too.
+  window.addEventListener('scroll',onScroll,{passive:true});
+  return()=>{scroller.removeEventListener('scroll',onScroll);window.removeEventListener('scroll',onScroll);};
+ },[windowsDesktop]);
+ // A sideways swipe in from the left edge opens the drawer, the way a phone app does.
+ useEffect(()=>{
+  if(windowsDesktop||menuOpen)return;
+  const edge=24,slop=8,trigger=56;
+  let startX=0,startY=0,phase:'idle'|'watch'|'drag'='idle';
+  const blocked=(target:EventTarget|null)=>{
+   if(!(target instanceof Element)||document.querySelector('dialog[open]'))return true;
+   // Leave a horizontal scroller (glossary letters, blank tree) its own gesture.
+   for(let node:Element|null=target;node&&node!==document.body;node=node.parentElement){
+    const style=getComputedStyle(node);
+    if((style.overflowX==='auto'||style.overflowX==='scroll')&&node.scrollWidth>node.clientWidth+2)return true;
+   }
+   return false;
+  };
+  const onStart=(event:TouchEvent)=>{
+   if(event.touches.length!==1)return;
+   const touch=event.touches[0];
+   if(touch.clientX>edge||blocked(event.target))return;
+   startX=touch.clientX;startY=touch.clientY;phase='watch';
+  };
+  const onMove=(event:TouchEvent)=>{
+   if(phase==='idle')return;
+   const touch=event.touches[0];if(!touch){phase='idle';return;}
+   const dx=touch.clientX-startX,dy=touch.clientY-startY;
+   if(phase==='watch'){
+    if(Math.abs(dx)<slop&&Math.abs(dy)<slop)return;
+    // Only a sideways drag from the edge counts. Up or down is a scroll, not the drawer.
+    if(dx<=0||Math.abs(dy)>Math.abs(dx)){phase='idle';return;}
+    phase='drag';
+   }
+   if(event.cancelable)event.preventDefault();
+   if(dx<trigger)return;
+   phase='idle';
+   setMenuOpen(true);
+   if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});
+  };
+  const onEnd=()=>{phase='idle';};
+  window.addEventListener('touchstart',onStart,{passive:true});
+  window.addEventListener('touchmove',onMove,{passive:false});
+  window.addEventListener('touchend',onEnd);
+  window.addEventListener('touchcancel',onEnd);
+  return()=>{window.removeEventListener('touchstart',onStart);window.removeEventListener('touchmove',onMove);window.removeEventListener('touchend',onEnd);window.removeEventListener('touchcancel',onEnd);};
+ },[menuOpen]);
  useEffect(()=>{setMenuOpen(false);},[location.pathname]);
  useEffect(()=>{if(!menuOpen)return;const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenuOpen(false);};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[menuOpen]);
  useEffect(()=>{if(!menuOpen)return;const before=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=before;};},[menuOpen]);
@@ -86,16 +141,16 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  </nav>;
  return <div className={`app-shell${windowsDesktop?' syntax-desktop':''}`} data-desktop-layout={windowsDesktop?layout:undefined} data-sidebar={windowsDesktop?(collapsed?'collapsed':'open'):undefined}>
   <a className="desktop-skip" href="#main" onClick={event=>{event.preventDefault();content.current?.focus();}}>Skip to content</a>
-  {windowsDesktop&&<aside className="sidebar">{navList('sidebar')}</aside>}
+  {windowsDesktop&&(collapsed?<aside className="sidebar-rail"><button type="button" className="nav-toggle" aria-label="Show sidebar" onClick={toggleSidebar}><PanelLeft size={18}/></button><img src="./logo-mark.svg" alt=""/></aside>:<aside className="sidebar">{navList('sidebar')}</aside>)}
   <div className={`drawer-scrim ${menuOpen?'open':''}`} onClick={closeMenu} aria-hidden="true"/>
   <aside className={`drawer ${menuOpen?'open':''}`} aria-hidden={!menuOpen}>{navList('drawer')}</aside>
   {exit&&<div role="status" className="toast-local">Press back again to exit</div>}
   <div className="app-column">
-   {windowsDesktop&&collapsed&&<div className="sidebar-topbar"><button type="button" className="nav-toggle" aria-label="Show sidebar" onClick={toggleSidebar}><PanelLeft size={18}/></button><img src="./logo-mark.svg" alt=""/><strong>Syntax</strong></div>}
    <main ref={content} className="app-content" id="main" tabIndex={windowsDesktop?-1:undefined}>{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
    <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
    </Routes></Suspense></main>
   </div>
+  {!windowsDesktop&&<nav className={`tabbar${compact?' compact':''}`} aria-label="Main sections">{tabs.map(([path,Icon,label])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>`tabbar-item ${isActive?'active':''}`}><span className="tabbar-pill" aria-hidden="true"/><Icon size={22}/><span className="tabbar-label">{label}</span></NavLink>)}</nav>}
  </div>;
 }
 export function Root(){const {ready,firstRun,settings,setup}=useData(s=>({ready:s.ready,firstRun:s.firstRun,settings:s.data.settings,setup:s.data.profile.setup}));const [elapsed,setElapsed]=useState(0),[loaded,setLoaded]=useState(false),[loadError,setLoadError]=useState(false);const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);

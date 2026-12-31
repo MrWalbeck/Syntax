@@ -9,13 +9,14 @@ import { blankTreeOf, type BlankTree } from '../lib/blank-tree';
 
 export const schema = 1;
 export type Theme = 'system'|'light'|'dark';
+export type TestResult = {id:string; when:number; score:number; total:number; seconds:number; topics:string[]};
 export type Note = {id:string; title:string; body:string; lesson?:string; updated:number};
 export type CardData = {id:string; front:string; back:string};
 export type Answer = {id:string; topic:string; correct:boolean; when:number};
 export type Data = {
  profile:{name:string; avatar:number; level:string; goal:number; setup:boolean};
  settings:{theme:Theme; size:'s'|'m'|'l'|'xl'; motion:boolean; haptics:boolean; sound:boolean; reminder:string};
- progress:{xp:number; completed:string[]; positions:Record<string,number>; lastLesson:string; seconds:Record<string,number>; days:string[]; streakBest:number; daily:string[]; built:string[]};
+ progress:{xp:number; completed:string[]; positions:Record<string,number>; lastLesson:string; seconds:Record<string,number>; days:string[]; streakBest:number; daily:string[]; built:string[]; tests?:TestResult[]};
  notes:Note[]; bookmarks:string[]; history:string[]; favorites:string[]; custom:CardData[]; reviews:Record<string,Review>; answers:Answer[]; blankTree?:BlankTree;
 };
 export const fresh = ():Data => ({profile:{name:'',avatar:0,level:'Beginner',goal:10,setup:false},settings:{theme:'dark',size:'m',motion:false,haptics:true,sound:false,reminder:''},progress:{xp:0,completed:[],positions:{},lastLesson:'',seconds:{},days:[],streakBest:0,daily:[],built:[]},notes:[],bookmarks:[],history:[],favorites:[],custom:[],reviews:{},answers:[]});
@@ -40,6 +41,12 @@ export function decode(raw:string):Data {
  !Array.isArray(d.custom)||!d.custom.every(v=>obj(v)&&s(v.id)&&s(v.front)&&s(v.back))||!obj(d.reviews)||!Object.values(d.reviews).every(validReview)||!Array.isArray(d.answers)||!d.answers.every(v=>obj(v)&&s(v.id)&&s(v.topic)&&b(v.correct)&&n(v.when))) throw new Error('The backup contains invalid data. Nothing was changed.');
  // A blank tree is optional. An unreadable one is dropped rather than failing the whole backup.
  if (d.blankTree !== undefined && !blankTreeOf(d.blankTree)) delete d.blankTree;
+ // Test history is optional; drop only the unreadable entries.
+ const tests = (d.progress as {tests?:unknown}).tests;
+ if (tests !== undefined) {
+  const kept = Array.isArray(tests) ? tests.filter(t => obj(t) && s(t.id) && n(t.when) && n(t.score) && n(t.total) && n(t.seconds) && strings(t.topics)) : [];
+  if (kept.length) (d.progress as {tests?:TestResult[]}).tests = kept.slice(-20) as TestResult[]; else delete (d.progress as {tests?:TestResult[]}).tests;
+ }
  return d as unknown as Data;
 }
 export const encode = (data:Data, date = new Date()) => JSON.stringify({appName:'Syntax',version:appVersion,developer,schema,exportedAt:date.toISOString(),data});

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.5.8
+
+- Phones get a floating tab bar: Home, Learn, Practice, Progress and Profile one tap away, with the current section marked in the accent colour. It shrinks to icons while you scroll and gives the space back. The side menu is still there, from the top-left button or a swipe in from the left edge.
+- New Test mode: pick topics, sit 20, 30 or 40 questions under a timer, flag questions, jump around, then see your score, a bar per topic and every missed question explained.
+- New Custom quiz: choose topics, difficulty and how many questions.
+- 27 more achievements, 54 in total; the original 27 are unchanged.
+- A long name on Home no longer runs into the streak chip, and the name wears the theme accent.
+- Clearer text: accent links, active chips and muted labels now clear the 4.5:1 contrast line in both themes, and every tap target is at least 44px.
+- Windows: narrower sidebar with no dead space, and collapsing it keeps the button on the left edge.
+- Version 1.5.8 (build 15). No saved-data changes; lessons, progress, notes and settings carry over.
+
+## 1.5.7
+
+- Home greeting: a long name no longer runs into the streak chip. The name steps its font size down until it fits, short names keep the full size, and the name now wears the theme accent colour.
+- The main menu also opens with a sideways swipe in from the left edge, not only from the top-left button. A vertical drag or a horizontal scroller still scrolls as before.
+- Achievements: 27 new ones, 54 in total. The original 27 are unchanged; the new set covers unit completion, longer streaks, study days, question volume, answer runs, a strong study day, five-question speed, levels 10 and 20, five and ten hours, 30 trees, your own blank tree, 25 and 50 analysed sentences, 100 reviewed cards, ten notes, ten bookmarks and 30 daily challenges.
+- Version 1.5.7 (build 14). No saved-data changes; lessons, progress, notes and settings carry over.
+
 ## 1.5.6
 
 - Calmer, flatter controls across the app: buttons no longer jump or shrink when pressed, and a disabled button now reads as plainly disabled instead of a faded colour.

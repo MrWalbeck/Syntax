@@ -58,7 +58,12 @@
 
 /* Windows keeps the same navigation as a permanent sidebar. */
 .syntax-desktop{flex-direction:row}
-.syntax-desktop .sidebar{display:flex;width:248px;flex:0 0 248px;padding:22px 16px 14px 12px;scrollbar-width:thin;border-right:1px solid var(--border);overflow:auto}
+.syntax-desktop .sidebar{display:flex;width:208px;flex:0 0 208px;padding:22px 12px 14px;scrollbar-width:thin;border-right:1px solid var(--border);overflow:auto}
+.syntax-desktop .sidebar .app-nav{width:100%}
+/* Collapsed: a slim rail on the same edge, so the brand and its button never jump across the window. */
+.syntax-desktop .sidebar-rail{display:flex;flex-direction:column;align-items:center;gap:10px;width:52px;flex:0 0 52px;padding:22px 0 14px;border-right:1px solid var(--border);overflow:hidden}
+.syntax-desktop .sidebar-rail .nav-toggle{margin-left:0}
+.syntax-desktop .sidebar-rail img{width:30px;height:30px;border-radius:9px;background:var(--accent-soft);padding:3px}
 .syntax-desktop .sidebar .app-nav{min-height:100%}
 .syntax-desktop[data-sidebar='collapsed'] .sidebar{display:none}
 .syntax-desktop .menu-btn{display:none}
