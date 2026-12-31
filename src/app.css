@@ -155,3 +155,16 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
 .quick-row{gap:4px;padding:5px 6px}
 .quick-row .icon-btn{width:34px;min-width:34px;min-height:34px}
 .quick-row .item-icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2)}
+
+/* Push drawer: the page slides right as a rounded card and the menu is revealed
+   behind it. --drawer-x is the page's offset and --drawer-p the 0-1 progress
+   that fades the tab bar out. Both are painted during a drag, then handed to the
+   transition on release. */
+.app-shell:not(.syntax-desktop){--drawer-x:0px;--drawer-p:0}
+.app-shell.drawer-open:not(.syntax-desktop){--drawer-x:min(82vw,304px);--drawer-p:1}
+.app-shell:not(.syntax-desktop) .app-column{position:relative;z-index:2;background:var(--bg);transform:translateX(var(--drawer-x));transition:transform 260ms cubic-bezier(.22,1,.36,1),border-radius 260ms ease;overflow:hidden}
+.app-shell.drawer-open:not(.syntax-desktop) .app-column,.app-shell.dragging:not(.syntax-desktop) .app-column{border-radius:22px;box-shadow:-18px 0 40px rgba(0,0,0,.35)}
+.app-shell.drawer-open:not(.syntax-desktop) .tabbar{pointer-events:none}
+.app-shell:not(.syntax-desktop) .app-column::after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(0,0,0,.16);opacity:var(--drawer-p);transition:opacity 260ms ease}
+.app-shell:not(.syntax-desktop) .tabbar{transform:translateY(calc(var(--drawer-p) * 14px));opacity:clamp(0,calc(1 - var(--drawer-p) * 3),1);transition:transform 260ms cubic-bezier(.22,1,.36,1),opacity 160ms ease}
+.app-shell.dragging:not(.syntax-desktop) .app-column,.app-shell.dragging:not(.syntax-desktop) .app-column::after,.app-shell.dragging:not(.syntax-desktop) .tabbar{transition:none}
