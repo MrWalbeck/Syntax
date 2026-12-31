@@ -47,6 +47,34 @@ for (const [label, width, height, size] of [['phone-360', 360, 800, 'm'], ['phon
   await page.waitForSelector('.home-quick', { timeout: 20000 });
   await new Promise(r => setTimeout(r, 1200));
   await page.screenshot({ path: join(out, `${label}.png`) });
+  // The quick actions card sits below the fold on a phone.
+  await page.$eval('.home-quick', el => el.scrollIntoView({ block: 'center' }));
+  await new Promise(r => setTimeout(r, 500));
+  await page.screenshot({ path: join(out, `${label}-quick-actions.png`) });
+  if (label === 'phone-360') {
+    await page.$eval('#main', el => el.scrollTo({ top: 0 }));
+    await new Promise(r => setTimeout(r, 400));
+    // Pull the drawer out with a finger and stop half way, then let go.
+    await page.touchscreen.touchStart(4, 420);
+    await page.touchscreen.touchMove(70, 420);
+    await page.touchscreen.touchMove(150, 420);
+    await new Promise(r => setTimeout(r, 250));
+    await page.screenshot({ path: join(out, 'phone-drawer-held.png') });
+    await page.touchscreen.touchEnd();
+    await new Promise(r => setTimeout(r, 600));
+    await page.screenshot({ path: join(out, 'phone-drawer-open.png') });
+    await page.keyboard.press('Escape');
+    await new Promise(r => setTimeout(r, 400));
+    // Slide a thumb across the tab bar and stop on the third tab.
+    const bar = await page.$eval('.tabbar', el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + r.height / 2, w: r.width }; });
+    await page.touchscreen.touchStart(bar.x + bar.w * 0.1, bar.y);
+    await page.touchscreen.touchMove(bar.x + bar.w * 0.35, bar.y);
+    await page.touchscreen.touchMove(bar.x + bar.w * 0.5, bar.y);
+    await new Promise(r => setTimeout(r, 250));
+    await page.screenshot({ path: join(out, 'phone-tab-scrub.png') });
+    await page.touchscreen.touchEnd();
+    await new Promise(r => setTimeout(r, 600));
+  }
   // The greeting must stay on one line: measure it rather than trusting the eye.
   const box = await page.$eval('.home-hello h1', el => ({ height: el.getBoundingClientRect().height, line: parseFloat(getComputedStyle(el).lineHeight) || 0, text: el.textContent }));
   console.log(label, JSON.stringify(box));
