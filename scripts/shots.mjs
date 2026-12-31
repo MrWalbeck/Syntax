@@ -1,4 +1,5 @@
-// Temporary: renders the Home screen at phone sizes from a built bundle.
+// Temporary: renders Home at phone sizes from a built bundle and asserts that a
+// thumb released on a tab opens that tab. Not part of the app.
 import puppeteer from 'puppeteer';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -32,54 +33,72 @@ const data = {
   notes: [], bookmarks: [], history: [], favorites: [], custom: [], reviews: {}, answers: [],
 };
 const store = JSON.stringify({ appName: 'Syntax', version: '1.5.9', developer: 'Syed Rameez Haider Rizvi', schema: 1, exportedAt: new Date().toISOString(), data });
+const seed = (raw) => {
+  localStorage.setItem('CapacitorStorage.syntax.data', raw);
+  localStorage.setItem('CapacitorStorage.syntax.hasLaunched', '1');
+};
 
 const browser = await puppeteer.launch({ args: ['--no-sandbox', '--font-render-hinting=none'] });
-for (const [label, width, height, size] of [['phone-360', 360, 800, 'm'], ['phone-360-large-text', 360, 800, 'l']]) {
+const open = async (label) => {
   const page = await browser.newPage();
-  await page.setViewport({ width, height, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  await page.evaluateOnNewDocument((raw, scale) => {
-    localStorage.setItem('CapacitorStorage.syntax.data', raw);
-    localStorage.setItem('CapacitorStorage.syntax.hasLaunched', '1');
-    localStorage.setItem('syntax.lessonAudioLanguage', 'en');
-    document.documentElement.dataset.fontScale = scale;
-  }, store, size);
+  await page.setViewport({ width: 360, height: 800, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await page.evaluateOnNewDocument(seed, store);
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle0' });
   await page.waitForSelector('.home-quick', { timeout: 20000 });
-  await new Promise(r => setTimeout(r, 1200));
+  await new Promise(r => setTimeout(r, 900));
+  return page;
+};
+
+for (const [label, size] of [['phone-360', 'm'], ['phone-360-large-text', 'l']]) {
+  const page = await open(label);
+  await page.evaluate((scale) => { document.documentElement.dataset.fontScale = scale; }, size);
+  await new Promise(r => setTimeout(r, 300));
   await page.screenshot({ path: join(out, `${label}.png`) });
-  // The quick actions card sits below the fold on a phone.
-  await page.$eval('.home-quick', el => el.scrollIntoView({ block: 'center' }));
-  await new Promise(r => setTimeout(r, 500));
-  await page.screenshot({ path: join(out, `${label}-quick-actions.png`) });
-  if (label === 'phone-360') {
-    await page.$eval('#main', el => el.scrollTo({ top: 0 }));
-    await new Promise(r => setTimeout(r, 400));
-    // Pull the drawer out with a finger and stop half way, then let go.
-    await page.touchscreen.touchStart(4, 420);
-    void 0;
-    await page.touchscreen.touchMove(70, 420);
-    await page.touchscreen.touchMove(150, 420);
-    await new Promise(r => setTimeout(r, 250));
-    await page.screenshot({ path: join(out, 'phone-drawer-held.png') });
-    await page.touchscreen.touchEnd();
-    await new Promise(r => setTimeout(r, 600));
-    await page.screenshot({ path: join(out, 'phone-drawer-open.png') });
-    await page.mouse.click(180, 300);
-    await new Promise(r => setTimeout(r, 700));
-    // Slide a thumb across the tab bar and stop on the third tab.
-    const bar = await page.$eval('.tabbar', el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + r.height / 2, w: r.width }; });
-    await page.touchscreen.touchStart(bar.x + bar.w * 0.1, bar.y);
-    await page.touchscreen.touchMove(bar.x + bar.w * 0.35, bar.y);
-    await page.touchscreen.touchMove(bar.x + bar.w * 0.5, bar.y);
-    await new Promise(r => setTimeout(r, 250));
-    await page.screenshot({ path: join(out, 'phone-tab-scrub.png') });
-    await page.touchscreen.touchEnd();
-    await new Promise(r => setTimeout(r, 600));
-  }
-  // The greeting must stay on one line: measure it rather than trusting the eye.
-  const box = await page.$eval('.home-hello h1', el => ({ height: el.getBoundingClientRect().height, line: parseFloat(getComputedStyle(el).lineHeight) || 0, text: el.textContent })).catch(() => null);
+  const box = await page.$eval('.home-hello h1', el => ({ height: el.getBoundingClientRect().height, line: parseFloat(getComputedStyle(el).lineHeight) || 0 })).catch(() => null);
   console.log(label, JSON.stringify(box));
+  await page.$eval('.home-quick', el => el.scrollIntoView({ block: 'center' }));
+  await new Promise(r => setTimeout(r, 400));
+  await page.screenshot({ path: join(out, `${label}-quick-actions.png`) });
   await page.close();
 }
+
+// Drawer: pull it out with a finger, stop half way, let go.
+const page = await open('phone-360');
+await page.touchscreen.touchStart(4, 420);
+await page.touchscreen.touchMove(70, 420);
+await page.touchscreen.touchMove(150, 420);
+await new Promise(r => setTimeout(r, 250));
+await page.screenshot({ path: join(out, 'phone-drawer-held.png') });
+await page.touchscreen.touchEnd();
+await new Promise(r => setTimeout(r, 600));
+await page.screenshot({ path: join(out, 'phone-drawer-open.png') });
+await page.close();
+
+// Tab bar: release a thumb on each of the five tabs and check the tab that opens.
+const routes = ['#/', '#/learn', '#/practice', '#/progress', '#/profile'];
+const results = [];
+for (let i = 0; i < routes.length; i += 1) {
+  const tab = await open('tab');
+  const bar = await tab.$eval('.tabbar', el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + r.height / 2, w: r.width }; });
+  const x = bar.x + 6 + ((bar.w - 12) / 5) * (i + 0.5);
+  await tab.touchscreen.touchStart(x, bar.y);
+  await tab.touchscreen.touchMove(x + 6, bar.y);
+  await tab.touchscreen.touchMove(x, bar.y);
+  if (i === 2) {
+    await new Promise(r => setTimeout(r, 250));
+    await tab.screenshot({ path: join(out, 'phone-tab-scrub.png') });
+  }
+  await tab.touchscreen.touchEnd();
+  await new Promise(r => setTimeout(r, 600));
+  const hash = await tab.evaluate(() => location.hash || '#/');
+  results.push({ tab: i, releasedAt: Math.round(x), opened: hash, expected: routes[i], ok: hash === routes[i] });
+  await tab.close();
+}
+console.log('tab scrub', JSON.stringify(results));
+const wrong = results.filter(entry => !entry.ok);
 await browser.close();
 server.close();
+if (wrong.length) {
+  console.error('tab scrub mismatches', JSON.stringify(wrong));
+  process.exit(1);
+}
