@@ -37,7 +37,7 @@ function Onboard(){const [step,setStep]=useState(0), [name,setName]=useState('')
  if(step<3){const [title,desc]=entryCopy[step];return <main className={`entry welcome welcome-step-${step+1}`}><div className="row-between"><span/><Button className="skip-intro" kind="ghost" onClick={()=>setStep(3)}>Skip</Button></div><motion.div key={step} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>{step===0?<div className="welcome-mark"><img src="./logo-mark.svg" alt=""/></div>:step===1?<div className="card visual visual-course" aria-label="Preview of the learning path">{['Parts of speech','Noun phrases','Verb phrases'].map((name,i)=><div key={name} className="row"><span className={`course-num ${i===0?'is-done':''}`}>{i===0?<Check size={15}/>:i+1}</span>{name}</div>)}</div>:<div className="card visual visual-streak" aria-label="Example of a study streak"><div className="row"><Ring size={69} value={65}/><div><strong><Flame size={15}/> 5 day streak</strong><p className="caption">Level 4 · 1,240 XP</p></div></div><Bar value={65}/></div>}<h1>{title}</h1><p className="muted">{desc}</p></motion.div><div><p className="sr-only" aria-live="polite">Step {step+1} of 3</p><div className="dots" aria-hidden="true">{entryCopy.map((x,i)=><i className={i===step?'current':''} key={x[0]}/>)}</div><Button className="btn-block" onClick={()=>setStep(step+1)}>{step===2?'Get started':'Next'}</Button></div></main>;}
  return <main><form className="entry setup" onSubmit={e=>{e.preventDefault();if(!name.trim())return;update(d=>({...d,profile:{...d.profile,name:name.trim(),level,goal,setup:true},settings:{...d.settings,theme}}));move('/',{replace:true});}}><h1>Let's set you up</h1><p className="muted">You can change all of this later in Settings.</p><label className="label-block mt-4">What should we call you?<input className="input" required maxLength={48} placeholder="Your name" value={name} onChange={e=>setName(e.target.value)}/></label><strong>Your level</strong><Seg label="Level" value={level} values={['Beginner','Intermediate','Advanced']} set={setLevel}/><strong>Daily goal</strong><Seg label="Daily goal" value={goal} values={[5,10,20]} labels={['5 min','10 min','20 min']} set={setGoal}/><strong>Theme</strong><Seg label="Theme" value={theme} values={['system','light','dark']} labels={['System','Light','Dark']} set={v=>{setTheme(v);document.documentElement.dataset.theme=v==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;}}/><Button className="btn-block mt-4 setup-continue" type="submit">Continue</Button></form></main>;
 }
-function Shell(){const location=useLocation(), navigate=useNavigate(), content=useRef<HTMLElement>(null), drawer=useRef<HTMLElement>(null), menuReturn=useRef<HTMLElement|null>(null), lastBack=useRef(0), firstRoute=useRef(true);
+function Shell(){const location=useLocation(), navigate=useNavigate(), content=useRef<HTMLElement>(null), drawer=useRef<HTMLElement>(null), shell=useRef<HTMLDivElement>(null), menuReturn=useRef<HTMLElement|null>(null), lastBack=useRef(0), firstRoute=useRef(true);
  const layout=useDesktopLayout();
  const [exit,setExit]=useState(false), problem=useData(s=>s.problem), [notice,setNotice]=useState(true);
  useEffect(()=>{content.current?.scrollTo({top:0,behavior:'instant'});},[location.pathname,location.search]);
@@ -134,13 +134,14 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   return()=>{bar.removeEventListener('touchstart',onStart);bar.removeEventListener('touchmove',onMove);bar.removeEventListener('touchend',onEnd);bar.removeEventListener('touchcancel',onEnd);};
  },[navigate,location.pathname]);
 
- // The drawer follows the finger: a drag from the left edge pulls it out, a drag
- // back over it pushes it in, and it settles open or closed from where it is let go.
+ // The page itself follows the finger: a drag from the left edge pushes it right
+ // as a rounded card, revealing the menu behind it, and it settles open or
+ // closed from where it is let go. Same feel as the ChatGPT and Claude drawers.
  useEffect(()=>{
   if(windowsDesktop)return;
-  const edge=24,slop=8,scrim=document.querySelector<HTMLElement>('.drawer-scrim');
+  const edge=24,slop=8;
   let phase:'idle'|'watch'|'drag'='idle',startX=0,startY=0,lastX=0,lastTime=0,speed=0,x=0;
-  const width=()=>drawer.current?.offsetWidth||Math.min(window.innerWidth*.82,304);
+  const width=()=>Math.min(window.innerWidth*.82,304);
   const blocked=(target:EventTarget|null)=>{
    if(!(target instanceof Element)||document.querySelector('dialog[open]'))return true;
    // Leave a horizontal scroller (glossary letters, blank tree) its own gesture.
@@ -152,18 +153,19 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   };
   // Paint straight to the element: a React state update per touch move would stutter.
   const paint=(next:number)=>{
-   const panel=drawer.current;if(!panel)return;
+   const frame=shell.current;if(!frame)return;
    x=next;
-   panel.style.transition='none';
-   panel.style.transform=`translateX(${next}px)`;
-   if(scrim){scrim.style.transition='none';scrim.style.opacity=String(Math.max(0,Math.min(1,1+next/width())));}
+   frame.classList.add('dragging');
+   frame.style.setProperty('--drawer-x',`${next}px`);
+   frame.style.setProperty('--drawer-p',String(Math.max(0,Math.min(1,next/width()))));
   };
   const settle=(open:boolean)=>{
-   const panel=drawer.current;
-   if(panel)panel.style.transition='';
-   if(scrim)scrim.style.transition='';
-   // Let the transition apply to the change from the released position.
-   window.requestAnimationFrame(()=>{if(panel)panel.style.transform='';if(scrim)scrim.style.opacity='';});
+   const frame=shell.current;
+   if(frame){
+    frame.classList.remove('dragging');
+    // Let the transition run from the released position to the settled one.
+    window.requestAnimationFrame(()=>{frame.style.removeProperty('--drawer-x');frame.style.removeProperty('--drawer-p');});
+   }
    if(open){
     if(!menuOpen&&Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});
     openDrawer();
@@ -189,12 +191,12 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
    if(event.cancelable)event.preventDefault();
    const now=performance.now(),span=now-lastTime;
    if(span>0){speed=(touch.clientX-lastX)/span;lastX=touch.clientX;lastTime=now;}
-   paint(Math.max(-width(),Math.min(0,(menuOpen?0:-width())+dx)));
+   paint(Math.max(0,Math.min(width(),(menuOpen?width():0)+dx)));
   };
   const onEnd=()=>{
    if(phase!=='drag'){phase='idle';return;}
    phase='idle';
-   const open=x>-width()*.5||speed>.35;
+   const open=x>width()*.5||speed>.35;
    settle(open);
   };
   window.addEventListener('touchstart',onStart,{passive:true});
@@ -208,13 +210,16 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   const panel=drawer.current;
   if(!panel)return;
   const focusables=[...panel.querySelectorAll<HTMLElement>('a[href],button')];
+  const page=content.current?.parentElement;
   if(menuOpen){
+   page?.setAttribute('inert','');
    panel.removeAttribute('inert');
    focusables.forEach(node=>node.removeAttribute('tabindex'));
    const timer=window.setTimeout(()=>panel.querySelector<HTMLElement>('.nav-toggle')?.focus({preventScroll:true}),30);
    return()=>window.clearTimeout(timer);
   }
   // A closed drawer must not take focus: it is aria-hidden and off-screen.
+  page?.removeAttribute('inert');
   panel.setAttribute('inert','');
   focusables.forEach(node=>node.setAttribute('tabindex','-1'));
  }, [menuOpen]);
@@ -227,18 +232,17 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   <div className="nav-list">{tabs.map(([path,Icon,label],index)=><NavLink key={path} className={({isActive})=>`nav-item ${isActive?'active':''}`} end={path==='/'} to={path} aria-keyshortcuts={windowsDesktop?`Control+${index+1}`:undefined} onClick={()=>{closeMenu();if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});}}><Icon size={18}/><span>{label}</span>{windowsDesktop&&<kbd aria-hidden="true">Ctrl {index+1}</kbd>}</NavLink>)}</div>
   <div className="nav-list nav-extra"><NavLink to="/profile/settings" aria-keyshortcuts={windowsDesktop?"Control+,":undefined} className="nav-item"><Settings size={18}/><span>Settings</span>{windowsDesktop&&<kbd aria-hidden="true">Ctrl ,</kbd>}</NavLink></div>
  </nav>;
- return <div className={`app-shell${windowsDesktop?' syntax-desktop':''}`} data-desktop-layout={windowsDesktop?layout:undefined} data-sidebar={windowsDesktop?(collapsed?'collapsed':'open'):undefined}>
+ return <div ref={shell} className={`app-shell${windowsDesktop?' syntax-desktop':''}${!windowsDesktop&&menuOpen?' drawer-open':''}`} data-desktop-layout={windowsDesktop?layout:undefined} data-sidebar={windowsDesktop?(collapsed?'collapsed':'open'):undefined}>
   <a className="desktop-skip" href="#main" onClick={event=>{event.preventDefault();content.current?.focus();}}>Skip to content</a>
   {windowsDesktop&&(collapsed?<aside className="sidebar-rail"><button type="button" className="nav-toggle" aria-label="Show sidebar" onClick={toggleSidebar}><PanelLeft size={18}/></button><img src="./logo-mark.svg" alt=""/></aside>:<aside className="sidebar">{navList('sidebar')}</aside>)}
-  <div className={`drawer-scrim ${menuOpen?'open':''}`} onClick={closeMenu} aria-hidden="true"/>
   <aside ref={drawer} className={`drawer ${menuOpen?'open':''}`} aria-hidden={!menuOpen}>{navList('drawer')}</aside>
   {exit&&<div role="status" className="toast-local">Press back again to exit</div>}
-  <div className="app-column">
+  <div className="app-column" onClick={menuOpen?closeMenu:undefined}>
    <main ref={content} className="app-content" id="main" tabIndex={-1}>{notice&&problem&&<div role="alert" className="card alert mt-4">{problem}<Button kind="ghost" onClick={()=>setNotice(false)}>Dismiss</Button></div>}<Suspense fallback={<p className="caption mt-6" role="status">Loading…</p>}><Routes>
    <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
    </Routes></Suspense></main>
   </div>
-  {!windowsDesktop&&<nav ref={tabbar} className={`tabbar${compact?' compact':''}`} aria-label="Main sections"><span className="tabbar-glide" aria-hidden="true" style={{transform:`translateX(calc(${scrub??activeTab} * (100% + 8px)))`}}/>{tabs.map(([path,Icon,label])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>`tabbar-item ${isActive?'active':''}`}><Icon size={22}/><span className="tabbar-label">{label}</span></NavLink>)}</nav>}
+  {!windowsDesktop&&<nav ref={tabbar} className={`tabbar${compact?' compact':''}${scrub!==null?' scrubbing':''}`} aria-label="Main sections"><span className="tabbar-glide" aria-hidden="true" style={{transform:`translateX(calc(${scrub??activeTab} * (100% + 8px)))${scrub!==null?' scale(1.04)':''}`}}/>{tabs.map(([path,Icon,label])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>`tabbar-item ${isActive?'active':''}`}><Icon size={22}/><span className="tabbar-label">{label}</span></NavLink>)}</nav>}
  </div>;
 }
 export function Root(){const {ready,firstRun,settings,setup}=useData(s=>({ready:s.ready,firstRun:s.firstRun,settings:s.data.settings,setup:s.data.profile.setup}));const [elapsed,setElapsed]=useState(0),[loaded,setLoaded]=useState(false),[loadError,setLoadError]=useState(false);const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);

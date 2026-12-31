@@ -8,6 +8,10 @@ import { developer, appVersion } from '../content/about';
 import { blankTreeOf, type BlankTree } from '../lib/blank-tree';
 
 export const schema = 1;
+// The Home quick actions he can arrange. The first six are the default.
+export const quickIds = ['visualizer','blank-tree','quiz','test','flashcards','glossary','learn','practice','progress','notes','search','builder','analysis'] as const;
+export type QuickId = (typeof quickIds)[number];
+export const defaultQuick: QuickId[] = ['visualizer','blank-tree','quiz','test','flashcards','glossary'];
 export type Theme = 'system'|'light'|'dark';
 export type TestResult = {id:string; when:number; score:number; total:number; seconds:number; topics:string[]};
 export type Note = {id:string; title:string; body:string; lesson?:string; updated:number};
@@ -17,7 +21,7 @@ export type Data = {
  profile:{name:string; avatar:number; level:string; goal:number; setup:boolean};
  settings:{theme:Theme; size:'s'|'m'|'l'|'xl'; motion:boolean; haptics:boolean; sound:boolean; reminder:string};
  progress:{xp:number; completed:string[]; positions:Record<string,number>; lastLesson:string; seconds:Record<string,number>; days:string[]; streakBest:number; daily:string[]; built:string[]; tests?:TestResult[]};
- notes:Note[]; bookmarks:string[]; history:string[]; favorites:string[]; custom:CardData[]; reviews:Record<string,Review>; answers:Answer[]; blankTree?:BlankTree;
+ notes:Note[]; bookmarks:string[]; history:string[]; favorites:string[]; custom:CardData[]; reviews:Record<string,Review>; answers:Answer[]; blankTree?:BlankTree; quick?:QuickId[];
 };
 export const fresh = ():Data => ({profile:{name:'',avatar:0,level:'Beginner',goal:10,setup:false},settings:{theme:'dark',size:'m',motion:false,haptics:true,sound:false,reminder:''},progress:{xp:0,completed:[],positions:{},lastLesson:'',seconds:{},days:[],streakBest:0,daily:[],built:[]},notes:[],bookmarks:[],history:[],favorites:[],custom:[],reviews:{},answers:[]});
 const obj = (x:unknown): x is Record<string,unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -39,6 +43,12 @@ export function decode(raw:string):Data {
  !obj(g)||!n(g.xp)||!strings(g.completed)||!nums(g.positions)||!s(g.lastLesson)||!nums(g.seconds)||!strings(g.days)||!n(g.streakBest)||!strings(g.daily)||!strings(g.built) ||
  !strings(d.bookmarks)||!strings(d.history)||!strings(d.favorites)||!Array.isArray(d.notes)||!d.notes.every(v=>obj(v)&&s(v.id)&&s(v.title)&&s(v.body)&&v.body.length<=20000&&n(v.updated)&&(v.lesson===undefined||s(v.lesson)))||
  !Array.isArray(d.custom)||!d.custom.every(v=>obj(v)&&s(v.id)&&s(v.front)&&s(v.back))||!obj(d.reviews)||!Object.values(d.reviews).every(validReview)||!Array.isArray(d.answers)||!d.answers.every(v=>obj(v)&&s(v.id)&&s(v.topic)&&b(v.correct)&&n(v.when))) throw new Error('The backup contains invalid data. Nothing was changed.');
+ // Quick actions are optional: an unreadable list falls back to the default six.
+ if (d.quick !== undefined) {
+  const known = new Set<string>(quickIds);
+  const kept = Array.isArray(d.quick) ? [...new Set(d.quick.filter((q): q is QuickId => s(q) && known.has(q)))].slice(0, 6) : [];
+  if (kept.length) d.quick = kept; else delete d.quick;
+ }
  // A blank tree is optional. An unreadable one is dropped rather than failing the whole backup.
  if (d.blankTree !== undefined && !blankTreeOf(d.blankTree)) delete d.blankTree;
  // Test history is optional; drop only the unreadable entries.
