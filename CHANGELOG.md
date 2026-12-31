@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.10
+
+- Your streak no longer breaks after a day you actually studied. A study screen records its day the moment it opens and saves your time every 20 seconds and whenever the app goes to the background, so closing the app from inside a lesson no longer loses the day. Minutes are counted on the day you spend them, even across midnight.
+- Study now counts in more places: notes you write, a glossary entry you read, the cheat sheet, Blank Tree, Tree Builder, flashcards, tests and quizzes. Browsing a list still counts nothing.
+- Home updates itself at midnight: the streak chip, the goal ring and the daily challenge no longer keep yesterday's numbers until you restart.
+- Quick actions are one card of six equal tiles - Visualizer, Blank Tree, Quiz, Test, Flashcards, Glossary - and you can arrange them yourself: add, remove and reorder, up to six. Your choice is kept in your saved data and survives updates.
+- A long name on Home stays on one line at any text size: the name is measured against the room it has and steps down instead of wrapping.
+- The side menu now follows your finger as you drag it, the way the ChatGPT and Claude apps do: the page slides right as a rounded card, holds where you leave it, and settles open or closed when you let go.
+- The bottom bar is a single control: slide a thumb along it and the highlight travels with you, growing a little while held, then opens the tab you release on. A light tick per tab on Android, if haptics are on.
+- Everything responds to a press: buttons, tiles, tabs, rows and chips answer in 150ms, and screens fade in instead of snapping.
+- Windows keeps the quiet version: hover and press feedback, no page motion.
+- Version 1.5.10 (build 17). No saved-data changes; lessons, progress, notes, settings and your streak carry over.
+
 ## 1.5.9
 
 - Screen readers and keyboards get the app properly: the closed side menu can no longer be tabbed into, its items are hidden from assistive tech while it is shut, focus moves to the new screen when you change section, and every tab keeps its spoken name while the bar is shrunk to icons.
