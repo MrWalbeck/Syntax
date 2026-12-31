@@ -69,6 +69,7 @@ await compact.mouse.move(180, 400);
 await compact.mouse.wheel({ deltaY: 400 });
 await new Promise(r => setTimeout(r, 900));
 await compact.screenshot({ path: join(out, 'phone-tab-compact.png'), clip: { x: 0, y: 690, width: 360, height: 110 } });
+console.log('compact diag', JSON.stringify(await compact.evaluate(() => { const shell = document.querySelector('.app-shell'), col = document.querySelector('.app-column'); return { cls: shell?.className, x: getComputedStyle(shell).getPropertyValue('--drawer-x'), p: getComputedStyle(shell).getPropertyValue('--drawer-p'), transform: col ? getComputedStyle(col).transform : null, bar: document.querySelector('.tabbar')?.className, scrollLeft: document.documentElement.scrollLeft, scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }; })));
 await compact.close();
 
 // Drawer: pull it out with a finger, stop half way, let go.
@@ -96,6 +97,7 @@ for (let i = 0; i < routes.length; i += 1) {
   if (i === 2) {
     await new Promise(r => setTimeout(r, 250));
     await tab.screenshot({ path: join(out, 'phone-tab-scrub.png') });
+    console.log('scrub diag', i, JSON.stringify(await tab.evaluate(() => { const shell = document.querySelector('.app-shell'), col = document.querySelector('.app-column'); return { cls: shell?.className, x: getComputedStyle(shell).getPropertyValue('--drawer-x'), transform: col ? getComputedStyle(col).transform : null, bar: document.querySelector('.tabbar')?.className, scrollLeft: document.documentElement.scrollLeft }; })));
   }
   await tab.touchscreen.touchEnd();
   await new Promise(r => setTimeout(r, 600));
