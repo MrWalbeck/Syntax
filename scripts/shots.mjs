@@ -64,8 +64,10 @@ for (const [label, size] of [['phone-360', 'm'], ['phone-360-large-text', 'l']])
 
 // The collapsed (icons only) bar, which appears once the page is scrolled.
 const compact = await open('compact');
-await compact.$eval('#main', el => el.scrollTo({ top: 320 }));
-await new Promise(r => setTimeout(r, 700));
+await compact.evaluate(() => { document.getElementById('main')?.scrollTo({ top: 400 }); window.scrollTo(0, 400); });
+await compact.mouse.move(180, 400);
+await compact.mouse.wheel({ deltaY: 400 });
+await new Promise(r => setTimeout(r, 900));
 await compact.screenshot({ path: join(out, 'phone-tab-compact.png'), clip: { x: 0, y: 690, width: 360, height: 110 } });
 await compact.close();
 
