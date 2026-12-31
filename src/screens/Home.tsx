@@ -23,7 +23,7 @@ function UpdateNotice(){const returning=useData(s=>!s.firstRun);const [show,setS
  },[returning]);
  const dismiss=()=>{try{localStorage.setItem(updateNoticeKey,appVersion);}catch{/* A repeated note is harmless. */}setShow(false);};
  if(!show)return null;
- return <section className="card update-notice"><h2>Updated to Syntax {appVersion}</h2><p className="caption">Your lessons, progress, notes and settings carried over. This update is about access: the closed side menu no longer takes keyboard focus, screen readers hear every tab, locked lessons meet the contrast line, and pinch zoom works.</p><div className="split"><Link to="/profile/news" onClick={dismiss}>See what's new</Link><Button kind="ghost" onClick={dismiss}>Dismiss</Button></div></section>;
+ return <section className="card update-notice"><h2>Updated to Syntax {appVersion}</h2><p className="caption">Your lessons, progress, notes and settings carried over. The side menu fits the screen again, with Settings at the foot instead of below the edge. The bottom bar has one soft highlight that encloses the tab it sits on and follows your thumb. Dragging the menu no longer leaves ghosted text or stray lines, and the bar stays put.</p><div className="split"><Link to="/profile/news" onClick={dismiss}>See what's new</Link><Button kind="ghost" onClick={dismiss}>Dismiss</Button></div></section>;
 }
 // Everything the quick actions row can hold. The first six are the default.
 const destinations: readonly [QuickId, LucideIcon, string, string][] = [

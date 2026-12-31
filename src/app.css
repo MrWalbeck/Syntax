@@ -1,5 +1,5 @@
 :root{--page-pad:20px;--tab-height:64px} a.btn,a.list-item,a.tab-item{color:inherit;text-decoration:none} a.btn-primary{color:var(--on-accent)} a.btn-ghost{color:var(--accent)} a.tab-item{color:var(--text-muted)} a.tab-item.active{color:var(--accent)}
-body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:pretty} strong{font-weight:650} small{font-size:.84em} svg.lucide{stroke-width:1.75;flex-shrink:0} .caption{font-size:calc(13px * var(--font-scale));line-height:1.35}.app-shell{height:100%;height:100dvh;padding-top:env(safe-area-inset-top);background:var(--bg)} .app-content{padding:0 var(--page-pad) 20px} .page{padding-top:30px;display:flex;flex-direction:column;gap:14px} .page.page-home,.page.root-page{padding-top:52px}.tab-bar{padding:0 8px env(safe-area-inset-bottom);min-height:var(--tab-height);background:var(--surface);width:100%;margin:auto} .tab-item{min-height:63px;gap:3px;padding:9px 2px 5px;justify-content:center}.tab-item.active svg{fill:var(--accent-soft)}
+body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:pretty} strong{font-weight:650} small{font-size:.84em} svg.lucide{stroke-width:1.75;flex-shrink:0} .caption{font-size:calc(13px * var(--font-scale));line-height:1.35}html,body{overflow-x:clip}.app-shell{height:100%;height:100dvh;padding-top:env(safe-area-inset-top);background:var(--bg);overflow:hidden;overscroll-behavior:none} .app-content{padding:0 var(--page-pad) 20px} .page{padding-top:30px;display:flex;flex-direction:column;gap:14px} .page.page-home,.page.root-page{padding-top:52px}.tab-bar{padding:0 8px env(safe-area-inset-bottom);min-height:var(--tab-height);background:var(--surface);width:100%;margin:auto} .tab-item{min-height:63px;gap:3px;padding:9px 2px 5px;justify-content:center}.tab-item.active svg{fill:var(--accent-soft)}
 .screen-head{display:flex;align-items:center;gap:9px;margin:0 0 6px;min-height:48px}.screen-head .icon-btn{margin-left:-9px;color:var(--text);width:44px;min-width:44px}.screen-head h1{font-size:calc(26px * var(--font-scale));padding-top:4px}.head-end{margin-left:auto;display:flex;gap:3px}.icon-btn{min-width:44px}.page h2{font-size:calc(22px * var(--font-scale))}.page h3{font-size:calc(18px * var(--font-scale))}.card{border-radius:18px;padding:16px}.card.flat{background:transparent}.list-item{padding:12px 13px;gap:12px;border-radius:14px;font-size:calc(14px * var(--font-scale))}.item-icon{color:var(--accent);display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent-soft)} .item-icon svg{width:18px;height:18px}.item-desc{display:block;margin-top:2px}.item-arrow{color:var(--text-muted)}
 .ring{display:grid;place-items:center;position:relative;flex-shrink:0}.ring svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:8}.ring-base{stroke:var(--border)}.ring-value{stroke:var(--accent);stroke-linecap:round;transition:stroke-dasharray .25s}.ring strong{font-size:calc(15px * var(--font-scale));position:relative;z-index:1}.mini-bars{display:flex;align-items:end;justify-content:space-around;height:82px;gap:8px}.mini-bars>div{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;flex:1;gap:4px}.mini-bars i{width:min(100%,26px);border-radius:6px 6px 3px 3px;background:var(--accent)}.mini-bars small{color:var(--text-muted)}
 .home-hello h1{font-size:calc(32px * var(--font-scale));line-height:.99}.home-hello .caption{display:block;margin-bottom:2px}.home-hello{margin-bottom:6px}.home-goal{padding:18px;gap:18px}.home-goal .caption{margin-top:3px}.home-continue .progress-bar{margin:10px 0 4px;height:8px}.home-continue a{font-weight:650;text-decoration:none;padding:4px 0}.home-duo{align-items:center}.home-duo a{color:inherit;text-decoration:none}.home-duo svg{color:var(--accent);margin-bottom:6px}.home-duo .card{padding:13px}.link-reset{color:inherit;text-decoration:none}.pill-row{display:flex;gap:6px;flex-wrap:wrap}.chip{min-height:43px}.page h1,.page h2,.page h3{overflow-wrap:anywhere}.page .input{width:100%}.input{min-width:0}.page .split{display:flex;gap:8px;align-items:stretch}.split>*{flex:1}.linkline{background:none;text-decoration:underline;min-height:44px;padding:6px;color:var(--accent)}
@@ -73,8 +73,8 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
 .nav-toggle{margin-left:auto}
 .home-hello-start{gap:10px;align-items:center}
 .app-column{display:flex;flex-direction:column;flex:1;min-width:0}
-.drawer{position:fixed;top:0;bottom:0;left:0;z-index:1;display:flex;flex-direction:column;width:min(82vw,304px);padding:calc(env(safe-area-inset-top) + 14px) 12px calc(env(safe-area-inset-bottom) + 14px);background:var(--surface);border-right:1px solid var(--border);overflow:auto}
-.app-nav{display:flex;flex-direction:column;gap:2px;min-height:100%}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:1;display:flex;flex-direction:column;width:min(82vw,304px);height:100%;height:100dvh;padding:calc(env(safe-area-inset-top) + 14px) 12px calc(env(safe-area-inset-bottom) + 14px);background:var(--surface);border-right:1px solid var(--border);overflow:hidden;overscroll-behavior:contain}
+.app-nav{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.app-nav::-webkit-scrollbar{display:none}
 .nav-brand{display:flex;align-items:center;gap:10px;padding:4px 4px 16px}
 .nav-brand img{width:30px;height:30px;padding:3px;border-radius:9px;background:var(--accent-soft)}
 .nav-brand strong{font:650 21px/1 var(--font-heading)}
@@ -121,29 +121,27 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
 
 /* Phone tab bar: floating, glass where the device supports it, plain surface where not.
    It sits below the drawer and its scrim so the side menu still wins, and the edge swipe is untouched. */
-.tabbar{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px;border-radius:24px;border:1px solid var(--border);background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.34);transition:padding 220ms cubic-bezier(.22,1,.36,1),border-radius 220ms cubic-bezier(.22,1,.36,1)}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){.tabbar{background:color-mix(in srgb, var(--surface) 78%, transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}}
-.tabbar-item{position:relative;display:grid;justify-items:center;gap:3px;min-height:48px;padding:6px 0;color:var(--text-muted);text-decoration:none;font:600 calc(11.5px * var(--font-scale))/1 var(--font-ui)}
+.tabbar{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;padding:5px;border-radius:22px;border:1px solid var(--border);background:var(--surface);box-shadow:0 10px 26px rgba(0,0,0,.30);contain:paint}
+.tabbar-item{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;min-height:48px;padding:5px 0;color:var(--text-muted);text-decoration:none;font:600 calc(11.5px * var(--font-scale))/1 var(--font-ui)}
 .tabbar-item svg{width:22px;height:22px;stroke-width:1.75}
 .tabbar-item.active{color:var(--accent-text)}
-.tabbar-item.active svg{position:relative}
-.tabbar.compact{padding:3px 6px;border-radius:20px}
-.tabbar.compact .tabbar-item{min-height:44px;gap:0}
-.tabbar.compact .tabbar-item svg{width:20px;height:20px}
-.tabbar.compact .tabbar-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 .app-shell:not(.syntax-desktop) .app-content{padding-bottom:112px}
 /* The tab bar is the phone navigation; a wide window (the Windows app or a desktop browser) keeps the sidebar or the menu button. */
 @media (min-width: 821px){.tabbar{display:none}.app-shell:not(.syntax-desktop) .app-content{padding-bottom:20px}}
 
-/* The tab highlight is one indicator that glides between tabs, so a scrubbed
-   thumb and a tapped tab both move the same thing. */
-.tabbar-glide{position:absolute;top:0;left:6px;width:calc((100% - 12px) / 5);height:100%;pointer-events:none;transition:transform 260ms cubic-bezier(.22,1,.36,1)}
-.tabbar-glide::before{content:'';position:absolute;left:50%;top:9px;width:calc(100% - 8px);height:26px;transform:translateX(-50%);border-radius:13px;background:color-mix(in srgb,var(--accent) 26%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 34%,transparent),0 3px 12px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);transition:width 160ms ease,height 160ms ease,border-radius 160ms ease}
-.tabbar.scrubbing .tabbar-glide::before{height:30px}
-.tabbar.compact.scrubbing .tabbar-glide::before{height:44px}
-/* The collapsed bar shows icons only, so the highlight is a round bubble around the icon. */
-.tabbar.compact .tabbar-glide::before{top:50%;width:40px;height:40px;border-radius:20px;transform:translate(-50%,-50%)}
-.tabbar.compact.scrubbing .tabbar-glide::before{width:44px;height:44px}
+/* The tab highlight is one pill that glides between tabs, so a scrubbed thumb
+   and a tapped tab both move the same thing. It sits inside the bar with an even
+   inset, encloses the icon and its label, and swells slightly under the finger.
+   Flat colours and no blur: the WebView draws it on a plain layer, so nothing
+   expensive is composited while the page moves. */
+.tabbar-glide{position:absolute;top:0;bottom:0;left:5px;width:calc((100% - 10px) / 5);pointer-events:none;transition:transform 300ms cubic-bezier(.22,1,.36,1)}
+.tabbar-glide::before{content:'';position:absolute;left:3px;right:3px;top:6px;bottom:6px;border-radius:14px;background:color-mix(in srgb,var(--text) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 9%,transparent);transition:left 200ms cubic-bezier(.22,1,.36,1),right 200ms cubic-bezier(.22,1,.36,1),top 200ms cubic-bezier(.22,1,.36,1),bottom 200ms cubic-bezier(.22,1,.36,1),border-radius 200ms ease,background-color 200ms ease}
+.tabbar.scrubbing .tabbar-glide::before{left:0;right:0;top:3px;bottom:3px;border-radius:16px;background:color-mix(in srgb,var(--text) 11%,transparent)}
+.tabbar.scrubbing .tabbar-glide{transition:transform 170ms cubic-bezier(.22,1,.36,1)}
+/* While the thumb is on the bar the accent follows the pill, not the tab that is
+   still open behind it. */
+.tabbar.scrubbing .tabbar-item{color:var(--text-muted)}
+.tabbar.scrubbing[data-scrub="0"] .tabbar-item:nth-of-type(1),.tabbar.scrubbing[data-scrub="1"] .tabbar-item:nth-of-type(2),.tabbar.scrubbing[data-scrub="2"] .tabbar-item:nth-of-type(3),.tabbar.scrubbing[data-scrub="3"] .tabbar-item:nth-of-type(4),.tabbar.scrubbing[data-scrub="4"] .tabbar-item:nth-of-type(5){color:var(--accent-text)}
 
 /* Windows keeps the quiet version: hover and press feedback, no page motion. */
 .syntax-desktop .page{animation:none}
@@ -162,10 +160,10 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
    transition on release. */
 .app-shell:not(.syntax-desktop){--drawer-x:0px;--drawer-p:0}
 .app-shell.drawer-open:not(.syntax-desktop){--drawer-x:min(82vw,304px);--drawer-p:1}
-.app-shell:not(.syntax-desktop) .app-column{position:relative;z-index:2;background:var(--bg);transform:translateX(var(--drawer-x));transition:transform 260ms cubic-bezier(.22,1,.36,1),border-radius 260ms ease;overflow:hidden}
+.app-shell:not(.syntax-desktop) .app-column{position:relative;z-index:2;background:var(--bg);transform:translateX(var(--drawer-x));transition:transform 260ms cubic-bezier(.22,1,.36,1),border-radius 260ms ease;overflow:hidden;will-change:transform;backface-visibility:hidden}
 .app-shell.drawer-open:not(.syntax-desktop) .app-column,.app-shell.dragging:not(.syntax-desktop) .app-column{border-radius:22px;box-shadow:-18px 0 40px rgba(0,0,0,.35)}
 .app-shell.drawer-open:not(.syntax-desktop) .tabbar{pointer-events:none}
-.app-shell:not(.syntax-desktop) .app-column::after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(0,0,0,.16);opacity:var(--drawer-p);transition:opacity 260ms ease}
+.app-shell:not(.syntax-desktop) .app-column::after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:rgba(0,0,0,.18);opacity:0;transition:opacity 260ms ease}.app-shell.drawer-open:not(.syntax-desktop) .app-column::after{opacity:1}
 .app-shell:not(.syntax-desktop) .tabbar{transform:translateY(calc(var(--drawer-p) * 14px));opacity:clamp(0,calc(1 - var(--drawer-p) * 3),1);transition:transform 260ms cubic-bezier(.22,1,.36,1),opacity 160ms ease}
 .app-shell.dragging:not(.syntax-desktop) .app-column,.app-shell.dragging:not(.syntax-desktop) .app-column::after,.app-shell.dragging:not(.syntax-desktop) .tabbar{transition:none}
 

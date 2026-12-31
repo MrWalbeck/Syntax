@@ -76,7 +76,6 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
   return()=>window.removeEventListener('keydown',onKey);
  },[navigate]);
  const [menuOpen,setMenuOpen]=useState(false);
- const [compact,setCompact]=useState(false);
  const tabbar=useRef<HTMLElement>(null);
  const [scrub,setScrub]=useState<number|null>(null);
  const activeTab=Math.max(0,tabs.findIndex(([path])=>path==='/'?location.pathname==='/':location.pathname===path||location.pathname.startsWith(`${path}/`)));
@@ -85,17 +84,6 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
  const openDrawer=()=>{const active=document.activeElement;menuReturn.current=active instanceof HTMLElement?active:null;setMenuOpen(true);};
  const closeMenu=()=>{setMenuOpen(false);const back=menuReturn.current;menuReturn.current=null;if(back&&document.contains(back))window.setTimeout(()=>back.focus({preventScroll:true}),0);};
  useEffect(()=>onOpenMenu(openDrawer),[]);
- // The phone tab bar shrinks while the page is scrolled, so it gives the content back a few pixels.
- useEffect(()=>{
-  const scroller=content.current;
-  if(!scroller||windowsDesktop)return;
-  const onScroll=()=>setCompact(Math.max(scroller.scrollTop,window.scrollY,document.documentElement.scrollTop)>24);
-  onScroll();
-  scroller.addEventListener('scroll',onScroll,{passive:true});
-  // The lesson and quiz screens scroll the window in some builds, so listen there too.
-  window.addEventListener('scroll',onScroll,{passive:true});
-  return()=>{scroller.removeEventListener('scroll',onScroll);window.removeEventListener('scroll',onScroll);};
- },[windowsDesktop]);
  // A thumb slid across the tab bar carries the highlight with it, and the tab it
  // is released over opens: the bar behaves like one control, not five buttons.
  useEffect(()=>{
@@ -115,8 +103,6 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
    const next=indexAt(touch.clientX);
    if(next!==index){
     index=next;setScrub(next);
-    // A light tick per tab under the finger, the way a native tab bar feels.
-    if(Capacitor.isNativePlatform()&&useData.getState().data.settings.haptics)void Haptics.impact({style:ImpactStyle.Light}).catch(()=>{});
    }
   };
   const onEnd=(event:TouchEvent)=>{
@@ -243,7 +229,7 @@ function Shell(){const location=useLocation(), navigate=useNavigate(), content=u
    <Route path="/" element={<HomeScreen/>}/><Route path="/learn/*" element={<Learn/>}/><Route path="/practice/*" element={<Practice/>}/><Route path="/tools/*" element={<Tools/>}/><Route path="/library/*" element={<Library/>}/><Route path="/progress/*" element={<Profile/>}/><Route path="/profile/*" element={<Profile/>}/><Route path="/error" element={<ErrorPage/>}/><Route path="*" element={<div className="page"><h1>Screen not found</h1><Go to="/">Home</Go></div>}/>
    </Routes></Suspense></main>
   </div>
-  {!windowsDesktop&&<nav ref={tabbar} className={`tabbar${compact?' compact':''}${scrub!==null?' scrubbing':''}`} aria-label="Main sections"><span className="tabbar-glide" aria-hidden="true" style={{transform:`translateX(${(scrub??activeTab)*100}%)${scrub!==null?' scale(1.03)':''}`}}/>{tabs.map(([path,Icon,label])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>`tabbar-item ${isActive?'active':''}`}><Icon size={22}/><span className="tabbar-label">{label}</span></NavLink>)}</nav>}
+  {!windowsDesktop&&<nav ref={tabbar} className={`tabbar${scrub!==null?' scrubbing':''}`} data-scrub={scrub??undefined} aria-label="Main sections"><span className="tabbar-glide" aria-hidden="true" style={{transform:`translateX(${(scrub??activeTab)*100}%)${scrub!==null?' scale(1.03)':''}`}}/>{tabs.map(([path,Icon,label])=><NavLink key={path} to={path} end={path==='/'} className={({isActive})=>`tabbar-item ${isActive?'active':''}`}><Icon size={22}/><span className="tabbar-label">{label}</span></NavLink>)}</nav>}
  </div>;
 }
 export function Root(){const {ready,firstRun,settings,setup}=useData(s=>({ready:s.ready,firstRun:s.firstRun,settings:s.data.settings,setup:s.data.profile.setup}));const [elapsed,setElapsed]=useState(0),[loaded,setLoaded]=useState(false),[loadError,setLoadError]=useState(false);const [systemDark,setSystemDark]=useState(()=>matchMedia('(prefers-color-scheme: dark)').matches);

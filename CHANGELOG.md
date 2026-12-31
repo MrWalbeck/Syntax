@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.12
+
+- The bottom bar is one control with a single highlight: a soft neutral pill, evenly inset inside the bar, around the selected icon and label. It glides between tabs, swells a little under your thumb, and the accent colour travels with it. The old orange bubble and the icon-only collapse are gone, and the bar keeps the same height everywhere.
+- The side menu fits the screen: the list scrolls inside it and Settings stays at the foot instead of being pushed below the edge.
+- No more ghosted, double-drawn text while the menu is dragged, and no stray scrollbar lines across the bottom of the screen: the page is its own layer, the bar and highlight are flat colours with no blur, and the dimming is painted once when the menu opens.
+- The tick on the bottom bar is gone; the bar no longer vibrates as your thumb slides across it.
+- Version 1.5.12 (build 19). No saved-data changes; lessons, progress, notes, settings and your streak carry over.
+
 ## 1.5.11
 
 - Home's quick actions are the card of six tiles again: 1.5.10 shipped them as plain links because a stylesheet edit dropped their styling.
