@@ -16,7 +16,7 @@
   color-scheme: dark;
   --bg: #1F1D1A; --surface: #2A2724; --surface-2: #332F2B;
   --border: #3A3631; --text: #FAF7F2; --text-muted: #B0AAA0;
-  --accent: #DB6A33; --accent-soft: rgba(219, 106, 51, 0.14); --accent-text: #F0915F;
+  --accent: #DB6A33; --accent-soft: rgba(219, 106, 51, 0.14); --accent-text: #F59C6E;
   --success: #5FB38A; --warning: #E0A93B; --danger: #E5705A;
   --on-accent: #1F1D1A;
 }

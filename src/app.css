@@ -196,4 +196,4 @@ body{font-size:calc(14px * var(--font-scale))} p{line-height:1.5;text-wrap:prett
 .toggle::after{content:'';position:absolute;inset:-6px -4px}
 
 /* Every segmented control button is a full tap target, whatever the label. */
-.seg button{min-width:44px}
+.seg button{min-width:46px}
