@@ -37,3 +37,10 @@ jobs:
       - run: ./gradlew --no-daemon :app:assembleRelease
         working-directory: android
       - run: python3 scripts/verify-apk.py android/app/build/outputs/apk/release/app-release-unsigned.apk dist --unsigned
+      - name: Save the unsigned release APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntax-android-unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 7
